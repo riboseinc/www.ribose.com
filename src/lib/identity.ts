@@ -86,12 +86,15 @@ const LARGE = new Set(['thunderbird.svg', 'ogc.svg'])
 
 export const clientMark = (client: {
   name: string
-  logo: string
+  logo?: string
   logo_dark?: string
-}): BrandMark => ({
-  name: client.name,
-  light: `/logos/${client.logo}`,
-  dark: client.logo_dark ? `/logos/${client.logo_dark}` : undefined,
-  ...(LARGE.has(client.logo) ? { treatment: 'large' as const } : {}),
-  ...(LIGHT_INK.has(client.logo) ? { treatment: 'lightInk' as const } : {}),
-})
+}): BrandMark | undefined => {
+  if (!client.logo) return undefined
+  return {
+    name: client.name,
+    light: `/logos/${client.logo}`,
+    dark: client.logo_dark ? `/logos/${client.logo_dark}` : undefined,
+    ...(LARGE.has(client.logo) ? { treatment: 'large' as const } : {}),
+    ...(LIGHT_INK.has(client.logo) ? { treatment: 'lightInk' as const } : {}),
+  }
+}
