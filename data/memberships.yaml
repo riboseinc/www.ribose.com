@@ -1,8 +1,12 @@
 # Organizations Ribose is a member of. Only current, verified
-# memberships are listed. Shown on /customers only.
+# memberships are listed; `legacy: true` marks memberships shown for
+# the historical record. Shown on /customers only.
 memberships:
   - { id: ogc, logo: ogc.svg, name: Open Geospatial Consortium, url: https://www.ogc.org }
   - { id: calconnect, logo: calconnect.svg, name: CalConnect, url: https://www.calconnect.org }
   - { id: pdf-association, logo: pdf-association.svg, logo_dark: pdf-association-dark.svg, name: PDF Association, url: https://www.pdfa.org }
   - { id: expresslang, logo: expresslang.svg, logo_dark: expresslang-dark.svg, name: EXPRESS Language Foundation, url: https://www.expresslang.org }
   - { id: enosema, logo: enosema.svg, name: Enosema Foundation, url: https://www.enosema.org }
+  - { id: oin, logo: oin.png, name: Open Invention Network, url: https://www.openinventionnetwork.com }
+  - { id: epeat, logo: epeat.png, name: EPEAT Green Electronics Council, url: https://epeat.net }
+  - { id: gcloud, name: G-Cloud (Crown Commercial Service), url: https://www.digitalmarketplace.service.gov.uk/g-cloud/search?q=ribose, legacy: true }

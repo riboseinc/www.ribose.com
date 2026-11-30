@@ -46,7 +46,7 @@ export const supporters = (): PartnerOrSupporter[] => Object.freeze(partnerFile.
 export const nonprofits = (): PartnerOrSupporter[] => Object.freeze(partnerFile.nonprofits)
 
 import membershipsRaw from '../../data/memberships.yaml?raw'
-export interface Membership { id: string; logo: string; logo_dark?: string; name: string; url: string }
+export interface Membership { id: string; logo?: string; logo_dark?: string; name: string; url: string; legacy?: boolean }
 export const memberships = (): Membership[] =>
   Object.freeze((parseYaml(membershipsRaw) as { memberships: Membership[] }).memberships)
 

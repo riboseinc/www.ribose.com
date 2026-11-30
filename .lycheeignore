@@ -60,3 +60,6 @@ stevieawards\.com
 
 # PR Newswire legacy photo host returns 522 (2026-11-26)
 photos\.prnewswire\.com
+
+# web.archive.org returns transient 5xx on legacy press citations (2026-11-29)
+web\.archive\.org

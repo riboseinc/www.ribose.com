@@ -31,7 +31,19 @@ describe('nonprofits', () => {
 describe('memberships', () => {
   it('lists every membership with a logo and site URL', () => {
     const ms = memberships()
-    expect(ms.map((m) => m.id)).toEqual(['ogc', 'calconnect', 'pdf-association', 'expresslang', 'enosema'])
-    expect(ms.every((m) => m.logo && m.url.startsWith('https://'))).toBe(true)
+    expect(ms.map((m) => m.id)).toEqual([
+      'ogc', 'calconnect', 'pdf-association', 'expresslang', 'enosema', 'oin', 'epeat', 'gcloud',
+    ])
+    expect(ms.every((m) => m.url.startsWith('https://'))).toBe(true)
+  })
+
+  it('flags legacy memberships; current ones carry marks', () => {
+    const gcloud = memberships().find((m) => m.id === 'gcloud')
+    expect(gcloud?.legacy).toBe(true)
+    expect(gcloud?.logo).toBeUndefined()
+    const current = memberships().filter((m) => !m.legacy)
+    expect(current.every((m) => m.logo)).toBe(true)
+    expect(current.map((m) => m.id)).toContain('oin')
+    expect(current.map((m) => m.id)).toContain('epeat')
   })
 })
