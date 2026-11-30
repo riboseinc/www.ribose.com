@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/Base.astro'
 import BrandMark from '../components/BrandMark.astro'
 import PageHero from '../components/PageHero.astro'
-import { clients, partners, supporters } from '../lib/collections'
+import { clients, partners, supporters, nonprofits, memberships } from '../lib/collections'
 import { clientMark } from '../lib/identity'
 
 const all = clients()
@@ -12,8 +12,8 @@ const groups = [
   { id: 'industry', name: 'Industry & institutions' },
 ]
 const byGroup = (id: string) => all.filter((c) => c.group === id)
-const logoImg = (c: { name: string; logo: string; logo_dark?: string }) =>
-  clientMark(c).treatment === 'large'
+const logoImg = (c: { name: string; logo?: string; logo_dark?: string }) =>
+  clientMark(c)?.treatment === 'large'
     ? 'max-h-14 w-auto max-w-[10.5rem] object-contain object-left'
     : 'max-h-10 w-auto max-w-[9rem] object-contain object-left'
 ---
@@ -55,6 +55,35 @@ const logoImg = (c: { name: string; logo: string; logo_dark?: string }) =>
           <BrandMark mark={clientMark(s)} name={s.name} imgClass={logoImg(s)} />
           <p class="mt-3 text-xs font-medium text-slate-500 dark:text-slate-400">{s.name}</p>
         </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6" aria-labelledby="memberships-heading">
+    <h2 id="memberships-heading" class="eyebrow">Memberships</h2>
+    <p class="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">Organizations Ribose is a member of, contributing to their standards and technical committees.</p>
+    <div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+      {memberships().map((m) => (
+        <a href={m.url} class="card reveal flex min-h-28 flex-col justify-between p-5 no-underline">
+          <BrandMark mark={clientMark(m)} name={m.name} imgClass={logoImg(m)} />
+          <p class="mt-3 text-xs font-medium text-slate-500 dark:text-slate-400">
+            {m.name}
+            {m.legacy && <span class="ml-1.5 inline-block rounded bg-slate-100 px-1.5 py-0.5 align-middle text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:bg-slate-800 dark:text-slate-400">legacy</span>}
+          </p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6" aria-labelledby="nonprofits-heading">
+    <h2 id="nonprofits-heading" class="eyebrow">Community work</h2>
+    <p class="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">Non-profit organizations, open registries, and community services we support with engineering and stewardship.</p>
+    <div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+      {nonprofits().map((n) => (
+        <a href={n.url} class="card reveal flex min-h-28 flex-col justify-between p-5 no-underline">
+          <BrandMark mark={clientMark(n)} name={n.name} imgClass={logoImg(n)} />
+          <p class="mt-3 text-xs font-medium text-slate-500 dark:text-slate-400">{n.name}</p>
+        </a>
       ))}
     </div>
   </section>
