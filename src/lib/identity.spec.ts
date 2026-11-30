@@ -50,4 +50,8 @@ describe('clientMark', () => {
   it('applies the lightInk treatment to white artwork on paper', () => {
     expect(clientMark({ name: 'NGI', logo: 'ngi-zero-pet.svg' }).treatment).toBe('lightInk')
   })
+
+  it('returns undefined when the entry has no logo (letter tile fallback)', () => {
+    expect(clientMark({ name: 'Plews Consulting' })).toBeUndefined()
+  })
 })

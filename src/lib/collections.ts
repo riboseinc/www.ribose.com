@@ -36,11 +36,19 @@ export const clients = (): Client[] =>
 
 import partnersRaw from '../../data/partners.yaml?raw'
 export interface PartnerOrSupporter {
-  id: string; logo: string; logo_dark?: string; name: string
+  id: string; logo?: string; logo_dark?: string; name: string; url?: string
 }
-const partnerFile = parseYaml(partnersRaw) as { partners: PartnerOrSupporter[]; supporters: PartnerOrSupporter[] }
+const partnerFile = parseYaml(partnersRaw) as {
+  partners: PartnerOrSupporter[]; supporters: PartnerOrSupporter[]; nonprofits: PartnerOrSupporter[]
+}
 export const partners = (): PartnerOrSupporter[] => Object.freeze(partnerFile.partners)
 export const supporters = (): PartnerOrSupporter[] => Object.freeze(partnerFile.supporters)
+export const nonprofits = (): PartnerOrSupporter[] => Object.freeze(partnerFile.nonprofits)
+
+import membershipsRaw from '../../data/memberships.yaml?raw'
+export interface Membership { id: string; logo?: string; logo_dark?: string; name: string; url: string; legacy?: boolean }
+export const memberships = (): Membership[] =>
+  Object.freeze((parseYaml(membershipsRaw) as { memberships: Membership[] }).memberships)
 
 import audiencesRaw from '../../data/audiences.yaml?raw'
 export interface Audience { id: string; name: string; pain: string; answer: string }
