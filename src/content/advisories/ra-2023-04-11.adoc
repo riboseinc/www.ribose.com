@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "RA-2023-04-11: Security vulnerabilities fixed in RNP 0.16.3"
 date: 2023-04-11
 categories: advisory

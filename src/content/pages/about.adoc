@@ -1,50 +1,18 @@
 ---
-layout: about
 title: About Us
 permalink: about
-team_members:
-  - ronald
-  - wa
-  - jeffrey
 ---
-:blank: pass:[ +]
+== Ribose
 
-== 
-
-
-
-
-++++
-<div class="features">
-<div class="feature">
-++++
-=== Ribose
-
-Suite 1109, Central Building
-{blank}
-1 Pedder Street
-{blank}
-Central
-{blank}
+Suite 1109, Central Building +
+1 Pedder Street +
+Central +
 Hong Kong
 
-++++
-</div></div>
-++++
+== Support and feedback
 
-++++
-<div class="feature feature-long">
-<div class="hack">
-++++
-=== Support and feedback
-E: {{ site.emails.support }}
+mailto:support@ribose.com[support@ribose.com]
 
-=== Press and marketing enquiries
-E: {{ site.emails.press }}
+== Press and marketing enquiries
 
-=== Careers and internships
-Check out our link:/careers[Careers] page for job openings.
-
-++++
-</div></div>
-++++
+mailto:press@ribose.com[press@ribose.com]

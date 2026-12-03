@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "RA-2025-11-20: Security vulnerability fixed in RNP 0.18.1"
 date: 2025-11-20
 categories: advisory
