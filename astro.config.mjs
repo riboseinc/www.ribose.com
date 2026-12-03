@@ -81,6 +81,7 @@ export default defineConfig({
     '/features': '/technologies',
     '/developers': '/technologies',
     '/security/hall_of_fame': '/security',
+    '/security/hall-of-fame': '/security',
     '/blog': '/news',
     ...postRedirects,
   },
