@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose awarded PAS 99 certification for integrated management systems"
 date: 2014-06-16 15:00:00
 categories: ribose

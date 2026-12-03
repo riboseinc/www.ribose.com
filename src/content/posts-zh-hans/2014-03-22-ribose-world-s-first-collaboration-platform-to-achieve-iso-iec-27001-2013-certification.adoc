@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose world's first collaboration platform to achieve ISO/IEC 27001:2013 certification"
 date: 2014-03-22 15:00:00
 categories: ribose

@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "擎威 Ribose 获得亚洲首家 ISO 14001:2015 和 ISO 9001:2015 认证"
 date: 2015-09-24 16:00:00
 categories: ribose

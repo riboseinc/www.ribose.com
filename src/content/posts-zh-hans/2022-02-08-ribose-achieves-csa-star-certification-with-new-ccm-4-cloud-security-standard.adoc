@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "擎威 Ribose 平台获得 CSA Cloud Controls Matrix v4 STAR 认证，成为全球首家达成此认证的云服务提供商"
 date: 2022-02-08 00:00:00
 categories: ribose

@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "擎威 Ribose 獲得 ISO/IEC 27018 認證以保護雲端隱私"
 date: 2015-12-17 16:00:00
 categories: ribose

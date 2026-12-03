@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose update: new Poll capp!"
 date: 2015-05-19 16:00:00 
 categories: ribose

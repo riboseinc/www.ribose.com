@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "協作提升生產力"
 date: 2013-08-14 00:00:00
 categories: ribose

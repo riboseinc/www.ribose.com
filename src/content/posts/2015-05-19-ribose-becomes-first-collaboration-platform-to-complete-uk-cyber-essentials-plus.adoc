@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose becomes first collaboration platform to complete UK Cyber Essentials Plus"
 date: 2015-05-19 16:00:00
 categories: ribose

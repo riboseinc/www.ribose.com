@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose achieves ISO/IEC 27001 certification"
 date: 2013-10-19 15:00:00
 categories: ribose

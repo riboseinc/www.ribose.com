@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose becomes first cloud service provider to complete Hong Kong/Guangdong cloud security assessment and certification pilot scheme"
 date: 2015-01-13 16:00:00
 categories: ribose

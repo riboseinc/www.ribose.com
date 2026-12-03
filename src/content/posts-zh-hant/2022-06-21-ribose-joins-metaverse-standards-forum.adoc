@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "擎威 Ribose 加入《元宇宙標準論壇》，成為創始主要成員"
 date: 2022-06-21 00:00:00
 categories: ribose

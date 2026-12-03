@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose achieves CDSA CPS Certification with lowest possible risk rating"
 date: 2014-03-15 15:00:00
 categories: ribose

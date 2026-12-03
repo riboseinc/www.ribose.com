@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Why do we do what we do"
 date: 2013-08-03 00:00:00
 categories: ribose

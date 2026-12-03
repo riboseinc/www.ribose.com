@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose becomes world's first casual collaboration platform to achieve ISO 9001:2008 certification"
 date: 2014-10-11 15:00:00
 categories: ribose

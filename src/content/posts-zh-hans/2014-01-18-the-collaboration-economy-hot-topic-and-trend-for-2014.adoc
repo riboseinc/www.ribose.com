@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "The Collaboration Economy - Hot Topic and Trend for 2014"
 date: 2014-01-18 08:00:00
 categories: ribose

@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "擎威 Ribose 最新版本发布：表情符号、IDN/gTLD 支持、头像、命名投票、网络状态监控"
 date: 2015-11-11 16:00:00
 categories: ribose

@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose named Best New Collaboration Service and Most Innovative Company in Asia, Australia and New Zealand by 2015 International Business Awards"
 date: 2015-08-12 16:00:00 
 categories: ribose

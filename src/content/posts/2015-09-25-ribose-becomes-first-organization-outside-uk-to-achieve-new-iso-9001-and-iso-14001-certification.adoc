@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose becomes first organization outside UK to achieve new ISO 9001 and ISO 14001 certification"
 date: 2015-09-25 16:00:00
 categories: ribose

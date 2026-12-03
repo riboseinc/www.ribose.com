@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "擎威 Ribose 参加新加坡 CloudAsia 2016"
 date: 2016-05-03 16:00:00
 categories: ribose

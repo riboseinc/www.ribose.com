@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "New privacy policy, cookie usage disclosure, and more!"
 date: 2014-11-19 16:00:00
 categories: ribose

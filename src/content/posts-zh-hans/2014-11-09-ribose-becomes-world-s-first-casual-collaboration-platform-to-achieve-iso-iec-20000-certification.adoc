@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose becomes world's first casual collaboration platform to achieve ISO/IEC 20000 certification"
 date: 2014-11-09 15:00:00
 categories: ribose

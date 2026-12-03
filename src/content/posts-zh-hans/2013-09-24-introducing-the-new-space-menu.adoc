@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "介绍全新的空间选单、更新的设定、www.ribose.com 等等！"
 date: 2013-09-24 16:00:00
 categories: ribose

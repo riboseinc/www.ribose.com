@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "擎威 Ribose 获得英国标准协会（BSI）颁发的全球首个 NIST 网路安全框架认证"
 date: 2018-08-08 11:00:00
 categories: ribose

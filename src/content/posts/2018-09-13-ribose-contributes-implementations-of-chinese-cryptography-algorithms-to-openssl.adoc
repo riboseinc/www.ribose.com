@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose Contributes Implementations of Chinese Cryptographic Algorithms to OpenSSL"
 date: 2018-09-13 11:00:00
 categories: ribose
