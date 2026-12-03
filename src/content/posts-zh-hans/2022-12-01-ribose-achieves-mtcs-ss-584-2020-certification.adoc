@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "擎威 Ribose 平台获得 SS 584:2020 多层次云安全标准认证"
 date: 2022-12-01 00:00:00
 categories: ribose

@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "協作解決世界問題"
 date: 2013-11-07 08:00:00
 categories: ribose

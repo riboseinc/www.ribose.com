@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "We've revamped www.ribose.com!"
 date: 2013-06-24 00:00:00
 categories: ribose

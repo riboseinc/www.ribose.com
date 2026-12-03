@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "擎威 Ribose 获得全球最全面的符合 PAS 99 的整合管理系统认证：七大管理系统的认证整合"
 date: 2015-07-07 16:00:00
 categories: ribose

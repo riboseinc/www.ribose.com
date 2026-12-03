@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "擎威 Ribose 成功将 BibXML 服务部署至 AWS EKS Fargate"
 date: 2021-01-07 00:00:00
 categories: ribose-open

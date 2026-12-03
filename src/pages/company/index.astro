@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/Base.astro'
 import PageHero from '../../components/PageHero.astro'
 ---
-<BaseLayout title="Company" description="Ribose is an open technology company. Team, history, awards, and how we work." path="/company">
+<BaseLayout title="Company" description="Ribose is an open technology company. History, awards, and how we work." path="/company">
   <PageHero eyebrow="Company" title="Company" width="prose">
     <p class="prose-news mt-6">
       Ribose builds open-source infrastructure for an interoperable world. Everything we ship is
@@ -17,7 +17,6 @@ import PageHero from '../../components/PageHero.astro'
     <div class="mt-10 grid gap-3 sm:grid-cols-2">
       {[
         { href: '/company/awards', label: 'Awards', desc: 'Recognition over the years' },
-        { href: '/security/hall-of-fame', label: 'Hall of fame', desc: 'Security researchers' },
         { href: '/news', label: 'News archive', desc: '2012–present' },
         { href: 'https://github.com/riboseinc', label: 'GitHub', desc: 'riboseinc and ~30 orgs' },
       ].map((l) => (

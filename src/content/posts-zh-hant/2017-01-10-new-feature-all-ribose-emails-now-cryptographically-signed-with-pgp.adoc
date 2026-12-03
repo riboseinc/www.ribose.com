@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "新功能：所有擎威 Ribose 平台電子郵件現在都使用 PGP 進行加密簽名"
 date: 2017-01-10 00:00:00
 categories: ribose

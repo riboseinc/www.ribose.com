@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose achieves world's most extensive integrated management system compliant to PAS 99: Certified integration of seven management systems"
 date: 2015-07-07 16:00:00 
 categories: ribose

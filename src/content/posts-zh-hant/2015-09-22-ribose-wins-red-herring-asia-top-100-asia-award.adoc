@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "擎威 Ribose 獲得 Red Herring 2015 亞洲百大獎"
 date: 2015-09-22 16:00:00
 categories: ribose

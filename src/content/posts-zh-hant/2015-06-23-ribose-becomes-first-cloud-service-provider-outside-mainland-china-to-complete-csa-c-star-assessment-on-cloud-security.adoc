@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "擎威 Ribose 成為中國大陸以外首家完成 CSA C-STAR 評估的雲服務提供商"
 date: 2015-06-23 16:00:00
 categories: ribose

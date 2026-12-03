@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose receives Hong Kong's first SOC 2 / 3 reports from Ernst & Young -- Compliant to newly released AICPA TSP 100 common criteria and CSA's CCM"
 date: 2014-12-14 16:00:00
 categories: ribose

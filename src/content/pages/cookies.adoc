@@ -1,12 +1,8 @@
 ---
-layout: page_section
 title: Ribose Use of Cookies
 revision_date: 2021-07-07
-revision_date_template: "Last revised on: {{ revision_date | date: '%b %d, %Y' }}"
 permalink: cookies
-body_class: page-document page-cookies
 ---
-:page-liquid:
 
 == Introduction
 
@@ -23,8 +19,8 @@ function properly if cookies are disabled.
 
 == More information
 
-If you have questions about our use of cookies, please email {{
-site.emails.privacy }}.
+If you have questions about our use of cookies, please email
+mailto:privacy@ribose.com[privacy@ribose.com].
 
 == List of cookies and their usage
 

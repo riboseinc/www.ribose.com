@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose Wins Red Herring Top 100 Global Award"
 date: 2015-11-26 16:00:00
 categories: ribose

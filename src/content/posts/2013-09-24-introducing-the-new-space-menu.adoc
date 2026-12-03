@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Introducing the new Space menu, updated Settings, www.ribose.com and more!"
 date: 2013-09-24 16:00:00
 categories: ribose

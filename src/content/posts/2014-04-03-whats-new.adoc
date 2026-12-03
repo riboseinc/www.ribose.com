@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Hey Ribose, what's new?"
 date: 2014-04-03 16:00:00
 categories: ribose

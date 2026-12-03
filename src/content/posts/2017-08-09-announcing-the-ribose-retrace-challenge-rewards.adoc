@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Announcing the Ribose Retrace Challenge + Rewards"
 date: 2017-08-09 23:47:00
 categories: ribose

@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Collaboration enhances productivity"
 date: 2013-08-14 00:00:00
 categories: ribose

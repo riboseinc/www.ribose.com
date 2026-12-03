@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose wins Six Gold, Silver and Bronze Stevie(R) Awards at 2018 International Business Awards(R)"
 date: 2018-08-22 11:00:00
 categories: ribose

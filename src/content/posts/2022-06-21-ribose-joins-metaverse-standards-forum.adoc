@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose joins the Metaverse Standards Forum as founding principal"
 date: 2022-06-21 00:00:00
 categories: ribose

@@ -1,10 +1,7 @@
 ---
-layout: article
 title: Feedback and security reports
 revision_date: 2023-11-15
-revision_date_template: "Last revised on: {{ revision_date | date: '%b %d, %Y' }}"
 permalink: /feedback/
-hero_include: index-page-hero.html
 ---
 
 == We'd love to hear from you!

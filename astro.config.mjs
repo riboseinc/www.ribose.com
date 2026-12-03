@@ -70,7 +70,6 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   redirects: {
-    '/openpgp_keys': '/security',
     '/security/feedback': '/security',
     '/public_feedback': '/feedback',
     '/advisories': '/security/advisories',
@@ -81,7 +80,7 @@ export default defineConfig({
     '/commitments': '/company',
     '/features': '/technologies',
     '/developers': '/technologies',
-    '/security/hall_of_fame': '/security/hall-of-fame',
+    '/security/hall_of_fame': '/security',
     '/blog': '/news',
     ...postRedirects,
   },

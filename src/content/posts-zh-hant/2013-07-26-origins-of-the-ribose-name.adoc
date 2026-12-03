@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "擎威 Ribose 名稱的由來"
 date: 2013-07-26 00:00:00
 categories: ribose
