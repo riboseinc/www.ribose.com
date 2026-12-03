@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose Goodies"
 date: 2014-03-24 15:00:00
 categories: ribose

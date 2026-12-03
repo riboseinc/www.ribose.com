@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "擎威 Ribose 在 2016 年國際商業獎中被評為最佳新協作服務、最佳新社交商業解決方案和最佳社交協作應用"
 date: 2016-09-28 00:00:00
 categories: ribose

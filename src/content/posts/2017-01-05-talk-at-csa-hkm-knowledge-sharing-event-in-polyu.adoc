@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Talk at CSA HKM Knowledge Sharing Event in Hong Kong Polytechnic University"
 date: 2017-01-05 00:00:00
 categories: ribose

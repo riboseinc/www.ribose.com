@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "擎威 Ribose 成為首家英國以外獲得新 ISO 9001 和 ISO 14001 認證的組織"
 date: 2015-09-25 16:00:00
 categories: ribose

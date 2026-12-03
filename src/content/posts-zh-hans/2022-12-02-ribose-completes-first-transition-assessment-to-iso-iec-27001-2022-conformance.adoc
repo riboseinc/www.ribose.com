@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "擎威 Ribose 完成全球首个 ISO/IEC 27001:2022 过渡评估，符合 BSI Pacific Limited 标准"
 date: 2022-12-02 00:00:00
 categories: ribose

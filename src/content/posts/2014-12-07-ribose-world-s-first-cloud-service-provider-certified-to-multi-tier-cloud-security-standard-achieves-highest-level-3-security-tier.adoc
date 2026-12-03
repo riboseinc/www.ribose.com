@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose: World's first cloud service provider certified to Multi-Tier Cloud Security standard achieves highest Level 3 security tier"
 date: 2014-12-07 16:00:00
 categories: ribose

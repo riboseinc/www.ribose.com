@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose Achieves World's First NIST Cybersecurity Framework Certification by BSI"
 date: 2018-08-08 11:00:00
 categories: ribose

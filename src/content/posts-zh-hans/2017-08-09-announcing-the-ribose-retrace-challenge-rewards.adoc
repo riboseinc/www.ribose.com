@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "擎威 Ribose 宣布 Retrace 挑战赛与奖励计划"
 date: 2017-08-09 23:47:00
 categories: ribose

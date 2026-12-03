@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose Completes First Transition Assessment to ISO/IEC 27001:2022 Conformance with BSI Pacific Limited"
 date: 2022-12-02 00:00:00
 categories: ribose

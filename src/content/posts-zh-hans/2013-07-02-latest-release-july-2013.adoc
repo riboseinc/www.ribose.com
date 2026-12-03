@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "擎威 Ribose 平台2013 年 7 月版本更新"
 date: 2013-07-02 00:00:00
 categories: ribose

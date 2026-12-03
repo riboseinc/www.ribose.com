@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "擎威 Ribose 為 OpenSSL 貢獻中國密碼算法"
 date: 2018-09-13 11:00:00
 categories: ribose

@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "2013 NYT Friedman forum"
 date: 2013-06-17 00:00:00
 categories: ribose

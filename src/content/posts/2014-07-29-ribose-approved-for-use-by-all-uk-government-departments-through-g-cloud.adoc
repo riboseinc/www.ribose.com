@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose approved for use by all UK Government departments through G-Cloud"
 date: 2014-07-29 15:00:00
 categories: ribose

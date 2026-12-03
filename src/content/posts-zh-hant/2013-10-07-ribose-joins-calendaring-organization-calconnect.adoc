@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose 加入日曆機構 CalConnect"
 date: 2013-10-07 15:00:00
 categories: ribose

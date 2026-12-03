@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "擎威 Ribose 成功持續符合 BS 202000:2022 標準：通過 BSI Pacific Limited 年度評估計畫"
 date: 2022-12-13 00:00:00
 categories: ribose

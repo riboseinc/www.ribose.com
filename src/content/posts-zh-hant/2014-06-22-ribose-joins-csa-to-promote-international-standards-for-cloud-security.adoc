@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose joins CSA to promote international standards for cloud security"
 date: 2014-06-22 15:00:00
 categories: ribose

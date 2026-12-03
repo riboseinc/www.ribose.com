@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose Achieves Cloud Industry's First Kitemark for Secure Digital Transactions"
 date: 2016-09-25 00:00:00
 categories: ribose

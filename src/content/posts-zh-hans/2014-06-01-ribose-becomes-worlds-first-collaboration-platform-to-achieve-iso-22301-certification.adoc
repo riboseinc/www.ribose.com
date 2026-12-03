@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose becomes world's first collaboration platform to achieve ISO 22301 certification"
 date: 2014-06-01 15:00:00
 categories: ribose

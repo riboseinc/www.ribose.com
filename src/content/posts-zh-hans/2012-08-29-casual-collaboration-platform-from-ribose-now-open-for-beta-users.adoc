@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "擎威推出Ribose休闲协作平台 现开放测试版用户使用"
 date: 2012-08-29 15:00:00
 categories: ribose

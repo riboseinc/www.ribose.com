@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose named Best New Collaboration Service, Best New Social Business Solution and  Best Social Collaboration App at 2016 International Business Awards"
 date: 2016-09-28 00:00:00
 categories: ribose

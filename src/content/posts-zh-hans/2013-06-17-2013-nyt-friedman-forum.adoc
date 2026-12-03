@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "参与2013 纽约时报 Friedman 论坛"
 date: 2013-06-17 00:00:00
 categories: ribose
