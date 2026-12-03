@@ -1,53 +1,68 @@
 ---
-layout: default
 title: OpenPGP keys
 permalink: /openpgp_keys/
-bodyClass: page
-fingerprint: 31AF5A24D861EFCB7CB79A1924900CE0AEFB5417
-keyfile: 31AF5A24D861EFCB7CB79A1924900CE0AEFB5417-50DA59D5B9134FA2DB1EB20CFB829AB5D0FE017F.asc
-userid: RNPGP Release Signing Key <rnpgp@ribose.com>
 ---
-:page-liquid:
+Ribose publishes OpenPGP keys for verifying the authenticity of its
+release artifacts. Keys are also available on the public keyservers by
+fingerprint; the ASCII-armored files below are the canonical copies.
 
+== RNP release signing key (current)
 
-== OpenPGP keys
+Used to sign source code packages of https://github.com/rnpgp/rnp/releases[RNP releases].
 
-The following key is used to sign source code packages of
-https://github.com/rnpgp/rnp/releases[RNP releases^].
+[cols="1e,5"]
+|===
+| User ID
+| `RNPGP Release Signing Key <rnpgp@ribose.com>`
 
-=== Direct download link
+| Fingerprint
+| `31AF5A24 D861EFCB 7CB79A19 24900CE0 AEFB5417`
 
-link:{{ page.keyfile }}[Click here.^]
+| Key ID
+| `24900CE0AEFB5417`
 
-=== Public key
+| Type
+| Ed25519, created 2021-07-07, expires 2079-12-07
 
-[source,openpgp]
-----
-link:/openpgp/31AF5A24D861EFCB7CB79A1924900CE0AEFB5417-50DA59D5B9134FA2DB1EB20CFB829AB5D0FE017F.asc[Download OpenPGP key 31AF5A24…] (ASCII-armored)
-----
+| Signing subkey
+| `50DA59D5 B9134FA2 DB1EB20C FB829AB5 D0FE017F`
 
+| Download
+| link:/openpgp/31AF5A24D861EFCB7CB79A1924900CE0AEFB5417-50DA59D5B9134FA2DB1EB20CFB829AB5D0FE017F.asc[ASCII-armored key (.asc)]
+|===
 
-=== Key ID
+== RNP release signing key (previous)
+
+Superseded by the key above. Retained for verifying older releases.
+
+[cols="1e,5"]
+|===
+| User ID
+| `RNPGP Release Signing Key <rnpgp@ribose.com>`
+
+| Fingerprint
+| `BEDBA05C 1E6EE2DF B4BA72E1 EC5D520A D90A7262`
+
+| Key ID
+| `EC5D520AD90A7262`
+
+| Type
+| Ed25519, created 2021-07-07, expires 2071-06-25
+
+| Signing subkey
+| `A845A5BD 622556E8 9D7763B5 EB06D169 6BEC4C90`
+
+| Download
+| link:/openpgp/BEDBA05C1E6EE2DFB4BA72E1EC5D520AD90A7262-A845A5BD622556E89D7763B5EB06D1696BEC4C90.asc[ASCII-armored key (.asc)]
+|===
+
+== Verifying a release
 
 [source]
 ----
-{{ page.fingerprint | slice: -16, 16 }}
+gpg --import 31AF5A24D861EFCB7CB79A1924900CE0AEFB5417-50DA59D5B9134FA2DB1EB20CFB829AB5D0FE017F.asc
+gpg --verify rnp-<version>.tar.gz.asc rnp-<version>.tar.gz
 ----
 
-
-=== Fingerprint
-
-[source]
-----
-{{ page.fingerprint }}
-----
-
-
-=== User ID
-
-  {{ page.userid }}
-
-
-=== Previous keys
-
-- link:BEDBA05C1E6EE2DFB4BA72E1EC5D520AD90A7262-A845A5BD622556E89D7763B5EB06D1696BEC4C90.asc[BEDBA05C1E6EE2DFB4BA72E1EC5D520AD90A7262^]
+The signature must show a good signature from the fingerprint above.
+Security reports are handled through the link:/security[Security] page.

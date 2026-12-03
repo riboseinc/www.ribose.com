@@ -1,11 +1,8 @@
 ---
-layout: page_section
 title: Professional Services Agreement
 revision_date: 2018-05-08
-revision_date_template: "Last revised on: {{ revision_date | date: '%b %d, %Y' }}"
 permalink: legal/professional-services
 ---
-:page-liquid:
 
 == Introduction
 
