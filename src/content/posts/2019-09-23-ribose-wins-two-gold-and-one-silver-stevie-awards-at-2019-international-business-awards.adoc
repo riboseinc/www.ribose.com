@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose Wins Two Gold and One Silver Stevie® Awards at 2019 International Business Awards(R)"
 date: 2019-09-23 11:00:00
 categories: ribose

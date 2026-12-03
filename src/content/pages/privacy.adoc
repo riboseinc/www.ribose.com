@@ -2,12 +2,8 @@
 title: Privacy Policy
 description: Ribose Open Privacy Policy.
 revision_date: 2023-11-15
-revision_date_template: "Last revised on: {{ revision_date | date: '%b %d, %Y' }}"
 permalink: /privacy/
-layout: page
-hero_include: index-page-hero.html
 ---
-:page-liquid:
 
 == Introduction
 
@@ -166,7 +162,7 @@ We fully respect your right to privacy in relation to your interactions with the
 
 You can access, review and change your basic personal information through the Services, generally from the Services' settings area. You can request Ribose for copies of your personal data. We may charge you a small fee for this service. You can request that Ribose withdraw, restrict or object the processing of your personal data by erase your account. You can request that Ribose transfer the data that we collected to another organization, or directly to you.
 
-For any issue related to personal information, you will have to contact Ribose with a manual request by Feedback in our Services or {{ site.emails.privacy }}. You will need to identify yourself and the information requested to be accessed, changed or removed. We may decline manual requests that require disproportionate effort or that may infringe the rights of others. If we accept a removal request, we will start the process to remove your personal information stored on Services, normally 1 month, as long as it is not required to be retained by law and not necessary for legitimate business purposes. Due to the structure of our Services, after your personal information is removed, it may take not more than 150 days before residual copies are removed from our Services, and from our backup systems.
+For any issue related to personal information, you will have to contact Ribose with a manual request by Feedback in our Services or mailto:privacy@ribose.com[privacy@ribose.com]. You will need to identify yourself and the information requested to be accessed, changed or removed. We may decline manual requests that require disproportionate effort or that may infringe the rights of others. If we accept a removal request, we will start the process to remove your personal information stored on Services, normally 1 month, as long as it is not required to be retained by law and not necessary for legitimate business purposes. Due to the structure of our Services, after your personal information is removed, it may take not more than 150 days before residual copies are removed from our Services, and from our backup systems.
 
 == External links and apps
 
@@ -193,4 +189,4 @@ This Privacy Policy only applies to our Services. Our Services may provide links
 
 == Contact Us
 
-If you have questions about this Privacy Policy or want to contact us regarding how we handle your personal information, please email {{ site.emails.privacy }}, or write to us at the address shown on our contact page.
+If you have questions about this Privacy Policy or want to contact us regarding how we handle your personal information, please email mailto:privacy@ribose.com[privacy@ribose.com], or write to us at the address shown on our contact page.

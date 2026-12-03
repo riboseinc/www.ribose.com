@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "New feature: all Ribose emails now cryptographically signed with PGP"
 date: 2017-01-10 00:00:00
 categories: ribose

@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose wins Security Innovation of the Year by Cloud Security Alliance APAC"
 date: 2016-01-20 16:00:00
 categories: ribose

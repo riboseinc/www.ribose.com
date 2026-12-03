@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "擎威 Ribose 現已進入私人測試階段"
 date: 2012-05-28 00:00:00
 categories: ribose

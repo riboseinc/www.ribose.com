@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose achieves ISO 14001:2004 and ISO 50001:2011 certifications"
 date: 2014-10-18 15:00:00
 categories: ribose

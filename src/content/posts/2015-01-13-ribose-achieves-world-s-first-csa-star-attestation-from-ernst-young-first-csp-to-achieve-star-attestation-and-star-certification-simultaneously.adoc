@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose achieves world's first CSA STAR Attestation from Ernst & Young: First CSP to achieve STAR Attestation and STAR Certification simultaneously"
 date: 2015-01-13 16:00:00
 categories: ribose

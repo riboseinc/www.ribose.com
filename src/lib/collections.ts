@@ -13,20 +13,12 @@ export interface CollectionDoc {
 const awardFiles = import.meta.glob('../content/awards/*.adoc', {
   query: '?raw', import: 'default', eager: true,
 }) as Record<string, string>
-const hofFiles = import.meta.glob('../content/hof/hall-of-fame.yaml', {
-  query: '?raw', import: 'default', eager: true,
-}) as Record<string, string>
 import clientsRaw from '../../data/clients.yaml?raw'
 
 const toDocs = (files: Record<string, string>): CollectionDoc[] =>
   readDocs(files, (key) => key.split('/').pop()!.replace(/\.(adoc|html)$/, ''))
 
 export const awards = (): CollectionDoc[] => toDocs(awardFiles)
-
-export const hallOfFame = (): { years_hofs?: { research_heading: string; hofs: string[] }[] } => {
-  const raw = Object.values(hofFiles)[0] ?? ''
-  return (raw ? parseYaml(raw) : {}) as any
-}
 
 export interface Client {
   id: string; group: string; logo: string; logo_dark?: string; name: string; note?: string

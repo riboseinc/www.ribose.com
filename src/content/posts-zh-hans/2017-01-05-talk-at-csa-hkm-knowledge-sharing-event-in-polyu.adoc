@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "香港理工大学举行的 CSA HKM 知识分享活动中的演讲"
 date: 2017-01-05 00:00:00
 categories: ribose

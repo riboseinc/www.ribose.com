@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose achieves ISO/IEC 27017 cloud security certification"
 date: 2016-06-08 16:00:00
 categories: ribose

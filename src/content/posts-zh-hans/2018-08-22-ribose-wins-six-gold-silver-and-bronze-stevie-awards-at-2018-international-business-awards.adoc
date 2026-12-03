@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "擎威 Ribose 在2018年国际商业大奖中荣获六项金、银、铜 Stevie® 奖"
 date: 2018-08-22 11:00:00
 categories: ribose

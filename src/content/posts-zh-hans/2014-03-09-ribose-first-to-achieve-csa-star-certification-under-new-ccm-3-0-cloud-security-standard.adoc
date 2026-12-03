@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose first to achieve CSA STAR Certification under new CCM 3.0 cloud security standard"
 date: 2014-03-09 15:00:00
 categories: ribose

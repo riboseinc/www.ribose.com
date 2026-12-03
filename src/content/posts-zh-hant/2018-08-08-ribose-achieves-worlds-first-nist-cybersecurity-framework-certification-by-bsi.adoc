@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "擎威 Ribose 獲得英國標準協會（BSI）頒發的全球首個 NIST 網路安全框架認證"
 date: 2018-08-08 11:00:00
 categories: ribose

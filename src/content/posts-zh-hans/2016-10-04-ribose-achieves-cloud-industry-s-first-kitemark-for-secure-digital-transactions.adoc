@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "擎威 Ribose 获得云端产业首个安全数位交易 Kitemark 认证"
 date: 2016-09-25 00:00:00
 categories: ribose

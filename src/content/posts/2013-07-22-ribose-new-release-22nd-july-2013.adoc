@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose new release: 22nd July, 2013"
 date: 2013-07-22 00:00:00
 categories: ribose

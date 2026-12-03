@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "为何而为"
 date: 2013-08-03 00:00:00
 categories: ribose

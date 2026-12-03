@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose committed to health and safety with OHSAS 18001:2007 certification"
 date: 2014-10-26 15:00:00
 categories: ribose

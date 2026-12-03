@@ -2,12 +2,8 @@
 title: Terms of Service
 description: Ribose Terms of Service
 revision_date: 2023-11-16
-revision_date_template: "Last revised on: {{ revision_date | date: '%b %d, %Y' }}"
 permalink: /tos/
-layout: page
-hero_include: index-page-hero.html
 ---
-:page-liquid:
 
 == Terms
 
@@ -34,7 +30,7 @@ Terms.
 
 . You are advised to check the General Terms periodically for updates, as your
 continued use of the Services signifies your acceptance of any changed items.
-General Terms can be found at link:{% link _pages/tos.adoc %}[Terms of Service].
+General Terms can be found at link:/tos[Terms of Service].
 
 == Provision of Services
 
@@ -115,7 +111,7 @@ written agreement to use any of these brand features, you agree that your use
 of such features will comply with that agreement, the Terms, and
 Ribose's brand feature guidelines. Ribose's brand
 features guidelines can be requested by sending an email to
-{{ site.emails.support }}.
+mailto:support@ribose.com[support@ribose.com].
 
 .. directly or indirectly challenge the validity, enforceability, or scope of
 coverage of the Patents and Inventions or any patent or patent application
@@ -150,11 +146,11 @@ account.
 
 . If you are aware of any unauthorized use of your account or your access
 credentials, you agree to notify Ribose immediately at
-{{ site.emails.support }}.
+mailto:support@ribose.com[support@ribose.com].
 
 . You agree to the use of your data in accordance with Ribose's
 Privacy policy. Ribose's Privacy policy is located at
-link:{% link _pages/privacy.adoc %}[Privacy Notice].
+link:/privacy[Privacy Notice].
 
 == Proper Use
 
@@ -435,4 +431,4 @@ determine that you do not accept these changes, please refer to section
 == For More Information
 
 . If you have any questions regarding our Terms of Service, please send an
-email to {{ site.emails.support }}.
+email to mailto:support@ribose.com[support@ribose.com].

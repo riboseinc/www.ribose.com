@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "擎威 Ribose 获得 2015 年度国际商业奖最佳新协作服务和亚洲、澳大利亚及新西兰最具创新公司"
 date: 2015-08-12 16:00:00
 categories: ribose

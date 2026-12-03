@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Ribose Teams Up With CalConnect: First Asia-Based Company To Join Calendaring and Scheduling Consortium"
 date: 2013-10-07 15:00:00
 categories: ribose
