@@ -63,3 +63,6 @@ photos\.prnewswire\.com
 
 # web.archive.org returns transient 5xx on legacy press citations (2026-11-29)
 web\.archive\.org
+
+# NISO STS tag library host is unreachable (2026-12-03)
+niso-sts\.org
