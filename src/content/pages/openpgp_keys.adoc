@@ -3,12 +3,48 @@ title: OpenPGP keys
 permalink: /openpgp_keys/
 ---
 Ribose publishes OpenPGP keys for verifying the authenticity of its
-release artifacts. Keys are also available on the public keyservers by
-fingerprint; the ASCII-armored files below are the canonical copies.
+release artifacts. The public keyservers do not accept version 6 keys
+yet, so the ASCII-armored files below are the published copies.
 
 == RNP release signing key (current)
 
 Used to sign source code packages of https://github.com/rnpgp/rnp/releases[RNP releases].
+It is a version 6 key with post-quantum subkeys (RFC 9580 and
+draft-ietf-openpgp-pqc). Every prebuilt release artifact carries two
+detached signatures: `<name>.asc` made by the classical Ed25519 signing
+subkey and `<name>.pq.asc` by the post-quantum primary key.
+
+[cols="1e,5"]
+|===
+| User ID
+| `RNPGP Release Signing Key <rnpgp@ribose.com>`
+
+| Fingerprint
+| `23D663C8 94A19725 0E9E8A4F 0530FAAB 66196929 40B83980 EEED1911 2E4FF254`
+
+| Key ID
+| `23D663C894A19725`
+
+| Type
+| ML-DSA-87 + Ed448, version 6, created 2026-12-03, expires 2079-12-06
+
+| Signing subkey (classical)
+| `4EB4A58E 88C31CF9 27D4C38B 414996F4 6CDE9386 9024A8B0 48279A65 08EF1538`,
+Ed25519, expires 2028-12-02
+
+| Encryption subkey
+| `E4913C7E DC52821D 56FC1D41 57FDCFFC E524EAC9 2EC0C655 89E0BC00 0437BF1C`,
+ML-KEM-1024 + X448, expires 2028-12-02
+
+| Download
+| link:/openpgp/23D663C894A197250E9E8A4F0530FAAB6619692940B83980EEED19112E4FF254-REDACTED.asc[ASCII-armored key (.asc)]
+|===
+
+== RNP release signing key (previous, 2021 to 2026)
+
+Superseded by the key above. Its signing subkey expired on 2026-06-02,
+so releases signed with this key were published until then. Retained for
+verifying those releases.
 
 [cols="1e,5"]
 |===
@@ -31,9 +67,9 @@ Used to sign source code packages of https://github.com/rnpgp/rnp/releases[RNP r
 | link:/openpgp/31AF5A24D861EFCB7CB79A1924900CE0AEFB5417-50DA59D5B9134FA2DB1EB20CFB829AB5D0FE017F.asc[ASCII-armored key (.asc)]
 |===
 
-== RNP release signing key (previous)
+== RNP release signing key (earlier)
 
-Superseded by the key above. Retained for verifying older releases.
+Superseded by the keys above. Retained for verifying older releases.
 
 [cols="1e,5"]
 |===
@@ -57,6 +93,21 @@ Superseded by the key above. Retained for verifying older releases.
 |===
 
 == Verifying a release
+
+The current key is a version 6 key with post-quantum subkeys, which GnuPG
+cannot read, so its signatures are verified with rnp (0.19 or newer, built
+with post-quantum support, which is the default):
+
+[source]
+----
+rnpkeys --import 23D663C894A197250E9E8A4F0530FAAB6619692940B83980EEED19112E4FF254-REDACTED.asc
+rnp --verify rnp-<version>.tar.gz.asc --source rnp-<version>.tar.gz
+rnp --verify rnp-<version>.tar.gz.pq.asc --source rnp-<version>.tar.gz
+----
+
+Both commands must report a good signature, from the signing subkey and
+from the primary key respectively. Releases signed with the previous keys
+are verified with GnuPG as before:
 
 [source]
 ----
