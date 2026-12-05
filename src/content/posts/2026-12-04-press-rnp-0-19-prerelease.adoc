@@ -1,0 +1,56 @@
+---
+title: "Ribose's RNP brings post-quantum cryptography to email"
+date: 2026-12-04 12:00:00
+categories: [press]
+excerpt: The RNP 0.19 prerelease enables Thunderbird's post-quantum pilot.
+---
+*_The RNP 0.19 prerelease enables Thunderbird's post-quantum pilot._*
+
+++[++4 December 2026 – London, United Kingdom++]++
+
+https://www.ribose.com/[Ribose] brings post-quantum cryptography to email with the https://www.rnpgp.org/[RNP] 0.19 prerelease. The release enables https://www.thunderbird.net/[Thunderbird] — the only major email client with OpenPGP end-to-end encryption today — to pilot post-quantum protection for its millions of users.
+
+== Why it matters
+
+CISA and partner agencies have flagged recent AI discoveries that potentially affect cryptography in use and urged faster upgrades to post-quantum algorithms to resist both quantum and conventional attacks.
+
+An encrypted email sent today can be collected now and decrypted later, once a sufficiently powerful quantum computer exists – "harvest now, decrypt later". Sensitive information can remain encrypted in archives for decades. As protection cannot be added afterwards, it must be in place when the message is sent.
+
+== The prerelease
+
+RNP 0.19 implements the post-quantum standard for OpenPGP, RFC 9980, "Post-Quantum Cryptography in OpenPGP" (June 2026), and supports OpenPGP v6 messages. It is the first RNP release with RFC 9980 PQC and v6 support enabled by default, and runs on both supported cryptography backends, Botan and OpenSSL.
+
+The latest RNP software supports:
+
+* Post-quantum protection for email, enabled by default with supported cryptography libraries.
+* Hybrid modes combine post-quantum and classical algorithms, so messages stay protected if one is broken.
+
+Ribose thanks https://www.mtg.de/[MTG AG] and https://www.mozilla.org/[Mozilla], major contributors to RNP's post-quantum work.
+
+“Privacy and confidentiality must survive the quantum age, and private communication must remain private. RNP now brings post-quantum protection to email users — open source, free, and built on open standards,” said Ronald Tse, founder of Ribose.
+
+== Actions for users
+
+RNP users should install RNP 0.19 and generate new keys with post-quantum algorithms to protect new email. Existing keys and messages keep working.
+
+== Availability
+
+RNP is an open-source OpenPGP library with its 0.19 prerelease available at https://www.rnpgp.org/[rnpgp.org], for all major platforms including Linux, macOS and Windows. All RNP releases are dual-signed with conventional and post-quantum signatures.
+
+RNP supports the following PQC algorithms from RFC 9980: ML-DSA-65 with Ed25519, ML-DSA-87 with Ed448, SLH-DSA-SHAKE-128s, SLH-DSA-SHAKE-128f, SLH-DSA-SHAKE-256s, ML-KEM-768 with X25519 and ML-KEM-1024 with X448.
+
+== About Ribose
+
+Ribose creates asymmetric security™ and standardization technologies for industries with heightened cybersecurity needs. A Deloitte Technology FAST 20 company and CVE Numbering Authority, Ribose is certified to leading international security and quality standards. Learn more at https://www.ribose.com/[ribose.com].
+
+Ribose Contact:
+
+Ronald Tse
+
+press@ribose.com
+
+Website: https://www.ribose.com
+
+Twitter: @RiboseUS
+
+Published on Business Wire: https://www.businesswire.com/news/home/20261204188680/en[Ribose's RNP brings post-quantum cryptography to email].
