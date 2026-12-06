@@ -11,8 +11,9 @@ yet, so the ASCII-armored files below are the published copies.
 Used to sign source code packages of https://github.com/rnpgp/rnp/releases[RNP releases].
 It is a version 6 key with post-quantum subkeys (RFC 9580 and
 draft-ietf-openpgp-pqc). Every prebuilt release artifact carries two
-detached signatures: `<name>.asc` made by the classical Ed25519 signing
-subkey and `<name>.pq.asc` by the post-quantum primary key.
+detached signatures: `<name>.asc` made by the classical signing subkeys
+(RSA-4096 and ECDSA P-384, both with SHA-512) and `<name>.pq.asc` by the
+post-quantum primary key.
 
 [cols="1e,5"]
 |===
@@ -29,15 +30,23 @@ subkey and `<name>.pq.asc` by the post-quantum primary key.
 | ML-DSA-87 + Ed448, version 6, created 2026-12-03, expires 2079-12-06
 
 | Signing subkey (classical)
-| `4EB4A58E 88C31CF9 27D4C38B 414996F4 6CDE9386 9024A8B0 48279A65 08EF1538`,
-Ed25519, expires 2028-12-02
+| `DD3A84BC 33C9B26C C3AFF27A 4F6DE2E5 555289DC 51402785 58B54E1C 4424B939`,
+RSA-4096 with SHA-512, expires 2028-12-05
+
+| Signing subkey (classical)
+| `BCED43A4 180D612A BA02D598 5BA1CB6F 0F732979 9A21B4B9 2F318D40 E5D42AEB`,
+ECDSA NIST P-384 with SHA-512, expires 2028-12-05
 
 | Encryption subkey
 | `E4913C7E DC52821D 56FC1D41 57FDCFFC E524EAC9 2EC0C655 89E0BC00 0437BF1C`,
 ML-KEM-1024 + X448, expires 2028-12-02
 
+| Retired signing subkey
+| `4EB4A58E 88C31CF9 27D4C38B 414996F4 6CDE9386 9024A8B0 48279A65 08EF1538`,
+Ed25519, revoked 2026-12-06, superseded by the classical signing subkeys
+
 | Download
-| link:/openpgp/23D663C894A197250E9E8A4F0530FAAB6619692940B83980EEED19112E4FF254-4EB4A58E88C31CF927D4C38B414996F46CDE93869024A8B048279A6508EF1538.asc[ASCII-armored key (.asc)]
+| link:/openpgp/23D663C894A197250E9E8A4F0530FAAB6619692940B83980EEED19112E4FF254-DD3A84BC33C9B26CC3AFF27A4F6DE2E5555289DC5140278558B54E1C4424B939.asc[ASCII-armored key (.asc)]
 |===
 
 == RNP release signing key (previous, 2021 to 2026)
@@ -100,13 +109,13 @@ with post-quantum support, which is the default):
 
 [source]
 ----
-rnpkeys --import 23D663C894A197250E9E8A4F0530FAAB6619692940B83980EEED19112E4FF254-4EB4A58E88C31CF927D4C38B414996F46CDE93869024A8B048279A6508EF1538.asc
+rnpkeys --import 23D663C894A197250E9E8A4F0530FAAB6619692940B83980EEED19112E4FF254-DD3A84BC33C9B26CC3AFF27A4F6DE2E5555289DC5140278558B54E1C4424B939.asc
 rnp --verify rnp-<version>.tar.gz.asc --source rnp-<version>.tar.gz
 rnp --verify rnp-<version>.tar.gz.pq.asc --source rnp-<version>.tar.gz
 ----
 
-Both commands must report a good signature, from the signing subkey and
-from the primary key respectively. Releases signed with the previous keys
+Both commands must report a good signature, from a classical signing
+subkey and from the primary key respectively. Releases signed with the previous keys
 are verified with GnuPG as before:
 
 [source]
