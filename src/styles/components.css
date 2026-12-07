@@ -75,6 +75,13 @@
 }
 .dark .icon-btn { @apply text-slate-300 hover:bg-white/5 hover:text-white; }
 
+/* The hamburger and its drawer are narrow-screen navigation: the inline
+   primary nav takes over at md. ID specificity — a utility class cannot
+   override .icon-btn's unlayered display:grid. */
+@media (min-width: 768px) {
+  #menu-toggle, #mobile-nav { display: none; }
+}
+
 .kbd {
   @apply rounded border border-slate-300 bg-white px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-500;
 }

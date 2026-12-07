@@ -1,84 +1,145 @@
 ---
 import BaseLayout from '../../layouts/Base.astro'
-import PageHero from '../../components/PageHero.astro'
 import OrgCard from '../../components/OrgCard.astro'
 import { partners, supporters, memberships } from '../../lib/collections'
 import { clientMark } from '../../lib/identity'
+import { stats } from '../../lib/registry'
 
 const item = (o: { name: string; full_name?: string; logo?: string; logo_dark?: string; url?: string; legacy?: boolean }) => ({
   mark: clientMark(o), name: o.name, fullName: o.full_name, href: o.url, legacy: o.legacy,
 })
 const membershipsItems = memberships().map(item)
 const partnerItems = [...partners(), ...supporters()].map(item)
+const s = stats()
+
+const facts = [
+  { label: 'Founded', value: '2012' },
+  { label: 'Headquarters', value: 'London, United Kingdom' },
+  { label: 'Second office', value: 'Hong Kong' },
+  { label: 'Open-source suites', value: String(s.suites) },
+  { label: 'Memberships', value: String(membershipsItems.length) },
+  { label: 'Partners & supporters', value: String(partnerItems.length) },
+]
+
+const elsewhere = [
+  { href: '/customers', label: 'Customers', desc: 'The organizations we work for' },
+  { href: '/community', label: 'Community work', desc: 'Non-profits and services we support' },
+  { href: '/company/awards', label: 'Awards', desc: 'Recognition over the years' },
+  { href: '/news', label: 'News', desc: 'The press archive, 2012–present' },
+  { href: 'https://github.com/riboseinc', label: 'GitHub', desc: 'riboseinc and thirty-odd orgs' },
+]
+
+const rail = [
+  { id: 'about', label: 'The company' },
+  { id: 'memberships', label: 'Memberships' },
+  { id: 'partners', label: 'Partners & supporters' },
+  { id: 'contact', label: 'Contact' },
+  { id: 'elsewhere', label: 'Elsewhere' },
+]
 ---
-<BaseLayout title="Company" description="Ribose is an open technology company — contact, memberships, partners, and awards." path="/company">
-  <PageHero eyebrow="Company" title="Company" width="prose">
-    <p class="prose-news mt-6">
-      Ribose builds open-source infrastructure for an interoperable world. Everything we ship is
-      open source — from the standards publication platform behind modern SDO workflows to the
-      OpenPGP library in Mozilla Thunderbird.
-    </p>
-    <p class="prose-news">
-      We participate in the standards community as builders: contributions across ISO committees,
-      IETF tooling, CalConnect, the CVE program (as a CVE Numbering Authority), and the Metaverse
-      Standards Forum. Since 2012 our work has been chronicled on this site.
-    </p>
-    <div class="mt-10 grid gap-3 sm:grid-cols-2">
-      {[
-        { href: '/customers', label: 'Customers', desc: 'The organizations we work for' },
-        { href: '/community', label: 'Community work', desc: 'Non-profits and services we support' },
-        { href: '/company/awards', label: 'Awards', desc: 'Recognition over the years' },
-        { href: '/news', label: 'News archive', desc: '2012–present' },
-      ].map((l) => (
-        <a href={l.href} class="card group block p-4" rel={l.href.startsWith('http') ? 'noopener' : undefined}>
-          <p class="font-semibold group-hover:text-brand-700 dark:group-hover:text-brand-300">{l.label}</p>
-          <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{l.desc}</p>
-        </a>
+<BaseLayout title="Company" description="Ribose is an open technology company — founded 2012, headquartered in London, with an office in Hong Kong. Memberships, partners, and contact." path="/company">
+  <article class="mx-auto max-w-6xl px-4 sm:px-6">
+    <header class="pt-16">
+      <p class="eyebrow text-brand-700 dark:text-brand-400">Company</p>
+      <h1 class="h-display mt-2 text-4xl font-bold sm:text-5xl">The company</h1>
+      <p class="mt-5 max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-400">
+        Ribose builds open-source infrastructure for an interoperable world — the standards
+        publication platforms behind modern SDO workflows and the OpenPGP library inside Mozilla
+        Thunderbird, all in the open, since 2012.
+      </p>
+    </header>
+
+    <dl class="mt-10 grid grid-cols-2 gap-x-6 border-y border-line py-6 sm:grid-cols-3 lg:grid-cols-6 dark:border-slate-800">
+      {facts.map((f) => (
+        <div>
+          <dt class="eyebrow">{f.label}</dt>
+          <dd class="mt-1.5 text-sm font-semibold tabular-nums text-ink dark:text-slate-100">{f.value}</dd>
+        </div>
       ))}
-    </div>
-  </PageHero>
+    </dl>
 
-  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6" aria-labelledby="memberships-heading">
-    <div class="flex items-baseline justify-between gap-4">
-      <h2 id="memberships-heading" class="text-base font-bold tracking-tight text-ink dark:text-slate-100">Memberships</h2>
-      <span class="text-xs font-semibold tabular-nums text-slate-400 dark:text-slate-500">{membershipsItems.length}</span>
-    </div>
-    <p class="mt-1.5 max-w-2xl text-sm text-slate-600 dark:text-slate-400">Organizations Ribose is a member of, contributing to their standards and technical committees.</p>
-    <div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-      {membershipsItems.map((o) => <OrgCard mark={o.mark} name={o.name} fullName={o.fullName} href={o.href} legacy={o.legacy} />)}
-    </div>
-  </section>
+    <div class="grid gap-10 py-12 lg:grid-cols-[13rem_1fr] lg:gap-14">
+      <nav class="lg:sticky lg:top-24 lg:self-start" aria-label="Company sections">
+        <ul class="hidden space-y-2.5 text-sm lg:block">
+          {rail.map((r) => (
+            <li><a href={`#${r.id}`} class="text-slate-500 no-underline hover:text-ink dark:text-slate-400 dark:hover:text-white">{r.label}</a></li>
+          ))}
+        </ul>
+      </nav>
 
-  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6" aria-labelledby="partners-heading">
-    <div class="flex items-baseline justify-between gap-4">
-      <h2 id="partners-heading" class="text-base font-bold tracking-tight text-ink dark:text-slate-100">Partners & supporters</h2>
-      <span class="text-xs font-semibold tabular-nums text-slate-400 dark:text-slate-500">{partnerItems.length}</span>
-    </div>
-    <p class="mt-1.5 max-w-2xl text-sm text-slate-600 dark:text-slate-400">Companies we build with, and organizations that have backed Ribose projects with funding and grants.</p>
-    <div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-      {partnerItems.map((o) => <OrgCard mark={o.mark} name={o.name} fullName={o.fullName} href={o.href} />)}
-    </div>
-  </section>
+      <div class="min-w-0 space-y-16">
+        <section id="about" aria-labelledby="about-heading">
+          <h2 id="about-heading" class="eyebrow">The company</h2>
+          <div class="prose-news mt-4 max-w-2xl">
+            <p>
+              Ribose Group is an open technology company. Everything we ship is open source —
+              from the standards publication platform behind modern SDO workflows to the
+              OpenPGP library in Mozilla Thunderbird.
+            </p>
+            <p>
+              We participate in the standards community as builders: contributions across ISO
+              committees, IETF tooling, CalConnect, the CVE program as a CVE Numbering Authority,
+              and the Metaverse Standards Forum. Our UK headquarters in London and our Hong Kong
+              office keep us close to both the standards world and its implementations.
+            </p>
+          </div>
+        </section>
 
-  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6" aria-labelledby="contact-heading">
-    <h2 id="contact-heading" class="text-base font-bold tracking-tight text-ink dark:text-slate-100">Contact</h2>
-    <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="card p-5">
-        <p class="eyebrow">Headquarters</p>
-        <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">167–169 Great Portland Street, 5th Floor<br />London W1W 5PF<br />United Kingdom</p>
-      </div>
-      <div class="card p-5">
-        <p class="eyebrow">Hong Kong</p>
-        <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">Suite 1109, Central Building<br />1 Pedder Street, Central<br />Hong Kong</p>
-      </div>
-      <div class="card p-5">
-        <p class="eyebrow">Support and feedback</p>
-        <a href="mailto:support@ribose.com" class="mt-3 block text-sm font-medium text-brand-700 no-underline hover:underline dark:text-brand-400">support@ribose.com</a>
-      </div>
-      <div class="card p-5">
-        <p class="eyebrow">Press and marketing</p>
-        <a href="mailto:press@ribose.com" class="mt-3 block text-sm font-medium text-brand-700 no-underline hover:underline dark:text-brand-400">press@ribose.com</a>
+        <section id="memberships" aria-labelledby="memberships-heading">
+          <h2 id="memberships-heading" class="eyebrow">Memberships</h2>
+          <p class="mt-4 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-400">Organizations Ribose is a member of, contributing to their standards and technical committees.</p>
+          <div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
+            {membershipsItems.map((o) => <OrgCard mark={o.mark} name={o.name} fullName={o.fullName} href={o.href} legacy={o.legacy} />)}
+          </div>
+        </section>
+
+        <section id="partners" aria-labelledby="partners-heading">
+          <h2 id="partners-heading" class="eyebrow">Partners &amp; supporters</h2>
+          <p class="mt-4 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-400">Companies we build with, and organizations that have backed Ribose projects with funding and grants.</p>
+          <div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
+            {partnerItems.map((o) => <OrgCard mark={o.mark} name={o.name} fullName={o.fullName} href={o.href} />)}
+          </div>
+        </section>
+
+        <section id="contact" aria-labelledby="contact-heading">
+          <h2 id="contact-heading" class="eyebrow">Contact</h2>
+          <div class="mt-5 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            <div class="border-t border-line pt-4 dark:border-slate-800">
+              <p class="text-sm font-semibold text-ink dark:text-slate-100">Headquarters</p>
+              <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">167–169 Great Portland Street, 5th Floor<br />London W1W 5PF<br />United Kingdom</p>
+            </div>
+            <div class="border-t border-line pt-4 dark:border-slate-800">
+              <p class="text-sm font-semibold text-ink dark:text-slate-100">Hong Kong</p>
+              <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">Suite 1109, Central Building<br />1 Pedder Street, Central<br />Hong Kong</p>
+            </div>
+            <div class="border-t border-line pt-4 dark:border-slate-800">
+              <p class="text-sm font-semibold text-ink dark:text-slate-100">Support &amp; feedback</p>
+              <a href="mailto:support@ribose.com" class="mt-2 block text-sm font-medium text-brand-700 no-underline hover:underline dark:text-brand-400">support@ribose.com</a>
+            </div>
+            <div class="border-t border-line pt-4 dark:border-slate-800">
+              <p class="text-sm font-semibold text-ink dark:text-slate-100">Press &amp; marketing</p>
+              <a href="mailto:press@ribose.com" class="mt-2 block text-sm font-medium text-brand-700 no-underline hover:underline dark:text-brand-400">press@ribose.com</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="elsewhere" aria-labelledby="elsewhere-heading">
+          <h2 id="elsewhere-heading" class="eyebrow">Elsewhere</h2>
+          <ul class="mt-5 divide-y divide-line border-y border-line dark:divide-slate-800 dark:border-slate-800">
+            {elsewhere.map((l) => (
+              <li>
+                <a href={l.href} class="group flex items-baseline justify-between gap-4 py-3.5 no-underline" rel={l.href.startsWith('http') ? 'noopener' : undefined}>
+                  <span>
+                    <span class="font-semibold text-ink group-hover:text-brand-700 dark:text-slate-100 dark:group-hover:text-brand-300">{l.label}</span>
+                    <span class="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">{l.desc}</span>
+                  </span>
+                  <svg class="h-4 w-4 shrink-0 text-slate-300 transition group-hover:text-brand-600 dark:text-slate-600 dark:group-hover:text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
     </div>
-  </section>
+  </article>
 </BaseLayout>
