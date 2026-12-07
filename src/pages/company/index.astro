@@ -9,7 +9,8 @@ const item = (o: { name: string; full_name?: string; logo?: string; logo_dark?: 
   mark: clientMark(o), name: o.name, fullName: o.full_name, href: o.url, legacy: o.legacy,
 })
 const membershipsItems = memberships().map(item)
-const partnerItems = [...partners(), ...supporters()].map(item)
+const partnerItems = partners().map(item)
+const supporterItems = supporters().map(item)
 const s = stats()
 
 const facts = [
@@ -17,8 +18,8 @@ const facts = [
   { label: 'Headquarters', value: 'London, United Kingdom' },
   { label: 'Second office', value: 'Hong Kong' },
   { label: 'Open-source suites', value: String(s.suites) },
+  { label: 'Partners', value: String(partnerItems.length) },
   { label: 'Memberships', value: String(membershipsItems.length) },
-  { label: 'Partners & supporters', value: String(partnerItems.length) },
 ]
 
 const elsewhere = [
@@ -31,8 +32,9 @@ const elsewhere = [
 
 const rail = [
   { id: 'about', label: 'The company' },
+  { id: 'partners', label: 'Partners' },
+  { id: 'supporters', label: 'Supporters' },
   { id: 'memberships', label: 'Memberships' },
-  { id: 'partners', label: 'Partners & supporters' },
   { id: 'contact', label: 'Contact' },
   { id: 'elsewhere', label: 'Elsewhere' },
 ]
@@ -85,19 +87,27 @@ const rail = [
           </div>
         </section>
 
-        <section id="memberships" aria-labelledby="memberships-heading">
-          <h2 id="memberships-heading" class="eyebrow">Memberships</h2>
-          <p class="mt-4 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-400">Organizations Ribose is a member of, contributing to their standards and technical committees.</p>
+        <section id="partners" aria-labelledby="partners-heading">
+          <h2 id="partners-heading" class="eyebrow">Partners</h2>
+          <p class="mt-4 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-400">Sales partners we work with to bring Ribose technology to market.</p>
           <div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
-            {membershipsItems.map((o) => <OrgCard mark={o.mark} name={o.name} fullName={o.fullName} href={o.href} legacy={o.legacy} />)}
+            {partnerItems.map((o) => <OrgCard mark={o.mark} name={o.name} fullName={o.fullName} href={o.href} />)}
           </div>
         </section>
 
-        <section id="partners" aria-labelledby="partners-heading">
-          <h2 id="partners-heading" class="eyebrow">Partners &amp; supporters</h2>
-          <p class="mt-4 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-400">Companies we build with, and organizations that have backed Ribose projects with funding and grants.</p>
+        <section id="supporters" aria-labelledby="supporters-heading">
+          <h2 id="supporters-heading" class="eyebrow">Supporters</h2>
+          <p class="mt-4 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-400">Organizations that have backed Ribose projects with funding and grants.</p>
           <div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
-            {partnerItems.map((o) => <OrgCard mark={o.mark} name={o.name} fullName={o.fullName} href={o.href} />)}
+            {supporterItems.map((o) => <OrgCard mark={o.mark} name={o.name} fullName={o.fullName} href={o.href} />)}
+          </div>
+        </section>
+
+        <section id="memberships" aria-labelledby="memberships-heading">
+          <h2 id="memberships-heading" class="eyebrow">Memberships</h2>
+          <p class="mt-4 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-400">Standards bodies and consortia Ribose supports through membership, contributing to their committees.</p>
+          <div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
+            {membershipsItems.map((o) => <OrgCard mark={o.mark} name={o.name} fullName={o.fullName} href={o.href} legacy={o.legacy} />)}
           </div>
         </section>
 
