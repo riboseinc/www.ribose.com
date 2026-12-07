@@ -11,7 +11,9 @@ export interface BrandMark {
   light: string
   /** path to the dark-mode mark (omit if the light mark works on both) */
   dark?: string
-  treatment?: 'darkMono' | 'lightInk' | 'large'
+  treatment?: 'darkMono' | 'lightInk' | 'darkPaper' | 'large'
+  /** dark-only: render the light mark as a white silhouette */
+  darkMono?: boolean
 }
 
 // ---- Suites: symbol pairs under public/suites/{id}/symbol* ----
@@ -71,7 +73,7 @@ const PRODUCT_MARKS: Record<string, BrandMark> = {
 }
 
 export const productMarkFor = (origin: string): BrandMark | undefined =>
-  PRODUCT_MARKS[origin]
+  PRODUCT_MARKS[origin] ?? suiteMark(origin.toLowerCase(), origin)
 
 // ---- Clients & partners: logo files under public/logos/ ----
 
@@ -82,7 +84,11 @@ export const productMarkFor = (origin: string): BrandMark | undefined =>
 //   in light mode (until a light variant exists).
 // large: reads better slightly larger than the wall default.
 const LIGHT_INK = new Set(['ngi-zero-pet.svg', 'expresslang.svg'])
+// dark artwork with no dark variant: sit on a small white chip in dark mode
+const DARK_PAPER = new Set(['itu.svg', 'iho.svg'])
 const LARGE = new Set(['thunderbird.svg', 'ogc.svg'])
+// multicolour marks with no dark variant: white silhouette in dark mode
+const DARK_MONO = new Set(['ogc.svg'])
 
 export const clientMark = (client: {
   name: string
@@ -96,5 +102,7 @@ export const clientMark = (client: {
     dark: client.logo_dark ? `/logos/${client.logo_dark}` : undefined,
     ...(LARGE.has(client.logo) ? { treatment: 'large' as const } : {}),
     ...(LIGHT_INK.has(client.logo) ? { treatment: 'lightInk' as const } : {}),
+    ...(DARK_PAPER.has(client.logo) ? { treatment: 'darkPaper' as const } : {}),
+    ...(DARK_MONO.has(client.logo) ? { darkMono: true } : {}),
   }
 }
