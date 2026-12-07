@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/Base.astro'
+import PageHero from '../components/PageHero.astro'
+import OrgCard from '../components/OrgCard.astro'
+import { nonprofits } from '../lib/collections'
+import { clientMark } from '../lib/identity'
+
+const orgs = nonprofits().map((n) => ({ mark: clientMark(n), name: n.name, fullName: n.full_name, url: n.url }))
+---
+<BaseLayout title="Community" description="The non-profit organizations, open registries, and community services Ribose supports with engineering and stewardship." path="/community">
+  <PageHero eyebrow="Community" title="Community work" lede="Non-profit organizations, open registries, and community services we support with engineering and stewardship." />
+
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6" aria-labelledby="community-work-heading">
+    <h2 id="community-work-heading" class="sr-only">Organizations we support</h2>
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+      {orgs.map((o) => <OrgCard mark={o.mark} name={o.name} fullName={o.fullName} href={o.url} />)}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="rounded-2xl border border-line bg-white p-8 text-center dark:border-slate-800 dark:bg-ink-2">
+      <h2 class="text-xl font-bold">Build with us</h2>
+      <p class="mx-auto mt-2 max-w-xl text-sm text-slate-600 dark:text-slate-400">Everything we ship is open source, across riboseinc and thirty-odd organizations on GitHub.</p>
+      <a href="https://github.com/riboseinc" class="btn-solid mt-6" rel="noopener">riboseinc on GitHub</a>
+    </div>
+  </section>
+</BaseLayout>
