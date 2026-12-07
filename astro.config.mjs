@@ -71,6 +71,7 @@ export default defineConfig({
   },
   redirects: {
     '/security/feedback': '/security',
+    '/about': '/company',
     '/public_feedback': '/feedback',
     '/advisories': '/security/advisories',
     '/advisories/ra-2021-05-30': '/security/advisories/ra-2021-05-30',
