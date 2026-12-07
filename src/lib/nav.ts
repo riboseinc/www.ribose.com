@@ -14,10 +14,11 @@ export interface NavItem {
 
 export const navItems: readonly NavItem[] = Object.freeze([
   { href: '/platforms', key: 'nav.platforms', desc: platforms.map((p) => p.name).join(' & ') },
-  { href: '/technologies', key: 'nav.technologies', desc: 'Our open-source product suites' },
-  { href: '/news', key: 'nav.news', desc: 'Press archive since 2012' },
+  { href: '/technologies', key: 'nav.technologies', desc: 'Our open-source suites' },
   { href: '/customers', key: 'nav.customers', desc: 'The organizations we work for' },
-  { href: '/company', key: 'nav.company', desc: 'About Ribose and awards' },
+  { href: '/community', key: 'nav.community', desc: 'The non-profits and community work we support' },
+  { href: '/news', key: 'nav.news', desc: 'Press archive since 2012' },
+  { href: '/company', key: 'nav.company', desc: 'About Ribose, memberships, partners, awards' },
   { href: '/security', key: 'nav.security', desc: 'Advisories, CVE program, disclosure' },
 ])
 

@@ -5,13 +5,15 @@
 # Entries without a `logo` render their name as a wordmark.
 # `url` is the organization site, linked from the card.
 partners:
-  - { id: g10code, logo: g10code.svg, logo_dark: g10code-white.svg, name: G10Code }
-  - { id: intevation, logo: intevation.svg, logo_dark: intevation-white.svg, name: Intevation }
+  - { id: g10code, logo: g10code.svg, logo_dark: g10code-white.svg, name: G10Code, url: https://g10code.com }
+  - { id: intevation, logo: intevation.svg, logo_dark: intevation-white.svg, name: Intevation, url: https://intevation.de }
   - { id: plews, name: Plews Consulting, url: https://www.plewsconsulting.co.jp }
 supporters:
-  - { id: nlnet, logo: nlnet.svg, logo_dark: nlnet-white.svg, name: NLnet Foundation }
-  - { id: ngi, logo: ngi-zero-pet.svg, name: NGI, full_name: Next Generation Internet }
+  - { id: nlnet, logo: nlnet.svg, logo_dark: nlnet-white.svg, name: NLnet Foundation, url: https://nlnet.nl }
+  - { id: ngi, logo: ngi-zero-pet.svg, name: NGI, full_name: Next Generation Internet, url: https://ngi.eu }
 nonprofits:
+  - { id: iso, logo: iso.svg, name: ISO, full_name: International Organization for Standardization, url: https://www.iso.org }
+  - { id: iec, logo: iec.svg, name: IEC, full_name: International Electrotechnical Commission, url: https://www.iec.ch }
   - { id: iso24229, logo: iso24229.svg, name: ISO 24229 Registry, url: https://www.iso24229.org }
   - { id: atmospheris, logo: atmospheris.svg, name: Atmospheris, url: https://www.atmospheris.org }
   - { id: untded, logo: untded.svg, logo_dark: untded-dark.svg, name: UN/TDED, full_name: United Nations Trade Data Elements Directory, url: https://www.untded.org }
