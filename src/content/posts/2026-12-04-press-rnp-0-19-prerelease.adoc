@@ -53,4 +53,10 @@ Website: https://www.ribose.com
 
 Twitter: @RiboseUS
 
-Published on Business Wire: https://www.businesswire.com/news/home/20261204188680/en[Ribose's RNP brings post-quantum cryptography to email].
+---
+
+Originally published at:
+
+* https://www.businesswire.com/news/home/20261204188680/en/Riboses-RNP-Brings-Post-Quantum-Cryptography-to-Email[Business Wire: Ribose's RNP brings post-quantum cryptography to email]
+* https://www.businesswire.com/news/home/20261204032593/zh-HK/[Business Wire Chinese Traditional: Ribose RNP 將後量子密碼技術帶進電子郵件世界]
+* https://www.businesswire.com/news/home/20261204700751/zh-CN/[Business Wire Chinese Simplified: Ribose RNP 将后量子密码技术引入电子邮件领域]
