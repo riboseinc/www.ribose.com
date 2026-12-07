@@ -38,9 +38,16 @@ describe('nonprofits', () => {
   it('lists every supported non-profit and community service with its site URL', () => {
     const ns = nonprofits()
     expect(ns.map((n) => n.id)).toEqual([
-      'iso24229', 'atmospheris', 'untded', 'ituob', 'enosema', 'expresslang',
+      'iso', 'iec', 'iso24229', 'atmospheris', 'untded', 'ituob', 'enosema', 'expresslang',
     ])
     expect(ns.every((n) => n.url?.startsWith('https://'))).toBe(true)
+  })
+
+  it('ISO and IEC are community work, not customers', () => {
+    expect(clients().map((c) => c.id)).not.toContain('iso')
+    expect(clients().map((c) => c.id)).not.toContain('iec')
+    expect(nonprofits().find((n) => n.id === 'iso')?.full_name).toBe('International Organization for Standardization')
+    expect(nonprofits().find((n) => n.id === 'iec')?.full_name).toBe('International Electrotechnical Commission')
   })
 })
 

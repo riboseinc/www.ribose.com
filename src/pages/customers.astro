@@ -2,51 +2,55 @@
 import BaseLayout from '../layouts/Base.astro'
 import PageHero from '../components/PageHero.astro'
 import OrgCard from '../components/OrgCard.astro'
-import { clients, partners, supporters, nonprofits, memberships } from '../lib/collections'
+import { clients } from '../lib/collections'
 import { clientMark } from '../lib/identity'
 
-interface Org {
-  name: string; full_name?: string; logo?: string; logo_dark?: string
-  url?: string; legacy?: boolean
-}
-const item = (o: Org) => ({
-  mark: clientMark(o), name: o.name, fullName: o.full_name, href: o.url, legacy: o.legacy,
-})
 const all = clients()
 const byGroup = (id: string) => all.filter((c) => c.group === id)
-const sections = [
-  { id: 'sdo', title: 'Standards bodies & SDOs', lede: 'Standards developing organizations and international bodies.', divider: false, items: byGroup('sdo').map(item) },
-  { id: 'gov', title: 'Government & agencies', lede: 'Public-sector institutions and national agencies.', divider: false, items: byGroup('gov').map(item) },
-  { id: 'industry', title: 'Industry & institutions', lede: 'Companies and institutions that rely on our technology.', divider: false, items: byGroup('industry').map(item) },
-  { id: 'partners', title: 'Partners', lede: 'Companies we build with.', divider: true, items: partners().map(item) },
-  { id: 'supporters', title: 'Supporters', lede: 'Organizations that have backed Ribose projects with funding and grants.', divider: false, items: supporters().map(item) },
-  { id: 'memberships', title: 'Memberships', lede: 'Organizations Ribose is a member of, contributing to their standards and technical committees.', divider: false, items: memberships().map(item) },
-  { id: 'community', title: 'Community work', lede: 'Non-profit organizations, open registries, and community services we support with engineering and stewardship.', divider: false, items: nonprofits().map(item) },
+const item = (c: (typeof all)[number]) => ({
+  mark: clientMark(c), name: c.name, fullName: c.full_name, group: c.group,
+})
+const groups = [
+  { id: 'sdo', label: 'Standards bodies' },
+  { id: 'gov', label: 'Government' },
+  { id: 'industry', label: 'Industry' },
+]
+const tabs = [
+  { id: 'all', label: 'All', count: all.length },
+  ...groups.map((g) => ({ ...g, count: byGroup(g.id).length })),
 ]
 ---
-<BaseLayout title="Customers" description="The standards bodies, governments, and enterprises that rely on Ribose technology." path="/customers">
-  <PageHero eyebrow="Customers" title="The organizations we work for" lede="From the world's largest standards bodies to national regulators. Many engagements are confidential and not described here." />
+<BaseLayout title="Customers" description="The standards bodies, government agencies, and enterprises that rely on Ribose technology." path="/customers">
+  <PageHero eyebrow="Customers" title="The organizations we work for" lede="The standards bodies, government agencies, and enterprises that rely on Ribose technology." />
 
-  {sections.map((section) => (
-    <section class:list={['mx-auto max-w-6xl px-4 py-10 sm:px-6', section.divider && 'border-t border-line dark:border-slate-800']} aria-labelledby={`section-${section.id}`}>
-      <div class="flex items-baseline justify-between gap-4">
-        <h2 id={`section-${section.id}`} class="text-base font-bold tracking-tight text-ink dark:text-slate-100">{section.title}</h2>
-        <span class="text-xs font-semibold tabular-nums text-slate-400 dark:text-slate-500">{section.items.length}</span>
-      </div>
-      <p class="mt-1.5 max-w-2xl text-sm text-slate-600 dark:text-slate-400">{section.lede}</p>
-      <div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-        {section.items.map((org) => (
-          <OrgCard mark={org.mark} name={org.name} fullName={org.fullName} href={org.href} legacy={org.legacy} />
-        ))}
-      </div>
-    </section>
-  ))}
-
-  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-    <div class="rounded-2xl border border-line bg-white p-8 text-center dark:border-slate-800 dark:bg-ink-2">
-      <h2 class="text-xl font-bold">Building a standard or a registry?</h2>
-      <p class="mx-auto mt-2 max-w-xl text-sm text-slate-600 dark:text-slate-400">Talk to us about authoring platforms, terminology portals, and certification infrastructure.</p>
-      <a href="mailto:info@ribose.com" class="btn-solid mt-6">info@ribose.com</a>
+  <section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6" aria-labelledby="customers-heading">
+    <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter customers">
+      {tabs.map((tab) => (
+        <button type="button" class="news-filter-chip" data-customer-filter={tab.id} aria-pressed={tab.id === 'all' ? 'true' : 'false'}>
+          {tab.label}
+          <span class="text-[10px] tabular-nums opacity-60">{tab.count}</span>
+        </button>
+      ))}
+    </div>
+    <h2 id="customers-heading" class="sr-only">Customers</h2>
+    <div id="customers-grid" class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+      {all.map((c) => {
+        const o = item(c)
+        return <OrgCard mark={o.mark} name={o.name} fullName={o.fullName} group={o.group} />
+      })}
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const grid = document.getElementById('customers-grid')
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-customer-filter]')]
+  const cards = grid ? [...grid.querySelectorAll<HTMLElement>('[data-group]')] : []
+  const apply = (filter: string) => {
+    for (const btn of buttons) btn.setAttribute('aria-pressed', String(btn.dataset.customerFilter === filter))
+    for (const card of cards) card.hidden = filter !== 'all' && card.dataset.group !== filter
+  }
+  for (const btn of buttons) {
+    btn.addEventListener('click', () => apply(btn.dataset.customerFilter ?? 'all'))
+  }
+</script>

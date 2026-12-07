@@ -1,8 +1,17 @@
 ---
 import BaseLayout from '../../layouts/Base.astro'
 import PageHero from '../../components/PageHero.astro'
+import OrgCard from '../../components/OrgCard.astro'
+import { partners, supporters, memberships } from '../../lib/collections'
+import { clientMark } from '../../lib/identity'
+
+const item = (o: { name: string; full_name?: string; logo?: string; logo_dark?: string; url?: string; legacy?: boolean }) => ({
+  mark: clientMark(o), name: o.name, fullName: o.full_name, href: o.url, legacy: o.legacy,
+})
+const membershipsItems = memberships().map(item)
+const partnerItems = [...partners(), ...supporters()].map(item)
 ---
-<BaseLayout title="Company" description="Ribose is an open technology company. History, awards, and how we work." path="/company">
+<BaseLayout title="Company" description="Ribose is an open technology company — contact, memberships, partners, and awards." path="/company">
   <PageHero eyebrow="Company" title="Company" width="prose">
     <p class="prose-news mt-6">
       Ribose builds open-source infrastructure for an interoperable world. Everything we ship is
@@ -16,9 +25,10 @@ import PageHero from '../../components/PageHero.astro'
     </p>
     <div class="mt-10 grid gap-3 sm:grid-cols-2">
       {[
+        { href: '/customers', label: 'Customers', desc: 'The organizations we work for' },
+        { href: '/community', label: 'Community work', desc: 'Non-profits and services we support' },
         { href: '/company/awards', label: 'Awards', desc: 'Recognition over the years' },
         { href: '/news', label: 'News archive', desc: '2012–present' },
-        { href: 'https://github.com/riboseinc', label: 'GitHub', desc: 'riboseinc and ~30 orgs' },
       ].map((l) => (
         <a href={l.href} class="card group block p-4" rel={l.href.startsWith('http') ? 'noopener' : undefined}>
           <p class="font-semibold group-hover:text-brand-700 dark:group-hover:text-brand-300">{l.label}</p>
@@ -27,4 +37,48 @@ import PageHero from '../../components/PageHero.astro'
       ))}
     </div>
   </PageHero>
+
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6" aria-labelledby="memberships-heading">
+    <div class="flex items-baseline justify-between gap-4">
+      <h2 id="memberships-heading" class="text-base font-bold tracking-tight text-ink dark:text-slate-100">Memberships</h2>
+      <span class="text-xs font-semibold tabular-nums text-slate-400 dark:text-slate-500">{membershipsItems.length}</span>
+    </div>
+    <p class="mt-1.5 max-w-2xl text-sm text-slate-600 dark:text-slate-400">Organizations Ribose is a member of, contributing to their standards and technical committees.</p>
+    <div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+      {membershipsItems.map((o) => <OrgCard mark={o.mark} name={o.name} fullName={o.fullName} href={o.href} legacy={o.legacy} />)}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6" aria-labelledby="partners-heading">
+    <div class="flex items-baseline justify-between gap-4">
+      <h2 id="partners-heading" class="text-base font-bold tracking-tight text-ink dark:text-slate-100">Partners & supporters</h2>
+      <span class="text-xs font-semibold tabular-nums text-slate-400 dark:text-slate-500">{partnerItems.length}</span>
+    </div>
+    <p class="mt-1.5 max-w-2xl text-sm text-slate-600 dark:text-slate-400">Companies we build with, and organizations that have backed Ribose projects with funding and grants.</p>
+    <div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+      {partnerItems.map((o) => <OrgCard mark={o.mark} name={o.name} fullName={o.fullName} href={o.href} />)}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6" aria-labelledby="contact-heading">
+    <h2 id="contact-heading" class="text-base font-bold tracking-tight text-ink dark:text-slate-100">Contact</h2>
+    <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="card p-5">
+        <p class="eyebrow">Headquarters</p>
+        <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">167–169 Great Portland Street, 5th Floor<br />London W1W 5PF<br />United Kingdom</p>
+      </div>
+      <div class="card p-5">
+        <p class="eyebrow">Hong Kong</p>
+        <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">Suite 1109, Central Building<br />1 Pedder Street, Central<br />Hong Kong</p>
+      </div>
+      <div class="card p-5">
+        <p class="eyebrow">Support and feedback</p>
+        <a href="mailto:support@ribose.com" class="mt-3 block text-sm font-medium text-brand-700 no-underline hover:underline dark:text-brand-400">support@ribose.com</a>
+      </div>
+      <div class="card p-5">
+        <p class="eyebrow">Press and marketing</p>
+        <a href="mailto:press@ribose.com" class="mt-3 block text-sm font-medium text-brand-700 no-underline hover:underline dark:text-brand-400">press@ribose.com</a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

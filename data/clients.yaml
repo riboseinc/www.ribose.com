@@ -5,8 +5,6 @@
 clients:
   - { id: oiml, group: sdo, logo: oiml.svg, logo_dark: oiml-dark.svg, name: OIML, full_name: International Organization of Legal Metrology, note: OIML SMART platform (Bulletin digitalization pending) }
   - { id: bipm, group: sdo, logo: bipm.svg, logo_dark: bipm-white.svg, name: BIPM, full_name: International Bureau of Weights and Measures, note: machine-readable CGPM/CIPM outcomes, semantic SI Brochure }
-  - { id: iso, group: sdo, logo: iso.svg, name: ISO, full_name: International Organization for Standardization, note: Metanorma authoring; Geolexica for ISO/TC 211 }
-  - { id: iec, group: sdo, logo: iec.svg, name: IEC, full_name: International Electrotechnical Commission, note: PubID, Relaton data }
   - { id: itu, group: sdo, logo: itu.svg, name: ITU, full_name: International Telecommunication Union, note: publication tooling }
   - { id: ieee-sa, group: sdo, logo: ieee.svg, name: IEEE SA, full_name: IEEE Standards Association, note: PubID implementation }
   - { id: bsi, group: sdo, logo: bsi.svg, logo_dark: bsi-dark.svg, name: BSI, full_name: British Standards Institution, note: PubID for BSI publications }
