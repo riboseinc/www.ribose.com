@@ -21,14 +21,14 @@ const toDocs = (files: Record<string, string>): CollectionDoc[] =>
 export const awards = (): CollectionDoc[] => toDocs(awardFiles)
 
 export interface Client {
-  id: string; group: string; logo: string; logo_dark?: string; name: string; note?: string
+  id: string; group: string; logo: string; logo_dark?: string; name: string; full_name?: string; note?: string
 }
 export const clients = (): Client[] =>
   Object.freeze((parseYaml(clientsRaw) as { clients: Client[] }).clients)
 
 import partnersRaw from '../../data/partners.yaml?raw'
 export interface PartnerOrSupporter {
-  id: string; logo?: string; logo_dark?: string; name: string; url?: string
+  id: string; logo?: string; logo_dark?: string; name: string; full_name?: string; url?: string
 }
 const partnerFile = parseYaml(partnersRaw) as {
   partners: PartnerOrSupporter[]; supporters: PartnerOrSupporter[]; nonprofits: PartnerOrSupporter[]
@@ -38,7 +38,7 @@ export const supporters = (): PartnerOrSupporter[] => Object.freeze(partnerFile.
 export const nonprofits = (): PartnerOrSupporter[] => Object.freeze(partnerFile.nonprofits)
 
 import membershipsRaw from '../../data/memberships.yaml?raw'
-export interface Membership { id: string; logo?: string; logo_dark?: string; name: string; url: string; legacy?: boolean }
+export interface Membership { id: string; logo?: string; logo_dark?: string; name: string; full_name?: string; url: string; legacy?: boolean }
 export const memberships = (): Membership[] =>
   Object.freeze((parseYaml(membershipsRaw) as { memberships: Membership[] }).memberships)
 

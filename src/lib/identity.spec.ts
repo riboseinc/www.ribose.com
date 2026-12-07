@@ -30,6 +30,10 @@ describe('productMarkFor', () => {
     expect(productMarkFor('PubID')?.light).toBe('/logos/pubid.svg')
   })
 
+  it('falls back to the suite symbol for origins without an explicit mark', () => {
+    expect(productMarkFor('Fontist')?.light).toBe('/suites/fontist/symbol.svg')
+  })
+
   it('returns undefined for unknown origins', () => {
     expect(productMarkFor('Nobody')).toBeUndefined()
   })
@@ -51,7 +55,11 @@ describe('clientMark', () => {
     expect(clientMark({ name: 'NGI', logo: 'ngi-zero-pet.svg' }).treatment).toBe('lightInk')
   })
 
-  it('returns undefined when the entry has no logo (letter tile fallback)', () => {
+  it('returns undefined when the entry has no logo (wordmark fallback)', () => {
     expect(clientMark({ name: 'Plews Consulting' })).toBeUndefined()
+  })
+
+  it('marks the Ogc mark as a white silhouette in dark mode', () => {
+    expect(clientMark({ name: 'OGC', logo: 'ogc.svg' })?.darkMono).toBe(true)
   })
 })
