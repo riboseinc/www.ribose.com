@@ -1,0 +1,39 @@
+---
+// One organization on /customers: the mark (or a wordmark when no logo
+// exists), the full name, an optional link affordance, and a legacy tag.
+// The name is visible text, so the mark is decorative for assistive tech.
+import BrandMark from './BrandMark.astro'
+import type { BrandMark as BrandMarkType } from '../lib/identity'
+
+interface Props {
+  mark?: BrandMarkType
+  name: string
+  fullName?: string
+  href?: string
+  legacy?: boolean
+}
+
+const { mark, name, fullName, href, legacy = false } = Astro.props
+const label = fullName ?? name
+const imgClass = mark?.treatment === 'large'
+  ? 'h-14 w-auto max-w-[10.5rem] object-contain object-left'
+  : 'h-10 w-auto max-w-[9rem] object-contain object-left'
+const Tag = href ? 'a' : 'div'
+---
+<Tag
+  class:list={['card reveal group relative flex min-h-32 flex-col justify-between p-5', href && 'no-underline']}
+  {...(href ? { href, 'aria-label': `${label} — their website` } : {})}
+>
+  {href && (
+    <svg class="absolute right-3 top-3 h-3.5 w-3.5 text-slate-300 transition group-hover:text-brand-600 dark:text-slate-600 dark:group-hover:text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+  )}
+  <div class="flex min-h-12 items-center">
+    {mark
+      ? <BrandMark mark={mark} name={name} decorative imgClass={imgClass} />
+      : <span class="text-[15px] font-bold leading-snug tracking-tight text-slate-700 dark:text-slate-200">{name}</span>}
+  </div>
+  <div class="mt-3">
+    <p class="text-[13px] font-medium leading-snug text-slate-600 dark:text-slate-300">{label}</p>
+    {legacy && <span class="mt-1.5 inline-block rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:bg-slate-800 dark:text-slate-400">legacy</span>}
+  </div>
+</Tag>

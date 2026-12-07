@@ -195,11 +195,11 @@
 					<path class="st5" d="M53.3-64.7h1.1v0.6h-1.1v3.8c0,0.4,0.1,0.7,0.6,0.7c0.2,0,0.4,0,0.6,0v0.6c-0.2,0-0.4,0-0.6,0
 						c-0.9,0-1.2-0.3-1.2-1.3v-3.9h-1v-0.6h1v-1.7h0.7V-64.7z"/>
 					<defs>
-						<filter id="Adobe_OpacityMaskFilter" filterUnits="userSpaceOnUse" x="56" y="-66.9" width="0.7" height="7.8">
+						<filter id="Adobe_OpacityMaskFilter" filterUnits="userSpaceOnUse" x="56" y="-66.9" width="300" height="100.2">
 							<feColorMatrix  type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
 						</filter>
 					</defs>
-					<mask maskUnits="userSpaceOnUse" x="56" y="-66.9" width="0.7" height="7.8" id="mask-2_1_">
+					<mask maskUnits="userSpaceOnUse" x="56" y="-66.9" width="300" height="100.2" id="mask-2_1_">
 						<g class="st6">
 							<polygon id="path-1_1_" class="st7" points="0,0 99.8,0 99.8,-99.8 0,-99.8 							"/>
 						</g>
@@ -244,11 +244,11 @@
 						c-0.2,0-0.3,0-0.4,0c-0.7,0-0.8-0.4-0.8-1h0c-0.5,0.7-1,1.1-2.1,1.1c-1,0-1.9-0.5-1.9-1.6c0-1.6,1.5-1.6,3-1.8
 						c0.6-0.1,0.9-0.1,0.9-0.8c0-0.9-0.7-1.2-1.5-1.2c-0.9,0-1.5,0.4-1.5,1.3H71.5z"/>
 					<defs>
-						<filter id="Adobe_OpacityMaskFilter_4_" filterUnits="userSpaceOnUse" x="77.8" y="-66.9" width="0.7" height="7.8">
+						<filter id="Adobe_OpacityMaskFilter_4_" filterUnits="userSpaceOnUse" x="77.8" y="-66.9" width="300" height="100.2">
 							<feColorMatrix  type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
 						</filter>
 					</defs>
-					<mask maskUnits="userSpaceOnUse" x="77.8" y="-66.9" width="0.7" height="7.8" id="mask-2_5_">
+					<mask maskUnits="userSpaceOnUse" x="77.8" y="-66.9" width="300" height="100.2" id="mask-2_5_">
 						<g class="st15">
 							<polygon id="path-1_5_" class="st7" points="0,0 99.8,0 99.8,-99.8 0,-99.8 							"/>
 						</g>
@@ -377,11 +377,11 @@
 					<path class="st36" d="M70.7-52.6h0.7v3.1h0c0.3-0.7,1-1.1,1.8-1.1c1.6,0,2.1,0.8,2.1,2.2v3.6h-0.7v-3.5c0-1-0.3-1.7-1.4-1.7
 						c-1.1,0-1.7,0.8-1.8,1.9v3.3h-0.7V-52.6z"/>
 					<defs>
-						<filter id="Adobe_OpacityMaskFilter_15_" filterUnits="userSpaceOnUse" x="77.1" y="-52.6" width="0.7" height="7.8">
+						<filter id="Adobe_OpacityMaskFilter_15_" filterUnits="userSpaceOnUse" x="77.1" y="-52.6" width="300" height="100.2">
 							<feColorMatrix  type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
 						</filter>
 					</defs>
-					<mask maskUnits="userSpaceOnUse" x="77.1" y="-52.6" width="0.7" height="7.8" id="mask-2_16_">
+					<mask maskUnits="userSpaceOnUse" x="77.1" y="-52.6" width="300" height="100.2" id="mask-2_16_">
 						<g class="st37">
 							<polygon id="path-1_16_" class="st7" points="0,0 99.8,0 99.8,-99.8 0,-99.8 							"/>
 						</g>
@@ -464,11 +464,11 @@
 					<path class="st50" d="M41.4-36h0.7v1h0c0.3-0.7,1-1.1,1.8-1.1c1.6,0,2.1,0.8,2.1,2.2v3.6h-0.7v-3.5c0-1-0.3-1.7-1.4-1.7
 						c-1.1,0-1.7,0.8-1.8,1.9v3.3h-0.7V-36z"/>
 					<defs>
-						<filter id="Adobe_OpacityMaskFilter_22_" filterUnits="userSpaceOnUse" x="47.9" y="-38.2" width="0.7" height="7.8">
+						<filter id="Adobe_OpacityMaskFilter_22_" filterUnits="userSpaceOnUse" x="47.9" y="-38.2" width="300" height="100.2">
 							<feColorMatrix  type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
 						</filter>
 					</defs>
-					<mask maskUnits="userSpaceOnUse" x="47.9" y="-38.2" width="0.7" height="7.8" id="mask-2_23_">
+					<mask maskUnits="userSpaceOnUse" x="47.9" y="-38.2" width="300" height="100.2" id="mask-2_23_">
 						<g class="st51">
 							<polygon id="path-1_23_" class="st7" points="0,0 99.8,0 99.8,-99.8 0,-99.8 							"/>
 						</g>
@@ -513,11 +513,11 @@
 					<path class="st58" d="M63.4-36h1.1v0.6h-1.1v3.8c0,0.4,0.1,0.7,0.6,0.7c0.2,0,0.4,0,0.6,0v0.6c-0.2,0-0.4,0-0.6,0
 						c-0.9,0-1.2-0.3-1.2-1.3v-3.9h-1V-36h1v-1.7h0.7V-36z"/>
 					<defs>
-						<filter id="Adobe_OpacityMaskFilter_26_" filterUnits="userSpaceOnUse" x="66.1" y="-38.2" width="0.7" height="7.8">
+						<filter id="Adobe_OpacityMaskFilter_26_" filterUnits="userSpaceOnUse" x="66.1" y="-38.2" width="300" height="100.2">
 							<feColorMatrix  type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
 						</filter>
 					</defs>
-					<mask maskUnits="userSpaceOnUse" x="66.1" y="-38.2" width="0.7" height="7.8" id="mask-2_27_">
+					<mask maskUnits="userSpaceOnUse" x="66.1" y="-38.2" width="300" height="100.2" id="mask-2_27_">
 						<g class="st59">
 							<polygon id="path-1_27_" class="st7" points="0,0 99.8,0 99.8,-99.8 0,-99.8 							"/>
 						</g>

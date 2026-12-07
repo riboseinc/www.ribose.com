@@ -2,19 +2,19 @@
 # fund or adopt our work), and community (non-profit organizations and
 # community services we support with engineering and stewardship).
 # Shown on /customers only, never the index.
-# Entries without a `logo` render as a letter tile. `url` is the
-# organization site, linked from the card.
+# Entries without a `logo` render their name as a wordmark.
+# `url` is the organization site, linked from the card.
 partners:
   - { id: g10code, logo: g10code.svg, logo_dark: g10code-white.svg, name: G10Code }
   - { id: intevation, logo: intevation.svg, logo_dark: intevation-white.svg, name: Intevation }
   - { id: plews, name: Plews Consulting, url: https://www.plewsconsulting.co.jp }
 supporters:
   - { id: nlnet, logo: nlnet.svg, logo_dark: nlnet-white.svg, name: NLnet Foundation }
-  - { id: ngi, logo: ngi-zero-pet.svg, name: NGI }
+  - { id: ngi, logo: ngi-zero-pet.svg, name: NGI, full_name: Next Generation Internet }
 nonprofits:
   - { id: iso24229, logo: iso24229.svg, name: ISO 24229 Registry, url: https://www.iso24229.org }
   - { id: atmospheris, logo: atmospheris.svg, name: Atmospheris, url: https://www.atmospheris.org }
-  - { id: untded, logo: untded.svg, logo_dark: untded-dark.svg, name: UN/TDED, url: https://www.untded.org }
+  - { id: untded, logo: untded.svg, logo_dark: untded-dark.svg, name: UN/TDED, full_name: United Nations Trade Data Elements Directory, url: https://www.untded.org }
   - { id: ituob, logo: ituob.png, logo_dark: ituob-inverse.png, name: ITU Operational Bulletin online, url: https://www.ituob.org }
   - { id: enosema, logo: enosema.svg, name: Enosema Foundation, url: https://www.enosema.org }
   - { id: expresslang, logo: expresslang.svg, logo_dark: expresslang-dark.svg, name: EXPRESS Language Foundation, url: https://www.expresslang.org }
