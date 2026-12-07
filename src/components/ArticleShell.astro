@@ -39,12 +39,12 @@ const dateFmt = date ? new Date(date).toISOString().slice(0, 10) : null
 ---
 <div class="reading-progress" aria-hidden="true"><div class="reading-progress-fill"></div></div>
 
-<article class="mx-auto max-w-6xl px-4 py-12 sm:px-6" lang={lang}>
+<article class="mx-auto max-w-5xl px-4 py-12 sm:px-6" lang={lang}>
   <Crumbs items={crumbs} />
 
-  <header class="mt-6 max-w-3xl">
+  <header class="mt-6 max-w-2xl">
     {dateFmt && <time class="eyebrow" datetime={date ?? undefined}>{dateFmt}</time>}
-    <h1 class="h-display mt-2 text-3xl font-bold leading-tight sm:text-4xl">{title}</h1>
+    <h1 class="h-display article-title mt-2 text-3xl font-bold leading-tight sm:text-4xl">{title}</h1>
     {sub && <p class="mt-3 text-lg leading-8 text-slate-600 dark:text-slate-400">{sub}</p>}
     {meta && <p class="mt-2 font-mono text-sm text-brand-700 dark:text-brand-400">{meta}</p>}
   </header>
@@ -57,11 +57,24 @@ const dateFmt = date ? new Date(date).toISOString().slice(0, 10) : null
   )}
 
   {notice && (
-    <p class="mt-6 max-w-3xl rounded-xl border border-line bg-slate-50 px-4 py-2.5 text-xs text-slate-500 dark:border-slate-800 dark:bg-ink-2 dark:text-slate-400">{notice}</p>
+    <p class="mt-6 max-w-2xl rounded-xl border border-line bg-slate-50 px-4 py-2.5 text-xs text-slate-500 dark:border-slate-800 dark:bg-ink-2 dark:text-slate-400">{notice}</p>
   )}
 
-  <div class="mt-10 grid gap-10 xl:grid-cols-[minmax(0,1fr)_15rem]">
-    <div class="prose-news max-w-3xl" set:html={html} />
+  {toc.length > 1 && (
+    <details class="toc-mobile mt-8 max-w-2xl rounded-2xl border border-line bg-white p-4 xl:hidden dark:border-slate-800 dark:bg-ink-2">
+      <summary class="eyebrow cursor-pointer">On this page</summary>
+      <ul class="mt-3 space-y-2 text-sm">
+        {toc.map((h) => (
+          <li class:list={[h.level === 3 && 'pl-3']}>
+            <a href={`#${h.id}`} class="toc-link block text-slate-600 no-underline hover:text-ink dark:text-slate-400 dark:hover:text-white">{h.text}</a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  )}
+
+  <div class="mt-10 grid gap-10 xl:grid-cols-[minmax(0,42rem)_15rem]">
+    <div class="prose-news max-w-2xl" set:html={html} />
     {toc.length > 1 && (
       <aside class="toc-aside hidden xl:block">
         <nav class="sticky top-24 border-l border-line pl-4 dark:border-slate-800" aria-label="On this page">
@@ -79,7 +92,7 @@ const dateFmt = date ? new Date(date).toISOString().slice(0, 10) : null
   </div>
 
   {share && (
-    <div class="share-row mt-10 flex max-w-3xl flex-wrap items-center gap-2 border-t border-line pt-6 dark:border-slate-800">
+    <div class="share-row mt-10 flex max-w-2xl flex-wrap items-center gap-2 border-t border-line pt-6 dark:border-slate-800">
       <span class="eyebrow mr-1">Share</span>
       <button type="button" class="share-btn" data-share-copy>Copy link</button>
       <a class="share-btn" href={xHref} target="_blank" rel="noopener" aria-label="Share on X">X</a>
@@ -89,7 +102,7 @@ const dateFmt = date ? new Date(date).toISOString().slice(0, 10) : null
   )}
 
   {prevNext && (prevNext.prev || prevNext.next) && (
-    <nav class="prevnext-nav mt-10 grid max-w-3xl gap-3 border-t border-line pt-8 sm:grid-cols-2 dark:border-slate-800" aria-label="More articles">
+    <nav class="prevnext-nav mt-10 grid max-w-2xl gap-3 border-t border-line pt-8 sm:grid-cols-2 dark:border-slate-800" aria-label="More articles">
       {prevNext.prev
         ? <a href={prevNext.prev.href} class="card group block p-4">
             <p class="eyebrow">← Newer</p>
