@@ -1,5 +1,21 @@
 import { describe, expect, it } from 'vitest'
-import { memberships, nonprofits, partners, supporters } from './collections'
+import { clients, memberships, nonprofits, partners, supporters } from './collections'
+
+describe('clients', () => {
+  it('acronym-named clients carry the full organization name', () => {
+    const byId = (id: string) => clients().find((c) => c.id === id)
+    expect(byId('bipm')?.full_name).toBe('International Bureau of Weights and Measures')
+    expect(byId('oiml')?.full_name).toBe('International Organization of Legal Metrology')
+    expect(byId('ogc')?.full_name).toBe('Open Geospatial Consortium')
+    expect(byId('iho')?.full_name).toBe('International Hydrographic Organization')
+  })
+
+  it('uses one name per organization across the page', () => {
+    const names = clients().map((c) => c.name)
+    expect(names).toContain('Enosema Foundation')
+    expect(names).not.toContain('Enosema')
+  })
+})
 
 describe('partners', () => {
   it('lists partners with logos or a letter-tile fallback', () => {

@@ -149,15 +149,19 @@
   .dark & .admonitionblock { @apply border-brand-900 bg-brand-900/30; }
 }
 /* ---------- Scroll reveal (see Base.astro observer) ---------- */
+/* Content is visible by default; the hidden state applies only once the
+   `js` class confirms scripting is available (set inline in <head>). */
 .reveal {
-  opacity: 0;
-  transform: translateY(14px);
   transition: opacity 0.55s ease, transform 0.55s ease;
   transition-delay: var(--reveal-delay, 0ms);
 }
-.reveal.is-visible { opacity: 1; transform: none; }
+.js .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+}
+.js .reveal.is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
 }
 /* ---------- Scrollbars ---------- */
 * { scrollbar-width: thin; scrollbar-color: rgb(0 0 0 / 0.25) transparent; }

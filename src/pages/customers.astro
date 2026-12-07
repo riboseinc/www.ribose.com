@@ -1,92 +1,46 @@
 ---
 import BaseLayout from '../layouts/Base.astro'
-import BrandMark from '../components/BrandMark.astro'
 import PageHero from '../components/PageHero.astro'
+import OrgCard from '../components/OrgCard.astro'
 import { clients, partners, supporters, nonprofits, memberships } from '../lib/collections'
 import { clientMark } from '../lib/identity'
 
+interface Org {
+  name: string; full_name?: string; logo?: string; logo_dark?: string
+  url?: string; legacy?: boolean
+}
+const item = (o: Org) => ({
+  mark: clientMark(o), name: o.name, fullName: o.full_name, href: o.url, legacy: o.legacy,
+})
 const all = clients()
-const groups = [
-  { id: 'sdo', name: 'Standards bodies & SDOs' },
-  { id: 'gov', name: 'Government & agencies' },
-  { id: 'industry', name: 'Industry & institutions' },
-]
 const byGroup = (id: string) => all.filter((c) => c.group === id)
-const logoImg = (c: { name: string; logo?: string; logo_dark?: string }) =>
-  clientMark(c)?.treatment === 'large'
-    ? 'max-h-14 w-auto max-w-[10.5rem] object-contain object-left'
-    : 'max-h-10 w-auto max-w-[9rem] object-contain object-left'
+const sections = [
+  { id: 'sdo', title: 'Standards bodies & SDOs', lede: 'Standards developing organizations and international bodies.', divider: false, items: byGroup('sdo').map(item) },
+  { id: 'gov', title: 'Government & agencies', lede: 'Public-sector institutions and national agencies.', divider: false, items: byGroup('gov').map(item) },
+  { id: 'industry', title: 'Industry & institutions', lede: 'Companies and institutions that rely on our technology.', divider: false, items: byGroup('industry').map(item) },
+  { id: 'partners', title: 'Partners', lede: 'Companies we build with.', divider: true, items: partners().map(item) },
+  { id: 'supporters', title: 'Supporters', lede: 'Organizations that have backed Ribose projects with funding and grants.', divider: false, items: supporters().map(item) },
+  { id: 'memberships', title: 'Memberships', lede: 'Organizations Ribose is a member of, contributing to their standards and technical committees.', divider: false, items: memberships().map(item) },
+  { id: 'community', title: 'Community work', lede: 'Non-profit organizations, open registries, and community services we support with engineering and stewardship.', divider: false, items: nonprofits().map(item) },
+]
 ---
 <BaseLayout title="Customers" description="The standards bodies, governments, and enterprises that rely on Ribose technology." path="/customers">
-  <PageHero eyebrow="Customers" title="The organizations we work for" lede="From the world's largest standards bodies to national regulators. Many engagements are confidential, so we let the logos speak for themselves." />
+  <PageHero eyebrow="Customers" title="The organizations we work for" lede="From the world's largest standards bodies to national regulators. Many engagements are confidential and not described here." />
 
-  {groups.map((group) => (
-    <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6" aria-labelledby={`group-${group.id}`}>
-      <h2 id={`group-${group.id}`} class="eyebrow">{group.name}</h2>
+  {sections.map((section) => (
+    <section class:list={['mx-auto max-w-6xl px-4 py-10 sm:px-6', section.divider && 'border-t border-line dark:border-slate-800']} aria-labelledby={`section-${section.id}`}>
+      <div class="flex items-baseline justify-between gap-4">
+        <h2 id={`section-${section.id}`} class="text-base font-bold tracking-tight text-ink dark:text-slate-100">{section.title}</h2>
+        <span class="text-xs font-semibold tabular-nums text-slate-400 dark:text-slate-500">{section.items.length}</span>
+      </div>
+      <p class="mt-1.5 max-w-2xl text-sm text-slate-600 dark:text-slate-400">{section.lede}</p>
       <div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-        {byGroup(group.id).map((client) => (
-          <article class="card reveal flex min-h-28 flex-col justify-between p-5">
-            <BrandMark mark={clientMark(client)} name={client.name} imgClass={logoImg(client)} />
-            <p class="mt-3 text-xs font-medium text-slate-500 dark:text-slate-400">{client.name}</p>
-          </article>
+        {section.items.map((org) => (
+          <OrgCard mark={org.mark} name={org.name} fullName={org.fullName} href={org.href} legacy={org.legacy} />
         ))}
       </div>
     </section>
   ))}
-
-  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6" aria-labelledby="partners-heading">
-    <h2 id="partners-heading" class="eyebrow">Partners</h2>
-    <div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-      {partners().map((p) => (
-        <article class="card reveal flex min-h-28 flex-col justify-between p-5">
-          <BrandMark mark={clientMark(p)} name={p.name} imgClass={logoImg(p)} />
-          <p class="mt-3 text-xs font-medium text-slate-500 dark:text-slate-400">{p.name}</p>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6" aria-labelledby="supporters-heading">
-    <h2 id="supporters-heading" class="eyebrow">Supporters</h2>
-    <p class="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">Organizations that have backed Ribose projects with funding and grants.</p>
-    <div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-      {supporters().map((s) => (
-        <article class="card reveal flex min-h-28 flex-col justify-between p-5">
-          <BrandMark mark={clientMark(s)} name={s.name} imgClass={logoImg(s)} />
-          <p class="mt-3 text-xs font-medium text-slate-500 dark:text-slate-400">{s.name}</p>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6" aria-labelledby="memberships-heading">
-    <h2 id="memberships-heading" class="eyebrow">Memberships</h2>
-    <p class="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">Organizations Ribose is a member of, contributing to their standards and technical committees.</p>
-    <div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-      {memberships().map((m) => (
-        <a href={m.url} class="card reveal flex min-h-28 flex-col justify-between p-5 no-underline">
-          <BrandMark mark={clientMark(m)} name={m.name} imgClass={logoImg(m)} />
-          <p class="mt-3 text-xs font-medium text-slate-500 dark:text-slate-400">
-            {m.name}
-            {m.legacy && <span class="ml-1.5 inline-block rounded bg-slate-100 px-1.5 py-0.5 align-middle text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:bg-slate-800 dark:text-slate-400">legacy</span>}
-          </p>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6" aria-labelledby="nonprofits-heading">
-    <h2 id="nonprofits-heading" class="eyebrow">Community work</h2>
-    <p class="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">Non-profit organizations, open registries, and community services we support with engineering and stewardship.</p>
-    <div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-      {nonprofits().map((n) => (
-        <a href={n.url} class="card reveal flex min-h-28 flex-col justify-between p-5 no-underline">
-          <BrandMark mark={clientMark(n)} name={n.name} imgClass={logoImg(n)} />
-          <p class="mt-3 text-xs font-medium text-slate-500 dark:text-slate-400">{n.name}</p>
-        </a>
-      ))}
-    </div>
-  </section>
 
   <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
     <div class="rounded-2xl border border-line bg-white p-8 text-center dark:border-slate-800 dark:bg-ink-2">
