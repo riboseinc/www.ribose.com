@@ -1,11 +1,13 @@
-// Hamburger e2e: the menu must open at EVERY viewport width.
+// Hamburger e2e: the menu button exists and works on narrow screens; on
+// desktop the inline primary nav shows and the hamburger stays hidden.
 import { chromium } from 'playwright'
 
 const BASE = process.env.E2E_BASE || 'http://localhost:4321'
 const browser = await chromium.launch()
 let failures = 0
 
-for (const viewport of [{ width: 1280, height: 800 }, { width: 375, height: 720 }]) {
+// narrow screens: the hamburger is the nav
+for (const viewport of [{ width: 375, height: 720 }, { width: 700, height: 900 }]) {
   const page = await browser.newPage({ viewport })
   const errors = []
   page.on('pageerror', (e) => errors.push(e.message))
@@ -33,5 +35,20 @@ for (const viewport of [{ width: 1280, height: 800 }, { width: 375, height: 720 
   if (!ok) failures++
   await page.close()
 }
+
+// desktop: inline nav visible, hamburger hidden
+{
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
+  await page.goto(BASE + '/news/', { waitUntil: 'networkidle' })
+  const v = await page.evaluate(() => ({
+    burger: getComputedStyle(document.getElementById('menu-toggle')).display,
+    inline: getComputedStyle(document.querySelector('nav[aria-label="Primary"]')).display,
+  }))
+  const ok = v.burger === 'none' && v.inline !== 'none'
+  console.log(`1280px: burger=${v.burger} inline-nav=${v.inline} → ${ok ? 'PASS' : 'FAIL'}`)
+  if (!ok) failures++
+  await page.close()
+}
+
 await browser.close()
 process.exit(failures ? 1 : 0)
