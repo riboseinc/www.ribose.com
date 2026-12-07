@@ -4,9 +4,7 @@ date: 2026-12-04 12:00:00
 categories: [press]
 excerpt: The RNP 0.19 prerelease enables Thunderbird's post-quantum pilot.
 ---
-*_The RNP 0.19 prerelease enables Thunderbird's post-quantum pilot._*
-
-++[++4 December 2026 – London, United Kingdom++]++
+London, United Kingdom
 
 https://www.ribose.com/[Ribose] brings post-quantum cryptography to email with the https://www.rnpgp.org/[RNP] 0.19 prerelease. The release enables https://www.thunderbird.net/[Thunderbird] — the only major email client with OpenPGP end-to-end encryption today — to pilot post-quantum protection for its millions of users.
 
@@ -43,14 +41,10 @@ RNP supports the following PQC algorithms from RFC 9980: ML-DSA-65 with Ed25519,
 
 Ribose creates asymmetric security™ and standardization technologies for industries with heightened cybersecurity needs. A Deloitte Technology FAST 20 company and CVE Numbering Authority, Ribose is certified to leading international security and quality standards. Learn more at https://www.ribose.com/[ribose.com].
 
-Ribose Contact:
-
-Ronald Tse
-
-press@ribose.com
-
-Website: https://www.ribose.com
-
+Ribose Contact: +
+Ronald Tse +
+press&#64;ribose.com +
+Website: https://www.ribose.com +
 Twitter: @RiboseUS
 
 ---

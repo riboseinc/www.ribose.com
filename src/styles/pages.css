@@ -5,7 +5,7 @@
 /* ---------- Print (articles, press releases) ---------- */
 @media print {
   .site-header, footer, .reading-progress, #back-to-top, #search-palette,
-  #mobile-nav, .toc-aside, .share-row, .prevnext-nav, [data-search-toggle] {
+  #mobile-nav, .toc-aside, .toc-mobile, .share-row, .prevnext-nav, [data-search-toggle] {
     display: none !important;
   }
   .reveal { opacity: 1 !important; transform: none !important; }
