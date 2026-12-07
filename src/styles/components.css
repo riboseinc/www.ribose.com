@@ -7,6 +7,9 @@
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
+.article-title {
+  text-wrap: wrap;
+}
 .eyebrow {
   @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500;
 }
@@ -127,7 +130,7 @@
   .dark & p { @apply text-slate-300; }
   & ul { @apply my-5 list-disc space-y-1.5 pl-6; }
   & ol { @apply my-5 list-decimal space-y-1.5 pl-6; }
-  & a { @apply text-brand-700 underline underline-offset-4 hover:text-brand-600; }
+  & a { @apply text-brand-700 underline underline-offset-4 hover:text-brand-600; overflow-wrap: anywhere; }
   .dark & a { @apply text-brand-300; }
   & code { @apply rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.9em] text-ink; }
   .dark & code { @apply bg-slate-800 text-slate-100; }
