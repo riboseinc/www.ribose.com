@@ -68,3 +68,14 @@ web\.archive\.org
 
 # NISO STS tag library host is unreachable (2026-12-03)
 niso-sts\.org
+
+# PR Newswire blocks the link checker with 403 on legacy press
+# releases (2026-12-07) — all regional hosts
+prnewswire\.com
+prnewswire\.co\.uk
+prnewswire\.fr
+
+# Plews Consulting's .com domain times out (2026-12-07); the live site
+# is plewsconsulting.co.jp — the .com citation lives in imported
+# Metanorma wire content, not our source
+plewsconsulting\.com
