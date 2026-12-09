@@ -54,8 +54,25 @@ provider). A `link` to the item's full `newsml.xml` rides in `itemMeta`
 After a spoke deploy completes, notify the hub so it rebuilds and imports the
 new article via `repository_dispatch`:
 
+As a step at the end of the spoke's deploy workflow, after the Pages deploy job:
+
+```yaml
+      - name: Trigger the hub rebuild
+        run: >-
+          curl -fsS -X POST
+          -H "Authorization: Bearer $HUB_DISPATCH_TOKEN"
+          -H "Accept: application/vnd.github+json"
+          https://api.github.com/repos/riboseinc/www.ribose.com/dispatches
+          -d '{"event_type":"spoke-published","client_payload":{"site":"<id>"}}'
+```
+
+Use the folded (`>-`) block: a plain `run: curl …` line does not parse — the
+`Bearer …` colon breaks YAML plain scalars. `curl -fsS` fails the step on a
+non-2xx response, so an expired or wrong token shows up instead of passing
+silently. As a shell command the same call is:
+
 ```sh
-curl -X POST -H "Authorization: Bearer $HUB_DISPATCH_TOKEN" -H "Accept: application/vnd.github+json" https://api.github.com/repos/riboseinc/www.ribose.com/dispatches -d '{"event_type":"spoke-published","client_payload":{"site":"<id>"}}'
+curl -fsS -X POST -H "Authorization: Bearer $HUB_DISPATCH_TOKEN" -H "Accept: application/vnd.github+json" https://api.github.com/repos/riboseinc/www.ribose.com/dispatches -d '{"event_type":"spoke-published","client_payload":{"site":"<id>"}}'
 ```
 
 - `HUB_DISPATCH_TOKEN`: a fine-grained PAT (or GitHub App) with `contents: write`
