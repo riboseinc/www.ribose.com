@@ -59,7 +59,11 @@ curl -X POST -H "Authorization: Bearer $HUB_DISPATCH_TOKEN" -H "Accept: applicat
 ```
 
 - `HUB_DISPATCH_TOKEN`: a fine-grained PAT (or GitHub App) with `contents: write`
-  on `riboseinc/www.ribose.com` only, shared as an organization secret.
+  on `riboseinc/www.ribose.com` only. Spokes live in their own GitHub
+  organizations (`metanorma`, `pubid`, `leptris`, `konneal`, `fontist`), so a
+  `riboseinc` organization secret can never reach them — store the same value
+  as a **repository secret** in each spoke's deploy repo (one value, one copy
+  per spoke; rotate in all of them).
 - `client_payload.site` must be the site's `id` in the wire sites registry
   (the hub rejects unknown ids).
 - Per-spoke adoption is tracked in issue #211.
