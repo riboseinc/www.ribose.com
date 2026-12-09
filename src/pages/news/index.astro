@@ -85,44 +85,60 @@ const chips = [
       })}
     </div>
     <p id="news-empty" class="mt-8 hidden text-center text-sm text-slate-500">No articles match. <button type="button" id="news-empty-reset" class="font-semibold text-brand-700 underline underline-offset-4 dark:text-brand-400">Clear filters</button></p>
+    <div class="mt-8 flex justify-center">
+      <button type="button" id="news-more" class="rounded-xl border border-line bg-white px-6 py-2.5 text-sm font-semibold text-slate-600 transition hover:border-slate-400 hover:text-ink dark:border-slate-700 dark:bg-ink-2 dark:text-slate-300 dark:hover:border-slate-500 dark:hover:text-white">Load more</button>
+    </div>
     <div class="mt-3 text-sm text-slate-500 dark:text-slate-500">Other languages: <a href="/news/zh-hant/" class="font-semibold text-brand-700 hover:underline dark:text-brand-400">繁體中文</a> · <a href="/news/zh-hans/" class="font-semibold text-brand-700 hover:underline dark:text-brand-400">简体中文</a></div>
   </PageHero>
 
   <script>
+    const PAGE_SIZE = 36
     const grid = () => document.getElementById('news-grid')
     const countEl = () => document.getElementById('news-count')
     const emptyEl = () => document.getElementById('news-empty')
     const resetBtn = () => document.getElementById('news-reset')
+    const moreBtn = () => document.getElementById('news-more')
     const searchEl = () => document.getElementById('news-search') as HTMLInputElement
-    const state = { query: '', chip: 'kind:' }
+    const state = { query: '', chip: 'kind:', limit: PAGE_SIZE }
 
     const apply = () => {
       const g = grid(); if (!g) return
       const q = state.query.trim().toLowerCase()
       const [fk, fv] = state.chip.split(':')
-      let shown = 0
-      g.querySelectorAll<HTMLElement>('[data-kind]').forEach((card) => {
+      const cards = [...g.querySelectorAll<HTMLElement>('[data-kind]')]
+      const filtered = cards.filter((card) => {
         const okKind = fk === 'kind' ? fv === '' || card.dataset.kind === fv : true
         const okYear = fk === 'year' ? card.dataset.year === fv : true
         const okQuery = !q || (card.dataset.title ?? '').includes(q)
-        const visible = okKind && okYear && okQuery
-        card.classList.toggle('hidden', !visible)
-        if (visible) shown++
+        return okKind && okYear && okQuery
       })
-      countEl()!.textContent = `${shown} of ${g.querySelectorAll('[data-kind]').length}`
-      emptyEl()!.classList.toggle('hidden', shown > 0)
+      const visible = new Set(filtered.slice(0, state.limit))
+      for (const card of cards) card.classList.toggle('hidden', !visible.has(card))
+      countEl()!.textContent = `${filtered.length} of ${cards.length}`
+      emptyEl()!.classList.toggle('hidden', filtered.length > 0)
       resetBtn()!.classList.toggle('hidden', state.query === '' && state.chip === 'kind:')
+      const more = moreBtn()
+      if (more) {
+        const remaining = filtered.length - visible.size
+        more.classList.toggle('hidden', remaining <= 0)
+        more.textContent = `Load more (${remaining} remaining)`
+      }
     }
 
     document.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('#news-more')) {
+        state.limit += PAGE_SIZE
+        apply(); return
+      }
       const chip = (e.target as HTMLElement).closest<HTMLElement>('[data-news-filter]')
       if (chip) {
         state.chip = chip.dataset.newsFilter ?? 'kind:'
+        state.limit = PAGE_SIZE
         grid()!.parentElement!.querySelectorAll('.news-filter-chip').forEach((c) => c.setAttribute('aria-pressed', String(c === chip)))
         apply(); return
       }
       if ((e.target as HTMLElement).closest('#news-reset,#news-empty-reset')) {
-        state.query = ''; state.chip = 'kind:'
+        state.query = ''; state.chip = 'kind:'; state.limit = PAGE_SIZE
         searchEl()!.value = ''
         grid()!.parentElement!.querySelectorAll('.news-filter-chip').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.newsFilter === 'kind:')))
         apply()
@@ -133,7 +149,7 @@ const chips = [
     document.addEventListener('input', (e) => {
       if ((e.target as HTMLElement).id !== 'news-search') return
       clearTimeout(timer)
-      timer = setTimeout(() => { state.query = searchEl().value; apply() }, 120)
+      timer = setTimeout(() => { state.query = searchEl().value; state.limit = PAGE_SIZE; apply() }, 120)
     })
     apply()
   </script>
