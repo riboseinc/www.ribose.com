@@ -5,13 +5,45 @@ on:
     branches:
       - main
       - staging
+  schedule:
+    - cron: '0 4 * * *'
   repository_dispatch:
+    types:
+      - spoke-published
   workflow_dispatch:
 
+# Key by target branch (ref_name) so staging and production deploys don't block each other,
+# while queueing same-target rebuilds without cancelling an in-flight build.
+concurrency:
+  group: deploy-${{ github.ref_name }}
+  cancel-in-progress: false
+
 jobs:
+  guard:
+    name: Dispatch guard
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - run: npm install
+
+      - name: Validate repository dispatch payload
+        if: github.event_name == 'repository_dispatch'
+        run: node scripts/dispatch-guard.mjs
+
   build:
     name: Build and deploy
+    needs: guard
     runs-on: ubuntu-latest
+    env:
+      WIRE_REFRESH: ${{ (github.event_name == 'schedule' || github.event_name == 'repository_dispatch') && '1' || '' }}
     environment:
       name: ${{ github.ref == 'refs/heads/main' && 'production' || 'staging' }}
       url: ${{ github.ref == 'refs/heads/main' && 'https://www.ribose.com' || 'https://staging.ribose.com' }}
