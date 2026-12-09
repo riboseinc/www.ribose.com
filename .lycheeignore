@@ -101,3 +101,6 @@ plurimath\.org/blog/2023-08-21-math-font-availability-licensing
 lutaml\.github\.io/lutaml-xsd/
 # - claricle: links via the github.io host instead of the CNAME domain
 claricle\.github\.io
+
+# Rice faculty page with untrusted SSL cert (2026-12-09, plurimath citation)
+cmor-faculty\.rice\.edu
