@@ -7,6 +7,8 @@ on:
       - staging
   pull_request:
   repository_dispatch:
+    types:
+      - spoke-published
   workflow_dispatch:
   schedule:
     - cron: "00 18 * * *"
