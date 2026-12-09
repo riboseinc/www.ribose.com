@@ -48,3 +48,18 @@ provider). A `link` to the item's full `newsml.xml` rides in `itemMeta`
 - Deterministic byte-stable output per commit (pretty, canonical XML —
   same serialization rules as the Ruby gem) so diffs and caching behave.
 - No secrets, no dynamic endpoints; any static host works.
+
+## Notify the hub on publish
+
+After a spoke deploy completes, notify the hub so it rebuilds and imports the
+new article via `repository_dispatch`:
+
+```sh
+curl -X POST -H "Authorization: Bearer $HUB_DISPATCH_TOKEN" -H "Accept: application/vnd.github+json" https://api.github.com/repos/riboseinc/www.ribose.com/dispatches -d '{"event_type":"spoke-published","client_payload":{"site":"<id>"}}'
+```
+
+- `HUB_DISPATCH_TOKEN`: a fine-grained PAT (or GitHub App) with `contents: write`
+  on `riboseinc/www.ribose.com` only, shared as an organization secret.
+- `client_payload.site` must be the site's `id` in the wire sites registry
+  (the hub rejects unknown ids).
+- Per-spoke adoption is tracked in issue #211.
