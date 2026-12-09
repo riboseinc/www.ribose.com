@@ -79,3 +79,28 @@ prnewswire\.fr
 # is plewsconsulting.co.jp — the .com citation lives in imported
 # Metanorma wire content, not our source
 plewsconsulting\.com
+
+# Bot-blocked third-party hosts (2026-12-09, from spoke content imports)
+ams\.org
+lucidchart\.com
+npmjs\.com
+search\.crossref\.org
+
+# Unreachable third-party hosts (2026-12-09)
+musl\.libc\.org
+
+# Spoke-side link rot inside imported posts (2026-12-09) — owed fixes at
+# the SPOKE repos, not exclusions forever:
+# - interscript: /figs/ images lost in the site migration; case-sensitive blog route
+interscript\.org/figs/
+interscript\.org/blog/WebAssembly
+# - plurimath: two stale 2023 post URLs cited from newer posts
+plurimath\.org/blog/2023-08-15-font-coverage-latex-symbols
+plurimath\.org/blog/2023-08-21-math-font-availability-licensing
+# - lutaml: lutaml-xsd docs paths absent from the gh-pages host
+lutaml\.github\.io/lutaml-xsd/
+# - claricle: links via the github.io host instead of the CNAME domain
+claricle\.github\.io
+
+# Rice faculty page with untrusted SSL cert (2026-12-09, plurimath citation)
+cmor-faculty\.rice\.edu
