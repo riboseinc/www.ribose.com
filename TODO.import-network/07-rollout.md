@@ -43,3 +43,13 @@ M1–M3 DONE (codec, contract, pubid pilot). M4 DONE differently (hub spoke
 reader live un-flagged from the start). M5 PARTIAL (konneal wired; serialbench,
 lutaml, metanorma pending). M6 PARTIAL (byte-stability + structural gates in
 the spoke package; XSD pending). M7 PENDING.
+
+## Status 2026-12-10
+
+M5 DONE for the live set: the ingestion flip landed (riboseinc/wire 424197de) —
+28 live spoke feeds across 39 sites, including metanorma, serialbench, lutaml.
+The hub ingests metanorma-org via its NewsML-G2 spoke feed
+(https://www.metanorma.org/news-data/newsml.xml; network emission landed with
+metanorma.org#961) and no spoke's own RSS/Atom feed is consumed directly.
+newsmlg2 0.3.1 (entity-limit fix) keeps long-XHTML corpora passing
+`validateOutput`.
