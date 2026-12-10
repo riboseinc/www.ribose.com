@@ -110,3 +110,9 @@ cmor-faculty\.rice\.edu
 # docs.ogc.org). The hub republishes imported articles verbatim, so the fix
 # belongs upstream; drop this entry once metfont.org updates the link.
 ogcapi\.ogc\.org/metocean
+
+# Imported spoke content: capsiums.org's "newsmlg2 spoke feed" post embeds a
+# dev-machine URL (http://localhost:8864/) in its body — never publicly
+# checkable. The fix belongs upstream in capsiums/capsium.github.io; this
+# entry covers any localhost leak from imported content (2026-12-10).
+localhost
