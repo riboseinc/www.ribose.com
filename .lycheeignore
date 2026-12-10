@@ -104,3 +104,9 @@ claricle\.github\.io
 
 # Rice faculty page with untrusted SSL cert (2026-12-09, plurimath citation)
 cmor-faculty\.rice\.edu
+
+# Imported spoke content: metfont.org's "newsmlg2 feed" post links the retired
+# ogcapi.ogc.org/metocean/ path (now 404 — the MetOcean profile lives under
+# docs.ogc.org). The hub republishes imported articles verbatim, so the fix
+# belongs upstream; drop this entry once metfont.org updates the link.
+ogcapi\.ogc\.org/metocean
