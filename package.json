@@ -15,7 +15,7 @@
     "@riboseinc/portfolio": "github:riboseinc/portfolio#v1.0.1",
     "@riboseinc/wire": "github:riboseinc/wire#v0.3.4",
     "@tailwindcss/vite": "^4.3.2",
-    "asciidoctor": "^3.0.0",
+    "asciidoctor": "^4.4.0",
     "astro": "^7.0.7",
     "newsmlg2-ts": "github:lutaml/newsmlg2-ts#v0.2.1",
     "tailwindcss": "^4.3.2",
