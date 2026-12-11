@@ -89,30 +89,9 @@ search\.crossref\.org
 # Unreachable third-party hosts (2026-12-09)
 musl\.libc\.org
 
-# Spoke-side link rot inside imported posts (2026-12-09) — owed fixes at
-# the SPOKE repos, not exclusions forever:
-# - interscript: /figs/ images lost in the site migration; case-sensitive blog route
-interscript\.org/figs/
-interscript\.org/blog/WebAssembly
-# - plurimath: two stale 2023 post URLs cited from newer posts
-plurimath\.org/blog/2023-08-15-font-coverage-latex-symbols
-plurimath\.org/blog/2023-08-21-math-font-availability-licensing
-# - lutaml: lutaml-xsd docs paths absent from the gh-pages host
-lutaml\.github\.io/lutaml-xsd/
-# - claricle: links via the github.io host instead of the CNAME domain
-claricle\.github\.io
-
 # Rice faculty page with untrusted SSL cert (2026-12-09, plurimath citation)
 cmor-faculty\.rice\.edu
 
-# Imported spoke content: metfont.org's "newsmlg2 feed" post links the retired
-# ogcapi.ogc.org/metocean/ path (now 404 — the MetOcean profile lives under
-# docs.ogc.org). The hub republishes imported articles verbatim, so the fix
-# belongs upstream; drop this entry once metfont.org updates the link.
-ogcapi\.ogc\.org/metocean
-
-# Imported spoke content: capsiums.org's "newsmlg2 spoke feed" post embeds a
-# dev-machine URL (http://localhost:8864/) in its body — never publicly
-# checkable. The fix belongs upstream in capsiums/capsium.github.io; this
-# entry covers any localhost leak from imported content (2026-12-10).
-localhost
+# MetOcean DWG page (ogc.org) currently times out to link checkers (2026-12-11);
+# re-check this exclusion later.
+ogc\.org
