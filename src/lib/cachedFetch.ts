@@ -28,8 +28,11 @@ export const cachedFetch = async (
 
   const missMarker = `${cacheFile}.miss`
   if (existsSync(missMarker)) return null
+  // A fetch with no timeout can hang a build forever on a stalled
+  // connection; the abort keeps the cache-fallback path reachable.
+  const timeoutMs = Number(process.env.WIRE_FETCH_TIMEOUT_MS ?? 30_000)
   try {
-    const res = await fetch(url)
+    const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) })
     if (!res.ok) throw new Error(String(res.status))
     const text = await res.text()
     mkdirSync(dirname(cacheFile), { recursive: true })
