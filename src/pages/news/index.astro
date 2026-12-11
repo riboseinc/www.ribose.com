@@ -22,13 +22,11 @@ const chips = [
 ---
 <BaseLayout title="News" description="News from across the Ribose technology network and the full archive since 2012." path="/news">
   <PageHero eyebrow="Newsroom" title="News" lede="Corporate announcements, product launches, and standards work — the full press archive since 2012, with product articles republished in full (canonical at their origin site).">
-    <div class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+    <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
       <span class="text-slate-500 dark:text-slate-500">Feeds:</span>
-      <a href="/news/feed.xml" class="font-semibold text-brand-700 no-underline hover:underline dark:text-brand-400">RSS</a>
-      <span aria-hidden="true" class="text-slate-400 dark:text-slate-600">·</span>
-      <a href="/news-data/feed.json" class="font-semibold text-brand-700 no-underline hover:underline dark:text-brand-400">ninjs</a>
-      <span aria-hidden="true" class="text-slate-400 dark:text-slate-600">·</span>
-      <a href="/news-data/newsml.xml" class="font-semibold text-brand-700 no-underline hover:underline dark:text-brand-400">NewsML-G2</a>
+      <a href="/news/feed.xml" class="inline-flex items-center gap-1 font-semibold text-brand-700 no-underline hover:underline dark:text-brand-400"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>RSS</a>
+      <a href="/news-data/feed.json" class="inline-flex items-center gap-1 font-semibold text-brand-700 no-underline hover:underline dark:text-brand-400"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>ninjs</a>
+      <a href="/news-data/newsml.xml" class="inline-flex items-center gap-1 font-semibold text-brand-700 no-underline hover:underline dark:text-brand-400"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>NewsML-G2</a>
     </div>
 
     <div class="sticky top-16 z-30 -mx-4 mt-8 border-b border-line bg-paper/90 px-4 py-4 backdrop-blur-xl sm:-mx-6 sm:px-6 dark:border-slate-800 dark:bg-ink/90">
