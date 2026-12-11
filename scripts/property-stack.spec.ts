@@ -53,7 +53,8 @@ describe('SITES', () => {
 
   it('includes all 25 issue #217 sites', () => {
     const names = SITES.map((s) => s.name)
-    expect(names).toHaveLength(25)
+    // containment, not exact size: the registry may add sites beyond the
+    // issue's 25 (e.g. site-template) without breaking this contract
     for (const expected of EXPECTED_SITES) {
       expect(names).toContain(expected)
     }

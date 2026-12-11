@@ -43,6 +43,7 @@ export const SITES = [
   { name: 'parsanol', repo: 'parsanol/parsanol.github.io' },
   { name: 'essenfont', repo: 'essenfont/essenfont.github.io' },
   { name: 'capsium', repo: 'capsiums/capsium.github.io', note: 'org is capsiums' },
+  { name: 'site-template', repo: 'riboseinc/site-template', note: 'the conforming scaffold — kept aligned so new properties start aligned' },
 ]
 
 // Drift between a parsed package.json and TARGETS: one entry per core package
