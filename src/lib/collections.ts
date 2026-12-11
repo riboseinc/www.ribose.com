@@ -13,12 +13,59 @@ export interface CollectionDoc {
 const awardFiles = import.meta.glob('../content/awards/*.adoc', {
   query: '?raw', import: 'default', eager: true,
 }) as Record<string, string>
+const teamFiles = import.meta.glob('../content/team/*.adoc', {
+  query: '?raw', import: 'default', eager: true,
+}) as Record<string, string>
+const advisorFiles = import.meta.glob('../content/advisors/*.adoc', {
+  query: '?raw', import: 'default', eager: true,
+}) as Record<string, string>
+const hofFiles = import.meta.glob('../content/hof/hall-of-fame.yaml', {
+  query: '?raw', import: 'default', eager: true,
+}) as Record<string, string>
 import clientsRaw from '../../data/clients.yaml?raw'
 
 const toDocs = (files: Record<string, string>): CollectionDoc[] =>
   readDocs(files, (key) => key.split('/').pop()!.replace(/\.(adoc|html)$/, ''))
 
 export const awards = (): CollectionDoc[] => toDocs(awardFiles)
+
+export interface Person {
+  id: string
+  fullName: string
+  roleName?: string
+  picture?: string
+  detailLink?: string
+  bodyAdoc: string
+}
+
+const toPerson = (doc: CollectionDoc): Person => ({
+  id: doc.id,
+  fullName: String(doc.frontmatter.full_name ?? doc.id),
+  roleName: doc.frontmatter.role_name as string | undefined,
+  picture: doc.frontmatter.picture as string | undefined,
+  detailLink: doc.frontmatter.detail_link as string | undefined,
+  bodyAdoc: doc.body,
+})
+
+// The old about page declared this order in its frontmatter
+// (team_members: [ronald, wa, jeffrey]).
+const TEAM_ORDER = ['ronald', 'wa', 'jeffrey']
+
+export const team = (): Person[] =>
+  toDocs(teamFiles)
+    .map(toPerson)
+    .sort((a, b) => TEAM_ORDER.indexOf(a.id) - TEAM_ORDER.indexOf(b.id))
+
+export const advisors = (): Person[] => toDocs(advisorFiles).map(toPerson)
+
+export interface HallOfFame {
+  years_hofs?: { research_heading: string; hofs: string[] }[]
+}
+
+export const hallOfFame = (): HallOfFame => {
+  const raw = Object.values(hofFiles)[0] ?? ''
+  return (raw ? parseYaml(raw) : {}) as HallOfFame
+}
 
 export interface Client {
   id: string; group: string; logo: string; logo_dark?: string; name: string; full_name?: string; note?: string

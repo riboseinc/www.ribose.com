@@ -22,6 +22,7 @@ This advisory notice covers the following:
 [[CVE-2023-29479]]
 == CVE-2023-29479
 
+link:/cves/CVE-2023-29479.json[download as CVE JSON 5.0^]
 
 Name:: Hang when processing certain OpenPGP messages
 Link:: https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-29479[CVE-2023-29479^]
@@ -53,6 +54,7 @@ version 102.9.1, which would cause the Thunderbird user interface to hang.
 [[CVE-2023-29480]]
 == CVE-2023-29480
 
+link:/cves/CVE-2023-29480.json[download as CVE JSON 5.0^]
 
 Name:: Secret keys remain unlocked after usage in certain cases
 Link:: https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-29480[CVE-2023-29480^]

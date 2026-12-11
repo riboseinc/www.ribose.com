@@ -91,3 +91,9 @@ musl\.libc\.org
 
 # Rice faculty page with untrusted SSL cert (2026-12-09, plurimath citation)
 cmor-faculty\.rice\.edu
+
+# Legacy advisor profile links restored with the Jekyll people data
+# (2026-12-11): HKU's cs.hku.hk returns 403 to bots, and ARGA
+# Investment's /team/ path is gone while http times out.
+cs\.hku\.hk
+argainvest\.com
