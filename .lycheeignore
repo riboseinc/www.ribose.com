@@ -91,7 +91,3 @@ musl\.libc\.org
 
 # Rice faculty page with untrusted SSL cert (2026-12-09, plurimath citation)
 cmor-faculty\.rice\.edu
-
-# MetOcean DWG page (ogc.org) currently times out to link checkers (2026-12-11);
-# re-check this exclusion later.
-ogc\.org
