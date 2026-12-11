@@ -13,15 +13,24 @@ const walk = (dir) =>
     return statSync(p).isDirectory() ? walk(p) : [p]
   })
 
+// Add the host's trailing slash, but never to a file path: sitemap.xml
+// redirects to sitemap-index.xml, which must stay a file, not a directory.
+const slashUrl = (url) => {
+  const match = url.match(/^([^?#]*)([?#].*)?$/)
+  const path = match[1]
+  const last = path.slice(path.lastIndexOf('/') + 1)
+  return last === '' || last.includes('.') ? url : `${path}/${match[2] ?? ''}`
+}
+
 let fixed = 0
 for (const file of walk(dist)) {
   if (!file.endsWith('index.html')) continue
   const raw = readFileSync(file, 'utf8')
   if (!raw.includes('Redirecting to:')) continue
   const slashed = raw
-    .replace(/(content="0;url=\/[^"]+?)(?<!\/)"/g, '$1/"')
-    .replace(/(rel="canonical" href="https:\/\/www\.ribose\.com\/[^"]+?)(?<!\/)"/g, '$1/"')
-    .replace(/(<a href="\/[^"]+?)(?<!\/)"/g, '$1/"')
+    .replace(/(content="0;url=)(\/[^"]+)"/g, (_, pre, url) => `${pre}${slashUrl(url)}"`)
+    .replace(/(rel="canonical" href="https:\/\/www\.ribose\.com)(\/[^"]+)"/g, (_, pre, url) => `${pre}${slashUrl(url)}"`)
+    .replace(/(<a href=")(\/[^"]+)"/g, (_, pre, url) => `${pre}${slashUrl(url)}"`)
   const wrapped = `<!doctype html><html lang="en"><head>${slashed
     .replace(/^<!doctype html>/i, '')
     .replace(/<body>/i, '</head><body>')

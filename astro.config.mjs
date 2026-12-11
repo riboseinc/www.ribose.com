@@ -35,9 +35,41 @@ const pagefindDevProxy = () => ({
 // /blog/YYYY/slug; sections map to their new homes.
 const legacyBlog = JSON.parse(fs.readFileSync(path.join(root, 'data/legacy-blog-redirects.json'), 'utf8'))
 const legacySections = {
-  '/people': '/company',
   '/software': '/technologies',
   '/projects': '/technologies',
+}
+// Jekyll emitted one page per project at /projects/<name>/index/ (the
+// collection's :path permalink). All 16 carried over to same-id suites in
+// the registry; the trailing-slash form is handled by the static host's
+// directory normalisation.
+const projectRedirects = {
+  '/projects/capsium/index': '/technologies/capsium',
+  '/projects/confium/index': '/technologies/confium',
+  '/projects/cryptode/index': '/technologies/cryptode',
+  '/projects/fontist/index': '/technologies/fontist',
+  '/projects/glossarist/index': '/technologies/glossarist',
+  '/projects/interscript/index': '/technologies/interscript',
+  '/projects/lutaml/index': '/technologies/lutaml',
+  '/projects/metanorma/index': '/technologies/metanorma',
+  '/projects/nereon/index': '/technologies/nereon',
+  '/projects/paneron/index': '/technologies/paneron',
+  '/projects/parsanol/index': '/technologies/parsanol',
+  '/projects/plurimath/index': '/technologies/plurimath',
+  '/projects/relaton/index': '/technologies/relaton',
+  '/projects/riffol/index': '/technologies/riffol',
+  '/projects/rnp/index': '/technologies/rnp',
+  '/projects/tebako/index': '/technologies/tebako',
+}
+// The generated /blog/<date>/<slug> redirects use the filename date, but
+// these five posts were published under their frontmatter date (and Jekyll
+// slugified the colon in the BS 202000:2022 slug to a hyphen). Keep the
+// date each post actually shipped with pointing at its Astro URL.
+const frontmatterDatedPosts = {
+  '/blog/2015-05-19/ribose-update-new-poll-capp': '/news/2015-06-18-ribose-update-new-poll-capp',
+  '/blog/2016-09-25/ribose-achieves-cloud-industry-s-first-kitemark-for-secure-digital-transactions': '/news/2016-10-04-ribose-achieves-cloud-industry-s-first-kitemark-for-secure-digital-transactions',
+  '/blog/2016-09-28/ribose-named-best-new-collaboration-service-best-new-social-business-solution-and-best-social-coll': '/news/2016-10-04-ribose-named-best-new-collaboration-service-best-new-social-business-solution-and-best-social-coll',
+  '/blog/2021-01-07/ribose-deployed-bibxml-service-in-aws-eks-fargate': '/news/2022-01-07-ribose-deployed-bibxml-service-in-aws-eks-fargate',
+  '/blog/2022-12-13/ribose-achieves-continued-verified-compliance-to-bs-202000-2022-through-annual-assessment-program-with-bsi-pacific-limited': '/news/2022-12-13-ribose-achieves-continued-verified-compliance-to-bs-202000:2022-through-annual-assessment-program-with-bsi-pacific-limited',
 }
 const postRedirects = { ...legacyBlog, ...legacySections }
 for (const [dir, prefix, targetPrefix] of [
@@ -81,10 +113,16 @@ export default defineConfig({
     '/commitments': '/company',
     '/features': '/technologies',
     '/developers': '/technologies',
-    '/security/hall_of_fame': '/security',
-    '/security/hall-of-fame': '/security',
+    // The Jekyll specs collection was never populated in this repo (its
+    // documents lived in _projects/**/_specs, excluded from the hub tree);
+    // the current home for the standards work is the technologies directory.
+    '/specs': '/technologies',
+    '/security/hall_of_fame': '/security/hall-of-fame',
+    '/sitemap.xml': '/sitemap-index.xml',
     '/blog': '/news',
     ...postRedirects,
+    ...projectRedirects,
+    ...frontmatterDatedPosts,
   },
   vite: {
     plugins: [tailwindcss(), pagefindDevProxy()],

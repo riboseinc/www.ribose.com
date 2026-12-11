@@ -21,6 +21,7 @@ This advisory notice covers the following:
 [[CVE-2025-13470]]
 == CVE-2025-13470
 
+link:/cves/CVE-2025-13470.json[download as CVE JSON 5.0^]
 
 Name:: Use of Insufficiently Random Values in Session Key Generation for PKESK
 Link:: https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-13470[CVE-2025-13470]
