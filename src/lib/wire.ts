@@ -31,7 +31,19 @@ export interface WireReader {
 const fullIndex = wireIndex as { generatedAt: string; articles: WireArticleFull[] }
 const articleByPath = new Map(fullIndex.articles.map((a) => [a.path, a]))
 
+function resolveLocalWirePublishDir(): string | null {
+  const candidate = path.resolve(process.cwd(), 'node_modules/@riboseinc/wire/publish')
+  return existsSync(candidate) ? candidate : null
+}
+
 export class LocalWireReader implements WireReader {
+  readonly #publishDir: string | null
+  #cachedKeys?: WireKeyIndex
+
+  constructor(publishDir: string | null = resolveLocalWirePublishDir()) {
+    this.#publishDir = publishDir
+  }
+
   index(): WireArticle[] {
     return fullIndex.articles
   }
@@ -46,6 +58,24 @@ export class LocalWireReader implements WireReader {
         href: `/news-data/${entry.path.replace(/\/$/, '')}/${m.href}`.replace(/\/+/g, '/'),
       })),
     }
+  }
+
+  verify(entry: WireArticle, keys?: WireKeyIndex): VerificationResult {
+    if (this.#publishDir) {
+      const articleDir = path.join(this.#publishDir, entry.path)
+      if (existsSync(articleDir)) {
+        const resolvedKeys =
+          keys ??
+          (this.#cachedKeys ??= loadWireKeyIndex(
+            path.join(this.#publishDir, 'keys/index.json'),
+          ))
+        return verifyWireDirectory(articleDir, resolvedKeys)
+      }
+    }
+    const full = articleByPath.get(entry.path)
+    return full?.provenance
+      ? { ...full.provenance }
+      : { status: 'unsigned', reason: 'no signature present' }
   }
 }
 

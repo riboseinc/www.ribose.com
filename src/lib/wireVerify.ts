@@ -63,7 +63,9 @@ export function computeMediaManifestDigest(
     content,
   ] as const)
 
-  normalizedEntries.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+  normalizedEntries.sort(([a], [b]) =>
+    Buffer.compare(Buffer.from(a, 'utf8'), Buffer.from(b, 'utf8')),
+  )
 
   const media: Record<string, string> = {}
   const lines: string[] = []
@@ -137,7 +139,7 @@ export function verifyWireArtifact(
   if (isMalformedSignature(sig)) {
     const raw = sig as Partial<WireSignature>
     return {
-      status: 'unverifiable',
+      status: 'tampered',
       signer: typeof raw?.signer === 'string' ? raw.signer : undefined,
       keyId: typeof raw?.keyId === 'string' ? raw.keyId : undefined,
       signedAt: typeof raw?.signedAt === 'string' ? raw.signedAt : undefined,
@@ -147,7 +149,7 @@ export function verifyWireArtifact(
 
   if (sig.format !== 'wire-sig/1.0') {
     return {
-      status: 'unverifiable',
+      status: 'tampered',
       signer: sig.signer,
       keyId: sig.keyId,
       signedAt: sig.signedAt,
@@ -157,34 +159,11 @@ export function verifyWireArtifact(
 
   if (sig.algorithm !== 'ed25519') {
     return {
-      status: 'unverifiable',
+      status: 'tampered',
       signer: sig.signer,
       keyId: sig.keyId,
       signedAt: sig.signedAt,
       reason: `unsupported signature algorithm: ${sig.algorithm}`,
-    }
-  }
-
-  const keyEntry = keys.keys.find(
-    (k) => k.site === sig.signer && k.keyId === sig.keyId,
-  )
-  if (!keyEntry) {
-    return {
-      status: 'unverifiable',
-      signer: sig.signer,
-      keyId: sig.keyId,
-      signedAt: sig.signedAt,
-      reason: `unknown key: ${sig.signer}/${sig.keyId}`,
-    }
-  }
-
-  if (keyEntry.algorithm !== 'ed25519' || !keyEntry.publicKeyPem) {
-    return {
-      status: 'unverifiable',
-      signer: sig.signer,
-      keyId: sig.keyId,
-      signedAt: sig.signedAt,
-      reason: `unusable key entry: ${sig.signer}/${sig.keyId}`,
     }
   }
 
@@ -254,6 +233,29 @@ export function verifyWireArtifact(
       keyId: sig.keyId,
       signedAt: sig.signedAt,
       reason: 'mediaManifest digest mismatch',
+    }
+  }
+
+  const keyEntry = keys.keys.find(
+    (k) => k.site === sig.signer && k.keyId === sig.keyId,
+  )
+  if (!keyEntry) {
+    return {
+      status: 'unverifiable',
+      signer: sig.signer,
+      keyId: sig.keyId,
+      signedAt: sig.signedAt,
+      reason: `unknown key: ${sig.signer}/${sig.keyId}`,
+    }
+  }
+
+  if (keyEntry.algorithm !== 'ed25519' || !keyEntry.publicKeyPem) {
+    return {
+      status: 'unverifiable',
+      signer: sig.signer,
+      keyId: sig.keyId,
+      signedAt: sig.signedAt,
+      reason: `unusable key entry: ${sig.signer}/${sig.keyId}`,
     }
   }
 
@@ -348,7 +350,7 @@ export function verifyWireDirectory(
       signature = JSON.parse(readFileSync(sigPath, 'utf8')) as WireSignature
     } catch {
       return {
-        status: 'unverifiable',
+        status: 'tampered',
         reason: 'malformed signature.json',
       }
     }
