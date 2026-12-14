@@ -27,6 +27,21 @@ function parsePositiveInt(raw, name) {
   return n
 }
 
+const USAGE = `Usage: node scripts/network-conformance-audit.mjs [options]
+
+Options:
+  --only <ids>          Comma-separated site IDs or names to audit
+  --checker <path>      Path to site-conformance-check.mjs (default: scripts/site-conformance-check.mjs)
+  --concurrency <n>     Max concurrent site checks (default: 4)
+  --timeout <ms>        Per-request timeout in ms (default: 10000)
+  --max-pages <n>       Max pages to crawl per site (default: 100)
+  --json                Print JSON report to stdout
+  --json-out <path>     Write JSON report to file
+  --markdown-out <path> Write Markdown report to file
+  --no-fail             Exit 0 even if some sites fail
+  -h, --help            Show this help message
+`
+
 let values
 try {
   ;({ values } = parseArgs({
@@ -40,11 +55,17 @@ try {
       'json-out': { type: 'string' },
       'markdown-out': { type: 'string' },
       'no-fail': { type: 'boolean', default: false },
+      help: { type: 'boolean', short: 'h', default: false },
     },
   }))
 } catch (err) {
   console.error(err.message)
   process.exit(2)
+}
+
+if (values.help) {
+  process.stdout.write(USAGE)
+  process.exit(0)
 }
 
 let concurrency
@@ -72,6 +93,9 @@ function runChecker(site) {
     '--max-pages',
     String(maxPages),
   ]
+  if (site.type === 'hub') {
+    args.push('--hub')
+  }
 
   return new Promise((resolve) => {
     execFile(

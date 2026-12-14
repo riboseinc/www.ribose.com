@@ -371,4 +371,64 @@ process.exit(0)
     expect(res.exitCode).toBe(2)
     expect(res.stderr).toContain('nonexistent-site')
   })
+
+  it('exits 0 and prints usage on --help', async () => {
+    const res = await runCli(['--help'])
+    expect(res.exitCode).toBe(0)
+    expect(res.stdout).toContain('Usage: node scripts/network-conformance-audit.mjs')
+    expect(res.stdout).toContain('--markdown-out')
+  })
+
+  it('passes --hub to the checker for type: hub sites and preserves check details in reports', async () => {
+    const hubCheckPath = join(tempDir, 'hub-checker.mjs')
+    writeFileSync(
+      hubCheckPath,
+      `
+const args = process.argv.slice(2);
+const url = args[args.indexOf('--url') + 1];
+const isHub = args.includes('--hub');
+if (url.includes('ribose.com')) {
+  console.log(JSON.stringify({
+    summary: { passed: isHub ? 15 : 14, failed: isHub ? 0 : 1 },
+    checks: [
+      { name: 'hub-flag-check', ok: isHub, message: isHub ? 'hub mode active' : 'missing --hub' }
+    ]
+  }));
+  process.exit(isHub ? 0 : 1);
+}
+console.log(JSON.stringify({
+  summary: { passed: 10, failed: 1 },
+  checks: [
+    {
+      name: 'internal-links',
+      ok: false,
+      message: '2 broken',
+      details: ['/index.html -> /missing-a (404)', '/about/ -> /missing-b (404)']
+    }
+  ]
+}));
+process.exit(1);
+`,
+      'utf8',
+    )
+
+    const mdOut = join(tempDir, 'hub-details.md')
+    const res = await runCli([
+      '--only',
+      'ribose-com,fontist-org',
+      '--checker',
+      hubCheckPath,
+      '--markdown-out',
+      mdOut,
+    ])
+    expect(res.exitCode).toBe(1)
+
+    const sites = loadAuditSites()
+    expect(sites.find((s) => s.id === 'ribose-com')?.type).toBe('hub')
+
+    const md = readFileSync(mdOut, 'utf8')
+    expect(md).toContain('| Ribose (`ribose-com`) | https://www.ribose.com | PASS |')
+    expect(md).toContain('/index.html -> /missing-a (404)')
+    expect(md).toContain('/about/ -> /missing-b (404)')
+  })
 })
