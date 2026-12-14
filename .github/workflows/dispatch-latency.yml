@@ -1,0 +1,69 @@
+name: dispatch-latency
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+    inputs:
+      min_samples:
+        description: 'Minimum required samples for the latency gate'
+        required: false
+        default: '10'
+        type: string
+      limit:
+        description: 'Maximum recent repository_dispatch runs to inspect'
+        required: false
+        default: '20'
+        type: string
+      enforce_gate:
+        description: 'Fail the workflow if the latency gate (p50 < 5m, p95 < 15m, >= min_samples) fails'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  latency:
+    name: Measure spoke-to-hub dispatch latency
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - run: npm ci
+
+      - name: Measure dispatch latency
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MIN_SAMPLES: ${{ inputs.min_samples }}
+          RUN_LIMIT: ${{ inputs.limit }}
+          ENFORCE_GATE: ${{ github.event_name == 'schedule' && 'false' || inputs.enforce_gate }}
+        run: |
+          args=(--markdown-out dispatch-latency.md)
+          if [ "$ENFORCE_GATE" = "false" ]; then
+            args+=(--no-fail)
+          fi
+          if [ -n "$MIN_SAMPLES" ]; then
+            args+=(--min-samples "$MIN_SAMPLES")
+          fi
+          if [ -n "$RUN_LIMIT" ]; then
+            args+=(--limit "$RUN_LIMIT")
+          fi
+          node scripts/dispatch-latency.mjs "${args[@]}"
+        shell: bash
+
+      - name: Write job summary
+        if: always()
+        run: |
+          if [ -f dispatch-latency.md ]; then
+            cat dispatch-latency.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+        shell: bash

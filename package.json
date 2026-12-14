@@ -9,7 +9,9 @@
     "preview": "astro preview",
     "test": "vitest run",
     "check:conformance": "node scripts/site-conformance-check.mjs --hub",
-    "audit:conformance": "node scripts/network-conformance-audit.mjs"
+    "audit:conformance": "node scripts/network-conformance-audit.mjs",
+    "check:dispatch-coverage": "node scripts/dispatch-coverage.mjs",
+    "check:dispatch-latency": "node scripts/dispatch-latency.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
