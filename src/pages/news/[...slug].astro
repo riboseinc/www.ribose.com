@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '../../layouts/Base.astro'
 import ArticleShell from '../../components/ArticleShell.astro'
+import ArticleProvenance from '../../components/ArticleProvenance.astro'
 import { allArticles, articleKind } from '../../lib/newsIndex'
 import type { Article } from '../../lib/article'
+import type { ProvenanceRecord } from '../../lib/provenance'
 import { newsArticleJsonLd, breadcrumbJsonLd } from '../../lib/seo'
 
 export async function getStaticPaths() {
@@ -58,6 +60,7 @@ const jsonLd = [
     }}
     share={{ url: article.canonical, title: article.title }}
   >
+    <ArticleProvenance provenance={(article as { provenance?: ProvenanceRecord }).provenance} />
     {article.origin !== 'ribose.com' && (
       <footer class="mt-10 max-w-2xl rounded-2xl border border-brand-200 bg-brand-50 p-5 text-sm dark:border-slate-700 dark:bg-ink-2">
         <p>Published at <a href={article.canonical} class="font-semibold">{article.origin}</a></p>
