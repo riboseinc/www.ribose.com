@@ -260,7 +260,10 @@ function stripNonMarkup(html) {
 
 function extractHrefs(html) {
   const hrefs = [];
-  const pattern = /\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi;
+  // The leading boundary must be whitespace, not \b: an anchor whose TEXT
+  // is "href=" (a rendered code example) and "xlink:href" in escaped
+  // markup otherwise match as attributes.
+  const pattern = /(?:^|(?<=\s))href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi;
   for (const match of html.matchAll(pattern)) {
     const raw = match[1] ?? match[2] ?? match[3] ?? "";
     hrefs.push(decodeEntities(raw.trim()));
@@ -273,7 +276,7 @@ function findAnchor(html, pattern) {
   for (const match of html.matchAll(anchorPattern)) {
     const attrs = match[1];
     const hrefMatch = attrs.match(
-      /\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i,
+      /(?:^|(?<=\s))href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i,
     );
     const href = decodeEntities(
       hrefMatch
