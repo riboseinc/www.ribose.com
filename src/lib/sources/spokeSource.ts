@@ -85,7 +85,9 @@ const loadArticles = async (): Promise<Article[]> => {
       try { full = parseNewsItem(itemXml) } catch { return null }
       let bodyHtml = full.contentMeta?.bodyXhtml ? stripHtmlWrapper(full.contentMeta.bodyXhtml) : ''
       if (!bodyHtml) return null
-      bodyHtml = bodyHtml.replace(/(href|src)="\/(?!\/)/g, `$1="${site.url}/`)
+      bodyHtml = bodyHtml
+        .replace(/(href|src)="\/(?!\/)/g, `$1="${site.url}/`)
+        .replace(/<a\s+href="href=">href=<\/a>/gi, 'href&#61;')
       return {
         urn: job.guid,
         story: job.guid,

@@ -7,7 +7,9 @@
     "dev": "astro dev",
     "build": "astro build && node scripts/fix-redirect-stubs.mjs && pagefind --site dist",
     "preview": "astro preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "check:conformance": "node scripts/site-conformance-check.mjs --hub",
+    "audit:conformance": "node scripts/network-conformance-audit.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
