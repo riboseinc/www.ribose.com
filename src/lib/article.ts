@@ -2,6 +2,14 @@
 // The interface IS the test surface: adapters are tested by producing
 // Articles, consumers are tested by rendering them. Adding a source
 // = writing an adapter, never touching a page.
+export interface ArticleProvenance {
+  status: 'signed' | 'unsigned' | 'unverifiable'
+  signer?: string
+  keyId?: string
+  signedAt?: string
+  reason?: string
+}
+
 export interface Article {
   /** globally unique id, e.g. urn:ribose:news:2024-08-27:metanorma:commenter */
   urn: string
@@ -28,6 +36,7 @@ export interface Article {
   archived?: boolean
   media?: { href: string; alt?: string; credit?: string }[]
   dateline?: { place?: string; country?: string; date?: string }
+  provenance?: ArticleProvenance
 }
 
 // The seam: anything that produces Articles.
