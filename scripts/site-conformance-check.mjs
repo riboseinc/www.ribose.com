@@ -841,6 +841,7 @@ async function crawlRemote(base, homeUrl) {
       }
       if (!/^https?:$/.test(target.protocol)) continue;
       if (target.origin !== base.origin) continue;
+      if (target.pathname.startsWith("/cdn-cgi/")) continue;
       target.search = "";
       target.hash = "";
       if (seen.has(target.href)) continue;
