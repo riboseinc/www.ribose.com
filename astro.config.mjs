@@ -118,7 +118,6 @@ export default defineConfig({
     // the current home for the standards work is the technologies directory.
     '/specs': '/technologies',
     '/security/hall_of_fame': '/security/hall-of-fame',
-    '/sitemap.xml': '/sitemap-index.xml',
     '/blog': '/news',
     ...postRedirects,
     ...projectRedirects,

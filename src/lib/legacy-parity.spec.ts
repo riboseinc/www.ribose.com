@@ -22,6 +22,25 @@ const PROJECTS = [
   'relaton', 'riffol', 'rnp', 'tebako',
 ]
 
+const DIST_DIR = new URL('../../dist', import.meta.url)
+const PUBLIC_REDIRECTS = new URL('../../public/_redirects', import.meta.url)
+const DIST_REDIRECTS = new URL('../../dist/_redirects', import.meta.url)
+const CF_STATIC_REDIRECT_LIMIT = 2000
+const CF_REDIRECT_LINE = /^(\/\S+)\s+((?:\/|https?:\/\/)\S+)\s+(301|302|303|307|308)$/
+
+function parseRedirectsFile(fileUrl: URL): { lines: string[]; staticRules: string[] } {
+  const raw = readFileSync(fileUrl, 'utf8')
+  const lines = raw
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter((l) => l.length > 0 && !l.startsWith('#'))
+  const staticRules = lines.filter((l) => {
+    const [src] = l.split(/\s+/)
+    return src && !src.includes('*') && !src.includes(':')
+  })
+  return { lines, staticRules }
+}
+
 describe('legacy URL parity', () => {
   it('every old project index page redirects to its technology page', () => {
     for (const id of PROJECTS) {
@@ -42,9 +61,34 @@ describe('legacy URL parity', () => {
     }
   })
 
-  it('the specs and sitemap URLs point at their replacements', () => {
+  it('the specs URL points at its replacement', () => {
     expect(redirects.get('/specs')).toBe('/technologies')
-    expect(redirects.get('/sitemap.xml')).toBe('/sitemap-index.xml')
+  })
+
+  it('serves /sitemap.xml -> /sitemap-index.xml as a true HTTP 301 via Cloudflare Pages _redirects without a shadowing stub', () => {
+    // Astro static redirects emit dist/sitemap.xml/index.html, which shadows _redirects on Cloudflare Pages.
+    expect(redirects.has('/sitemap.xml')).toBe(false)
+
+    expect(existsSync(PUBLIC_REDIRECTS)).toBe(true)
+    const pub = parseRedirectsFile(PUBLIC_REDIRECTS)
+    expect(pub.lines).toContain('/sitemap.xml /sitemap-index.xml 301')
+    for (const line of pub.lines) {
+      expect(line, `invalid _redirects rule: ${line}`).toMatch(CF_REDIRECT_LINE)
+    }
+    expect(pub.staticRules.length).toBeLessThanOrEqual(CF_STATIC_REDIRECT_LIMIT)
+
+    if (existsSync(DIST_DIR)) {
+      expect(existsSync(DIST_REDIRECTS)).toBe(true)
+      const dist = parseRedirectsFile(DIST_REDIRECTS)
+      expect(dist.lines).toContain('/sitemap.xml /sitemap-index.xml 301')
+      for (const line of dist.lines) {
+        expect(line, `invalid dist/_redirects rule: ${line}`).toMatch(CF_REDIRECT_LINE)
+      }
+      expect(dist.staticRules.length).toBeLessThanOrEqual(CF_STATIC_REDIRECT_LIMIT)
+
+      expect(existsSync(new URL('../../dist/sitemap.xml', import.meta.url))).toBe(false)
+      expect(existsSync(new URL('../../dist/sitemap.xml/index.html', import.meta.url))).toBe(false)
+    }
   })
 
   it('the CVE JSON files are published under public/cves', () => {
