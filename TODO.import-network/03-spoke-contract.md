@@ -54,25 +54,60 @@ provider). A `link` to the item's full `newsml.xml` rides in `itemMeta`
 After a spoke deploy completes, notify the hub so it rebuilds and imports the
 new article via `repository_dispatch`:
 
-As a step at the end of the spoke's deploy workflow, after the Pages deploy job:
+- **Read the site ID dynamically from `spoke.yaml`** — never hardcode the site
+  ID in `build.yml`. The dispatched `client_payload.site` must match the site's
+  `id` in `@riboseinc/wire/registries/sites.yaml` (the hub's `dispatch-guard.mjs`
+  rejects unknown IDs). If `spoke.yaml`'s local `id` differs from the wire
+  registry `id` (for example, `id: fontist` locally vs `fontist-org` in the
+  registry), set `siteId: fontist-org` (or `hubSiteId: fontist-org`) in
+  `spoke.yaml`; the dispatch helper prefers `hubSiteId` / `siteId` over `id`.
+- **Honest, non-blocking failure handling** — a failed dispatch (missing
+  `HUB_DISPATCH_TOKEN`, HTTP 4xx/5xx, or network error) must **not** fail the
+  spoke's Pages deploy, nor fail silently. Emit a `::warning::` GitHub Actions
+  annotation and append a visible status line to `$GITHUB_STEP_SUMMARY` naming
+  the spoke ID and failure reason.
+
+In `riboseinc/site-template/.github/workflows/build.yml`, add a `notify-hub`
+job after the Pages deploy job (or use `scripts/spoke-dispatch.mjs` directly
+when available):
 
 ```yaml
-      - name: Trigger the hub rebuild
-        run: >-
-          curl -fsS -X POST
-          -H "Authorization: Bearer $HUB_DISPATCH_TOKEN"
-          -H "Accept: application/vnd.github+json"
-          https://api.github.com/repos/riboseinc/www.ribose.com/dispatches
-          -d '{"event_type":"spoke-published","client_payload":{"site":"<id>"}}'
-```
-
-Use the folded (`>-`) block: a plain `run: curl …` line does not parse — the
-`Bearer …` colon breaks YAML plain scalars. `curl -fsS` fails the step on a
-non-2xx response, so an expired or wrong token shows up instead of passing
-silently. As a shell command the same call is:
-
-```sh
-curl -fsS -X POST -H "Authorization: Bearer $HUB_DISPATCH_TOKEN" -H "Accept: application/vnd.github+json" https://api.github.com/repos/riboseinc/www.ribose.com/dispatches -d '{"event_type":"spoke-published","client_payload":{"site":"<id>"}}'
+  notify-hub:
+    needs: deploy
+    if: github.ref == 'refs/heads/main' && always() && needs.deploy.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trigger hub rebuild
+        env:
+          HUB_DISPATCH_TOKEN: ${{ secrets.HUB_DISPATCH_TOKEN }}
+        run: |
+          SITE_ID=$(ruby -ryaml -e 'd = YAML.load_file("spoke.yaml"); puts(d["hubSiteId"] || d["siteId"] || d["id"])' 2>/dev/null || true)
+          if [ -z "$SITE_ID" ]; then
+            echo "::warning title=Hub dispatch skipped::Could not read site id from spoke.yaml."
+            echo "- **Hub dispatch**: SKIPPED (could not read site id from \`spoke.yaml\`)." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ -z "$HUB_DISPATCH_TOKEN" ]; then
+            echo "::warning title=Hub dispatch skipped::HUB_DISPATCH_TOKEN is not set for spoke \"$SITE_ID\"."
+            echo "- **Hub dispatch (\`$SITE_ID\`)**: FAILED (HUB_DISPATCH_TOKEN is not set)." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          BODY_FILE=$(mktemp)
+          STATUS=$(curl -sS -o "$BODY_FILE" -w "%{http_code}" -X POST \
+            -H "Authorization: Bearer $HUB_DISPATCH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            https://api.github.com/repos/riboseinc/www.ribose.com/dispatches \
+            -d "{\"event_type\":\"spoke-published\",\"client_payload\":{\"site\":\"$SITE_ID\"}}" || echo "000")
+          if [ "$STATUS" -ge 200 ] && [ "$STATUS" -lt 300 ]; then
+            echo "- **Hub dispatch (\`$SITE_ID\`)**: Triggered \`riboseinc/www.ribose.com\` rebuild (HTTP $STATUS)." >> "$GITHUB_STEP_SUMMARY"
+          else
+            MSG=$(tr '\n' ' ' < "$BODY_FILE" | head -c 200)
+            echo "::warning title=Hub dispatch failed::Failed to trigger riboseinc/www.ribose.com rebuild for spoke \"$SITE_ID\" (HTTP $STATUS: $MSG)."
+            echo "- **Hub dispatch (\`$SITE_ID\`)**: FAILED to trigger \`riboseinc/www.ribose.com\` rebuild (HTTP $STATUS: $MSG)." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          rm -f "$BODY_FILE"
 ```
 
 - `HUB_DISPATCH_TOKEN`: a fine-grained PAT (or GitHub App) with `contents: write`
@@ -83,4 +118,5 @@ curl -fsS -X POST -H "Authorization: Bearer $HUB_DISPATCH_TOKEN" -H "Accept: app
   per spoke; rotate in all of them).
 - `client_payload.site` must be the site's `id` in the wire sites registry
   (the hub rejects unknown ids).
-- Per-spoke adoption is tracked in issue #211.
+- Per-spoke adoption is tracked in issue #211; spoke-side contract helper and
+  acceptance tests are tracked in issue #242.
