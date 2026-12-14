@@ -508,4 +508,76 @@ describe('hub wire import verification', () => {
       warnings.some((w) => w.includes('UNVERIFIABLE') && w.includes('unverifiable-story')),
     ).toBe(true)
   })
+
+  it('rejects a tampered item even when its keyId is unknown (checks digests before key lookup)', () => {
+    const pair = generateEd25519Pair()
+    const keys: WireKeyIndex = {
+      keys: [
+        {
+          site: 'ribose-com',
+          keyId: '2026-01',
+          algorithm: 'ed25519',
+          publicKeyPem: pair.publicKey,
+        },
+      ],
+    }
+    const itemYaml = 'id: urn:ribose:news:2026-12-14:ribose-com:tampered-unknown-key\n'
+    const bodyAdoc = '= Original\n\nBody.\n'
+    const sig = signArtifact({
+      signer: 'ribose-com',
+      keyId: '2026-99',
+      privateKeyPem: pair.privateKey,
+      itemYaml,
+      bodyAdoc,
+    })
+
+    const result = verifyWireArtifact(
+      { itemYaml, bodyAdoc: `${bodyAdoc}\nTampered\n`, signature: sig },
+      keys,
+    )
+    expect(result.status).toBe('tampered')
+    expect(result.reason).toContain('body.adoc digest mismatch')
+  })
+
+  it('classifies unsupported signature format as tampered (matching wire-sig/1.0 spec)', () => {
+    const pair = generateEd25519Pair()
+    const keys: WireKeyIndex = {
+      keys: [
+        {
+          site: 'ribose-com',
+          keyId: '2026-01',
+          algorithm: 'ed25519',
+          publicKeyPem: pair.publicKey,
+        },
+      ],
+    }
+    const itemYaml = 'id: urn:ribose:news:2026-12-14:ribose-com:bad-format\n'
+    const bodyAdoc = '= Story\n'
+    const sig = {
+      ...signArtifact({
+        signer: 'ribose-com',
+        keyId: '2026-01',
+        privateKeyPem: pair.privateKey,
+        itemYaml,
+        bodyAdoc,
+      }),
+      format: 'wire-sig/9.9',
+    }
+
+    const result = verifyWireArtifact({ itemYaml, bodyAdoc, signature: sig }, keys)
+    expect(result.status).toBe('tampered')
+    expect(result.reason).toContain('unsupported signature format')
+  })
+
+  it('sorts non-BMP media filenames by UTF-8 codepoint order matching Ruby', () => {
+    const { mediaManifest } = computeMediaManifestDigest({
+      'media/😀.svg': 'emoji',
+      'media/Ａ.svg': 'fullwidth',
+    })
+    const expectedOrder = [
+      `media/Ａ.svg\t${sha256Hex('fullwidth')}\n`,
+      `media/😀.svg\t${sha256Hex('emoji')}\n`,
+    ].join('')
+    expect(mediaManifest).toBe(sha256Hex(expectedOrder))
+  })
 })
