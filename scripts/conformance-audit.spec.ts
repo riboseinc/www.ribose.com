@@ -261,7 +261,7 @@ if (url.includes('metanorma.org')) {
   }))
   process.exit(1)
 }
-if (url.includes('lutaml.github.io')) {
+if (url.includes('lutaml.')) {
   console.error('Checker fatal configuration error')
   process.exit(2)
 }
