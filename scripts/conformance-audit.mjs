@@ -41,8 +41,15 @@ export function normalizeAuditSite(site) {
 
   const name = typeof site.name === 'string' && site.name.trim() ? site.name.trim() : id
   const repo = typeof site.repo === 'string' && site.repo.trim() ? site.repo.trim() : undefined
+  const type = typeof site.type === 'string' && site.type.trim() ? site.type.trim() : undefined
 
-  return repo ? { id, name, url, repo } : { id, name, url }
+  return {
+    id,
+    name,
+    url,
+    ...(repo ? { repo } : {}),
+    ...(type ? { type } : {}),
+  }
 }
 
 export function loadAuditSites() {
@@ -83,11 +90,15 @@ function normalizeCheckItem(item) {
         : item.status === 'pass' || item.status === 'passed'
   const message = item.message ?? item.reason ?? item.detail ?? item.error ?? undefined
   const url = typeof item.url === 'string' ? item.url : undefined
+  const details = Array.isArray(item.details)
+    ? item.details.map((d) => String(d)).filter(Boolean)
+    : undefined
   return {
     name,
     ok,
     ...(message ? { message: String(message) } : {}),
     ...(url ? { url } : {}),
+    ...(details && details.length > 0 ? { details } : {}),
   }
 }
 
@@ -258,6 +269,11 @@ export function formatMarkdownReport(results, { generatedAt } = {}) {
           const urlPart = c.url ? ` (${c.url})` : ''
           const msgPart = c.message ? `: ${c.message}` : ''
           lines.push(`  - \`${c.name}\`${urlPart}${msgPart}`)
+          if (Array.isArray(c.details) && c.details.length > 0) {
+            for (const detail of c.details) {
+              lines.push(`    - ${detail}`)
+            }
+          }
         }
       }
       lines.push('')
@@ -290,6 +306,11 @@ export function buildIssuePayload(siteResult) {
       const urlPart = c.url ? ` (${c.url})` : ''
       const msgPart = c.message ? `: ${c.message}` : ''
       lines.push(`- \`${c.name}\`${urlPart}${msgPart}`)
+      if (Array.isArray(c.details) && c.details.length > 0) {
+        for (const detail of c.details) {
+          lines.push(`  - ${detail}`)
+        }
+      }
     }
   }
 
