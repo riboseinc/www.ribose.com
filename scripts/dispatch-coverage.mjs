@@ -284,12 +284,12 @@ function extractDispatchTimestamp(entry) {
 }
 
 function dispatchMatchesSite(entry, siteId) {
-  if (!entry || typeof entry !== 'object') return true
+  if (!entry || typeof entry !== 'object') return false
   const explicitSite = entry.site ?? entry.siteId ?? entry.client_payload?.site
   if (typeof explicitSite === 'string' && explicitSite.trim().length > 0) {
     return explicitSite.trim() === siteId
   }
-  return true
+  return false
 }
 
 export function evaluateSiteCoverage({
@@ -416,7 +416,7 @@ export function buildCoverageReport({
       e.status === 'dispatch-capable' ||
       (typeof e.reason === 'string' && e.reason.trim().length > 0),
   )
-  const gatePassed = allCapable || (evaluations.length === totalSites && everyNonCapableDocumented)
+  const gatePassed = allCapable
 
   return {
     generatedAt,
@@ -426,6 +426,7 @@ export function buildCoverageReport({
     notCapableCount,
     exceptionCount,
     allCapable,
+    everyNonCapableDocumented,
     gatePassed,
     sites: evaluations,
   }
@@ -476,9 +477,27 @@ function ghApiJson(endpoint) {
   })
 }
 
+export function selectBestWorkflowAnalysis(analyses) {
+  const valid = (Array.isArray(analyses) ? analyses : []).filter(
+    (a) => a && typeof a === 'object' && !a.error,
+  )
+  if (valid.length === 0) return null
+
+  const score = (a) =>
+    (a.hasDispatch ? 16 : 0) +
+    (a.eventTypeMatches ? 8 : 0) +
+    (a.readsConfig ? 4 : 0) +
+    (a.nonBlocking ? 2 : 0) +
+    (a.surfacesFailure ? 1 : 0)
+
+  return valid.reduce((best, cur) => (score(cur) > score(best) ? cur : best), valid[0])
+}
+
 async function fetchRecentHubDispatches() {
   try {
-    const data = await ghApiJson(`repos/${HUB_REPO}/actions/runs?event=repository_dispatch&per_page=100`)
+    const data = await ghApiJson(
+      `repos/${HUB_REPO}/actions/workflows/deploy.yml/runs?event=repository_dispatch&per_page=100`,
+    )
     return {
       runs: Array.isArray(data?.workflow_runs) ? data.workflow_runs : [],
       error: null,
@@ -493,23 +512,51 @@ async function fetchRecentHubDispatches() {
 
 async function fetchSpokeWorkflowAnalysis(repo) {
   if (!repo) return null
-  const candidates = ['.github/workflows/build.yml', '.github/workflows/deploy.yml']
+
+  let workflowFiles = []
+  try {
+    const entries = await ghApiJson(`repos/${repo}/contents/.github/workflows`)
+    if (Array.isArray(entries)) {
+      workflowFiles = entries
+        .filter(
+          (e) =>
+            e &&
+            e.type === 'file' &&
+            typeof e.path === 'string' &&
+            /\.(ya?ml)$/i.test(e.name ?? e.path),
+        )
+        .map((e) => e.path)
+    }
+  } catch (err) {
+    const detail = err instanceof Error ? err.message : String(err)
+    return { error: `failed to list .github/workflows (${detail})` }
+  }
+
+  if (workflowFiles.length === 0) {
+    return { error: 'no workflow YAML files found in .github/workflows' }
+  }
+
+  const analyses = []
   let lastError = null
 
-  for (const path of candidates) {
+  for (const path of workflowFiles) {
     try {
       const data = await ghApiJson(`repos/${repo}/contents/${path}`)
-      if (typeof data?.content === 'string') {
+      if (typeof data?.content === 'string' && data.content.trim().length > 0) {
         const yaml = Buffer.from(data.content, 'base64').toString('utf8')
-        return analyzeWorkflowDispatchCapability(yaml)
+        analyses.push({ ...analyzeWorkflowDispatchCapability(yaml), workflowPath: path })
+      } else {
+        lastError = `empty or >1MB content for ${path}`
       }
-      lastError = `empty content for ${path}`
     } catch (err) {
       lastError = err instanceof Error ? err.message : String(err)
     }
   }
 
-  return { error: `failed to fetch workflow (${lastError})` }
+  const best = selectBestWorkflowAnalysis(analyses)
+  if (best) return best
+
+  return { error: `failed to fetch workflow (${lastError ?? 'no readable workflows'})` }
 }
 
 async function runWithConcurrency(items, limit, worker) {
@@ -595,7 +642,7 @@ async function runCli() {
     process.stdout.write(markdown)
   }
 
-  process.exit(report.allCapable || args.noFail ? 0 : 1)
+  process.exitCode = report.allCapable || args.noFail ? 0 : 1
 }
 
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)

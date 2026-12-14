@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { parse as parseYaml } from 'yaml'
 import {
   computeDeployLatency,
+  correlateSpokeMergeToHubDeploy,
   evaluateLatencyGate,
   extractSamplesFromRuns,
   formatLatencyMarkdown,
@@ -301,12 +302,55 @@ describe('.github/workflows/dispatch-latency.yml', () => {
     expect(installStep).toBeDefined()
   })
 
-  it('invokes scripts/dispatch-latency.mjs with --markdown-out dispatch-latency.md --no-fail', () => {
+  it('correlates spoke merges with subsequent hub deploy runs for true merge->hub-listing latency', () => {
+    const spokeMerges = [
+      { site: 'fontist-org', spokeMergedAt: '2026-12-14T05:50:00Z', commitSha: 'abc123' },
+      { site: 'pubid-com', spokeMergedAt: '2026-12-14T06:00:00Z', commitSha: 'def456' },
+    ]
+    const hubRuns = [
+      {
+        id: 101,
+        conclusion: 'success',
+        created_at: '2026-12-14T05:51:00Z',
+        updated_at: '2026-12-14T05:52:30Z',
+        html_url: 'https://github.com/riboseinc/www.ribose.com/actions/runs/101',
+      },
+      {
+        id: 102,
+        conclusion: 'success',
+        created_at: '2026-12-14T06:01:00Z',
+        updated_at: '2026-12-14T06:03:00Z',
+        html_url: 'https://github.com/riboseinc/www.ribose.com/actions/runs/102',
+      },
+    ]
+
+    const samples = correlateSpokeMergeToHubDeploy(spokeMerges, hubRuns)
+    expect(samples).toHaveLength(2)
+    expect(samples[0]).toMatchObject({
+      site: 'fontist-org',
+      latencySec: 150,
+      measurementBasis: 'merge-to-hub',
+      commitSha: 'abc123',
+    })
+    expect(samples[1]).toMatchObject({
+      site: 'pubid-com',
+      latencySec: 180,
+      measurementBasis: 'merge-to-hub',
+      commitSha: 'def456',
+    })
+
+    const md = formatLatencyMarkdown({ gate: evaluateLatencyGate(samples, { minSamples: 2 }), samples })
+    expect(md).toContain('merge-to-hub (spoke merge -> hub deploy finished)')
+  })
+
+  it('invokes scripts/dispatch-latency.mjs with --markdown-out dispatch-latency.md and configurable gate enforcement', () => {
     const runStep = steps.find((s) => s.run?.includes('scripts/dispatch-latency.mjs'))
     expect(runStep).toBeDefined()
-    expect(runStep?.run).toContain('--markdown-out dispatch-latency.md --no-fail')
+    expect(runStep?.run).toContain('--markdown-out dispatch-latency.md')
+    expect(runStep?.run).toContain('ENFORCE_GATE')
     expect(runStep?.run).not.toMatch(/\$\{\{\s*inputs\./)
     expect(runStep?.env?.GH_TOKEN).toBe('${{ github.token }}')
+    expect(workflow?.on?.workflow_dispatch?.inputs?.enforce_gate?.default).toBe(true)
   })
 
   it('appends dispatch-latency.md to GITHUB_STEP_SUMMARY', () => {

@@ -5,7 +5,7 @@
 //
 // usage: node scripts/dispatch-latency.mjs [options]
 import { execFileSync } from 'node:child_process'
-import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs'
+import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
@@ -24,6 +24,7 @@ Options:
   --limit <n>           Max recent repository_dispatch runs to inspect (default: ${DEFAULT_LIMIT})
   --p50-gate-sec <n>    p50 latency gate in seconds (default: ${DEFAULT_P50_GATE_SEC})
   --p95-gate-sec <n>    p95 latency gate in seconds (default: ${DEFAULT_P95_GATE_SEC})
+  --spoke-merges <path> JSON file of spoke merges ({ site, spokeMergedAt, ... }) to correlate with hub runs
   --json                Print JSON report to stdout
   --json-out <path>     Write JSON report to file
   --markdown-out <path> Write Markdown report to file
@@ -63,6 +64,7 @@ export function parseLatencyArgs(argv = process.argv.slice(2)) {
       limit: { type: 'string', default: String(DEFAULT_LIMIT) },
       'p50-gate-sec': { type: 'string', default: String(DEFAULT_P50_GATE_SEC) },
       'p95-gate-sec': { type: 'string', default: String(DEFAULT_P95_GATE_SEC) },
+      'spoke-merges': { type: 'string' },
       json: { type: 'boolean', default: false },
       'json-out': { type: 'string' },
       'markdown-out': { type: 'string' },
@@ -78,6 +80,7 @@ export function parseLatencyArgs(argv = process.argv.slice(2)) {
       limit: DEFAULT_LIMIT,
       p50GateSec: DEFAULT_P50_GATE_SEC,
       p95GateSec: DEFAULT_P95_GATE_SEC,
+      spokeMerges: undefined,
       json: false,
       jsonOut: undefined,
       markdownOut: undefined,
@@ -92,6 +95,7 @@ export function parseLatencyArgs(argv = process.argv.slice(2)) {
     limit: parsePositiveInt(values.limit, 'limit'),
     p50GateSec: parsePositiveNumber(values['p50-gate-sec'], 'p50-gate-sec'),
     p95GateSec: parsePositiveNumber(values['p95-gate-sec'], 'p95-gate-sec'),
+    spokeMerges: values['spoke-merges'],
     json: Boolean(values.json),
     jsonOut: values['json-out'],
     markdownOut: values['markdown-out'],
@@ -284,11 +288,23 @@ export function formatLatencyMarkdown(report) {
   const samples = Array.isArray(report.samples) ? report.samples : []
   const statusBadge = gate.passed ? 'PASS' : 'FAIL'
 
+  const hasMergeBasis = samples.some((s) => s.measurementBasis === 'merge-to-hub')
+  const hasHubOnlyBasis = samples.some((s) => s.measurementBasis === 'hub-run-only')
+  const basisLabel =
+    samples.length === 0
+      ? 'none'
+      : hasMergeBasis && !hasHubOnlyBasis
+        ? 'merge-to-hub (spoke merge -> hub deploy finished)'
+        : hasMergeBasis && hasHubOnlyBasis
+          ? 'mixed (merge-to-hub + hub-run-only fallback)'
+          : 'hub-run-only (dispatch received -> hub deploy finished; pass --spoke-merges for full merge->hub-listing latency)'
+
   const lines = [
     '# Spoke-to-Hub Dispatch Latency Report',
     '',
     `- **Status:** ${statusBadge}`,
     `- **Samples:** ${gate.sampleCount ?? samples.length} (min required: ${gate.minSamples ?? DEFAULT_MIN_SAMPLES})`,
+    `- **Measurement basis:** ${basisLabel}`,
     `- **p50:** ${formatDuration(gate.p50Sec)} (${gate.p50Sec !== null && gate.p50Sec !== undefined ? `${Math.round(gate.p50Sec)}s` : 'n/a'}) — gate: \`< ${formatDuration(gate.p50GateSec)}\` (${gate.p50GateSec}s)`,
     `- **p95:** ${formatDuration(gate.p95Sec)} (${gate.p95Sec !== null && gate.p95Sec !== undefined ? `${Math.round(gate.p95Sec)}s` : 'n/a'}) — gate: \`< ${formatDuration(gate.p95GateSec)}\` (${gate.p95GateSec}s)`,
     `- **Range:** min ${formatDuration(gate.minSec)}, max ${formatDuration(gate.maxSec)}`,
@@ -320,6 +336,65 @@ export function formatLatencyMarkdown(report) {
 }
 
 /**
+ * Correlate spoke merge records with the earliest subsequent successful hub
+ * repository_dispatch deploy run to measure true merge -> hub-listing latency.
+ *
+ * @param {Array<{ site: string, spokeMergedAt: string, spokeRunUrl?: string, commitSha?: string }>} spokeMerges
+ * @param {Array<Record<string, any>>} hubRuns
+ */
+export function correlateSpokeMergeToHubDeploy(spokeMerges, hubRuns) {
+  if (!Array.isArray(spokeMerges) || !Array.isArray(hubRuns)) return []
+
+  const eligibleHubRuns = hubRuns
+    .filter((r) => r && typeof r === 'object' && (!r.conclusion || r.conclusion === 'success'))
+    .map((r) => ({
+      run: r,
+      createdMs: Date.parse(r.created_at),
+      deployedAt: r.hubDeployedAt || r.updated_at,
+    }))
+    .filter((r) => Number.isFinite(r.createdMs) && typeof r.deployedAt === 'string')
+    .sort((a, b) => a.createdMs - b.createdMs)
+
+  const usedRunIds = new Set()
+  const samples = []
+
+  const sortedMerges = [...spokeMerges]
+    .filter((m) => m && typeof m === 'object' && typeof m.spokeMergedAt === 'string')
+    .sort((a, b) => Date.parse(a.spokeMergedAt) - Date.parse(b.spokeMergedAt))
+
+  for (const merge of sortedMerges) {
+    const mergedMs = Date.parse(merge.spokeMergedAt)
+    if (!Number.isFinite(mergedMs)) continue
+
+    const match = eligibleHubRuns.find((candidate, idx) => {
+      const key = candidate.run.id ?? idx
+      if (usedRunIds.has(key)) return false
+      return candidate.createdMs >= mergedMs
+    })
+    if (!match) continue
+
+    const matchKey = match.run.id ?? eligibleHubRuns.indexOf(match)
+    usedRunIds.add(matchKey)
+
+    try {
+      const sample = computeDeployLatency({
+        site: merge.site || match.run.site || 'unknown',
+        spokeMergedAt: merge.spokeMergedAt,
+        hubDeployedAt: match.deployedAt,
+        spokeRunUrl: merge.spokeRunUrl ?? null,
+        hubRunUrl: match.run.html_url ?? null,
+        commitSha: merge.commitSha ?? match.run.head_sha ?? null,
+      })
+      samples.push({ ...sample, measurementBasis: 'merge-to-hub' })
+    } catch {
+      // Skip malformed or negative-latency pair
+    }
+  }
+
+  return samples
+}
+
+/**
  * Convert GitHub Actions workflow_runs API items into latency samples.
  *
  * @param {Array<Record<string, any>>} runs
@@ -332,21 +407,24 @@ export function extractSamplesFromRuns(runs) {
     if (!run || typeof run !== 'object') continue
     if (run.conclusion && run.conclusion !== 'success') continue
 
-    const spokeMergedAt = run.spokeMergedAt || run.created_at
+    const hasSpokeMergedAt = typeof run.spokeMergedAt === 'string' && run.spokeMergedAt.trim().length > 0
+    const spokeMergedAt = hasSpokeMergedAt ? run.spokeMergedAt : run.created_at
     const hubDeployedAt = run.hubDeployedAt || run.updated_at
     if (!spokeMergedAt || !hubDeployedAt) continue
 
     try {
-      samples.push(
-        computeDeployLatency({
-          site: run.site || run.display_title || 'spoke',
-          spokeMergedAt,
-          hubDeployedAt,
-          spokeRunUrl: run.spokeRunUrl ?? null,
-          hubRunUrl: run.html_url ?? null,
-          commitSha: run.head_sha ?? null,
-        }),
-      )
+      const sample = computeDeployLatency({
+        site: run.site || run.display_title || 'spoke',
+        spokeMergedAt,
+        hubDeployedAt,
+        spokeRunUrl: run.spokeRunUrl ?? null,
+        hubRunUrl: run.html_url ?? null,
+        commitSha: run.head_sha ?? null,
+      })
+      samples.push({
+        ...sample,
+        measurementBasis: hasSpokeMergedAt ? 'merge-to-hub' : 'hub-run-only',
+      })
     } catch {
       // Skip malformed or negative-latency runs
     }
@@ -394,7 +472,21 @@ function runCli() {
     process.exit(1)
   }
 
-  const samples = extractSamplesFromRuns(runs)
+  let samples
+  if (args.spokeMerges) {
+    try {
+      const spokeMerges = JSON.parse(readFileSync(args.spokeMerges, 'utf8'))
+      samples = correlateSpokeMergeToHubDeploy(spokeMerges, runs)
+    } catch (err) {
+      console.error(
+        `Failed to read/parse --spoke-merges (${args.spokeMerges}): ${err instanceof Error ? err.message : String(err)}`,
+      )
+      process.exitCode = 2
+      return
+    }
+  } else {
+    samples = extractSamplesFromRuns(runs)
+  }
   const gate = evaluateLatencyGate(samples, {
     minSamples: args.minSamples,
     p50GateSec: args.p50GateSec,
@@ -432,7 +524,7 @@ function runCli() {
   }
 
   if (!gate.passed && !args.noFail) {
-    process.exit(1)
+    process.exitCode = 1
   }
 }
 

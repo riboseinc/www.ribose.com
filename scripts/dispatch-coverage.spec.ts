@@ -7,6 +7,7 @@ import {
   formatCoverageMarkdown,
   inferRepoFromSite,
   parseCoverageArgs,
+  selectBestWorkflowAnalysis,
 } from './dispatch-coverage.mjs'
 
 describe('wire sites registry enumeration', () => {
@@ -219,12 +220,14 @@ describe('evaluateSiteCoverage', () => {
     reasons: [],
   }
 
-  it('filters dispatches to the trailing N-day window and records lastDispatchAt', () => {
+  it('filters site-attributed dispatches to the trailing N-day window and ignores unattributed runs', () => {
     const now = new Date('2026-12-14T12:00:00Z')
     const dispatches = [
-      { created_at: '2026-12-10T10:00:00Z' }, // 4d ago (inside 30d)
-      { created_at: '2026-11-20T10:00:00Z' }, // 24d ago (inside 30d)
-      { created_at: '2026-11-01T10:00:00Z' }, // 43d ago (outside 30d)
+      { site: 'lutaml', created_at: '2026-12-10T10:00:00Z' }, // 4d ago (inside 30d)
+      { client_payload: { site: 'lutaml' }, created_at: '2026-11-20T10:00:00Z' }, // 24d ago (inside 30d)
+      { site: 'lutaml', created_at: '2026-11-01T10:00:00Z' }, // 43d ago (outside 30d)
+      { site: 'pubid-com', created_at: '2026-12-12T10:00:00Z' }, // different site
+      { created_at: '2026-12-13T10:00:00Z' }, // unattributed run (must not be counted)
     ]
 
     const result = evaluateSiteCoverage({
@@ -246,6 +249,16 @@ describe('evaluateSiteCoverage', () => {
       workflowCapable: true,
       reason: '',
     })
+  })
+
+  it('selectBestWorkflowAnalysis picks the dispatch workflow when build.yml has no dispatch and deploy.yml does', () => {
+    const buildAnalysis = analyzeWorkflowDispatchCapability('name: build\njobs:\n  build:\n    steps:\n      - run: npm run build\n')
+    const deployAnalysis = analyzeWorkflowDispatchCapability(
+      'name: deploy\njobs:\n  notify:\n    steps:\n      - run: curl -X POST https://api.github.com/repos/riboseinc/www.ribose.com/dispatches -d \'{"event_type":"spoke-published","client_payload":{"site":"pubid-com"}}\'\n',
+    )
+    const best = selectBestWorkflowAnalysis([buildAnalysis, deployAnalysis])
+    expect(best?.hasDispatch).toBe(true)
+    expect(best?.eventTypeMatches).toBe(true)
   })
 
   it('marks site as exception with non-empty reason when repo is unknown or workflow fetch fails', () => {
@@ -378,10 +391,12 @@ describe('buildCoverageReport & formatCoverageMarkdown', () => {
     expect(report.capableCount).toBe(1)
     expect(report.exceptionCount).toBe(1)
     expect(report.allCapable).toBe(false)
-    expect(report.gatePassed).toBe(true)
+    expect(report.everyNonCapableDocumented).toBe(true)
+    expect(report.gatePassed).toBe(false)
 
     const md = formatCoverageMarkdown(report)
     expect(md).toContain('1/2')
+    expect(md).toContain('Gate passed**: no')
     expect(md).toContain('Dispatches (14d)')
     expect(md).toContain('| konneal-org | Konneal | konneal/konneal.github.io | exception | 0 | — | workflow file not yet migrated |')
   })

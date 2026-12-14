@@ -99,7 +99,8 @@ when available):
             -H "Accept: application/vnd.github+json" \
             -H "X-GitHub-Api-Version: 2022-11-28" \
             https://api.github.com/repos/riboseinc/www.ribose.com/dispatches \
-            -d "{\"event_type\":\"spoke-published\",\"client_payload\":{\"site\":\"$SITE_ID\"}}" || echo "000")
+            -d "{\"event_type\":\"spoke-published\",\"client_payload\":{\"site\":\"$SITE_ID\"}}" || true)
+          STATUS="${STATUS:-000}"
           if [ "$STATUS" -ge 200 ] && [ "$STATUS" -lt 300 ]; then
             echo "- **Hub dispatch (\`$SITE_ID\`)**: Triggered \`riboseinc/www.ribose.com\` rebuild (HTTP $STATUS)." >> "$GITHUB_STEP_SUMMARY"
           else

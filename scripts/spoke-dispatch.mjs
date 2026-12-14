@@ -56,6 +56,13 @@ export function buildDispatchEventForGuard(siteId) {
   }
 }
 
+function escapeWorkflowCommandData(value) {
+  return String(value ?? '')
+    .replace(/%/g, '%25')
+    .replace(/\r/g, '%0D')
+    .replace(/\n/g, '%0A')
+}
+
 export function formatDispatchSummary({
   siteId,
   ok,
@@ -81,10 +88,13 @@ export function formatDispatchSummary({
     parts.push(error.trim())
   }
   const detail = parts.length > 0 ? parts.join(': ') : 'unknown error'
+  const safeTarget = escapeWorkflowCommandData(targetRepo)
+  const safeSite = escapeWorkflowCommandData(siteLabel)
+  const safeDetail = escapeWorkflowCommandData(detail)
 
   return {
     summary: `- **Hub dispatch (\`${siteLabel}\`)**: FAILED to trigger \`${targetRepo}\` rebuild (${detail}).`,
-    warning: `::warning title=Hub dispatch failed::Failed to trigger ${targetRepo} rebuild for spoke "${siteLabel}" (${detail}).`,
+    warning: `::warning title=Hub dispatch failed::Failed to trigger ${safeTarget} rebuild for spoke "${safeSite}" (${safeDetail}).`,
   }
 }
 

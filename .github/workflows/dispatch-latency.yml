@@ -15,6 +15,11 @@ on:
         required: false
         default: '20'
         type: string
+      enforce_gate:
+        description: 'Fail the workflow if the latency gate (p50 < 5m, p95 < 15m, >= min_samples) fails'
+        required: false
+        default: true
+        type: boolean
 
 permissions:
   contents: read
@@ -40,8 +45,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           MIN_SAMPLES: ${{ inputs.min_samples }}
           RUN_LIMIT: ${{ inputs.limit }}
+          ENFORCE_GATE: ${{ github.event_name == 'schedule' && 'false' || inputs.enforce_gate }}
         run: |
-          args=(--markdown-out dispatch-latency.md --no-fail)
+          args=(--markdown-out dispatch-latency.md)
+          if [ "$ENFORCE_GATE" = "false" ]; then
+            args+=(--no-fail)
+          fi
           if [ -n "$MIN_SAMPLES" ]; then
             args+=(--min-samples "$MIN_SAMPLES")
           fi

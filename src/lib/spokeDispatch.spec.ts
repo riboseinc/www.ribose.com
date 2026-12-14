@@ -226,4 +226,17 @@ describe('dispatchHubRebuild miss visibility and success handling', () => {
     expect(errFmt.warning).toContain('HTTP 403')
     expect(errFmt.summary).toContain('Resource not accessible by integration')
   })
+
+  it('escapes %, CR, and LF in ::warning:: workflow commands to prevent command injection', () => {
+    const fmt = formatDispatchSummary({
+      siteId: 'pubid-com',
+      ok: false,
+      status: 500,
+      error: 'boom 100%\r\n::error::injected command\n::set-output name=pwn::1',
+    })
+    expect(fmt.warning).not.toContain('\n')
+    expect(fmt.warning).not.toContain('\r')
+    expect(fmt.warning).toContain('100%25')
+    expect(fmt.warning).toContain('%0D%0A::error::injected command%0A::set-output name=pwn::1')
+  })
 })
