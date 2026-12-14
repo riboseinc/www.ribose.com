@@ -1,0 +1,71 @@
+name: conformance-audit
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Optional comma-separated site IDs to audit'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Network conformance audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - run: npm install
+
+      - name: Run network conformance audit
+        id: audit
+        env:
+          AUDIT_ONLY: ${{ inputs.only }}
+        run: |
+          args=(--markdown-out conformance-report.md --json-out conformance-report.json)
+          if [ -n "$AUDIT_ONLY" ]; then
+            args+=(--only "$AUDIT_ONLY")
+          fi
+          status=0
+          node scripts/network-conformance-audit.mjs "${args[@]}" || status=$?
+          echo "exit_code=$status" >> "$GITHUB_OUTPUT"
+        shell: bash
+
+      - name: Write job summary
+        if: always()
+        run: |
+          if [ -f conformance-report.md ]; then
+            cat conformance-report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+        shell: bash
+
+      - name: Upload conformance report artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: conformance-report
+          path: |
+            conformance-report.md
+            conformance-report.json
+          retention-days: 30
+
+      - name: Check audit result
+        if: steps.audit.outputs.exit_code != '0'
+        env:
+          AUDIT_EXIT_CODE: ${{ steps.audit.outputs.exit_code }}
+        run: |
+          echo "Network conformance audit failed with exit code ${AUDIT_EXIT_CODE:-unknown}." >&2
+          exit 1
+        shell: bash
