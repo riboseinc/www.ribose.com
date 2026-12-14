@@ -196,20 +196,66 @@ function decodeEntities(input) {
   );
 }
 
+function stripTagBlock(html, tagName, replacement) {
+  const openToken = `<${tagName}`;
+  const closeToken = `</${tagName}`;
+  let current = html;
+  for (;;) {
+    const lower = current.toLowerCase();
+    let start = lower.indexOf(openToken);
+    while (start !== -1) {
+      const nextChar = lower[start + openToken.length];
+      if (!nextChar || /[\s/>]/.test(nextChar)) break;
+      start = lower.indexOf(openToken, start + openToken.length);
+    }
+    if (start === -1) break;
+    const closeStart = lower.indexOf(closeToken, start + openToken.length);
+    if (closeStart === -1) {
+      current = current.slice(0, start) + replacement;
+      break;
+    }
+    const closeEnd = current.indexOf(">", closeStart + closeToken.length);
+    if (closeEnd === -1) {
+      current = current.slice(0, start) + replacement;
+      break;
+    }
+    current = current.slice(0, start) + replacement + current.slice(closeEnd + 1);
+  }
+  return current;
+}
+
+function stripComments(html, replacement) {
+  let current = html;
+  for (;;) {
+    const start = current.indexOf("<!--");
+    if (start === -1) break;
+    const end = current.indexOf("-->", start + 4);
+    if (end === -1) {
+      current = current.slice(0, start) + replacement;
+      break;
+    }
+    current = current.slice(0, start) + replacement + current.slice(end + 3);
+  }
+  return current;
+}
+
 function htmlToText(html) {
-  const cleaned = html
-    .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
-    .replace(/<!--[\s\S]*?-->/g, " ")
-    .replace(/<[^>]+>/g, " ");
+  let cleaned = stripTagBlock(html, "script", " ");
+  cleaned = stripTagBlock(cleaned, "style", " ");
+  cleaned = stripComments(cleaned, " ");
+  let prev;
+  do {
+    prev = cleaned;
+    cleaned = cleaned.replace(/<[^>]+>/g, " ");
+  } while (cleaned !== prev);
   return decodeEntities(cleaned).replace(/\s+/g, " ").trim();
 }
 
 function stripNonMarkup(html) {
-  return html
-    .replace(/<script\b[\s\S]*?<\/script>/gi, "")
-    .replace(/<style\b[\s\S]*?<\/style>/gi, "")
-    .replace(/<!--[\s\S]*?-->/g, "");
+  let cleaned = stripTagBlock(html, "script", "");
+  cleaned = stripTagBlock(cleaned, "style", "");
+  cleaned = stripComments(cleaned, "");
+  return cleaned;
 }
 
 function extractHrefs(html) {
