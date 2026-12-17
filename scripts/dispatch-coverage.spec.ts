@@ -11,11 +11,17 @@ import {
 } from './dispatch-coverage.mjs'
 
 describe('wire sites registry enumeration', () => {
-  it('enumerates all 37 checkable NewsML sites from @riboseinc/wire/sites with zero missing entries', () => {
+  it('enumerates every checkable NewsML site from @riboseinc/wire/sites with zero missing entries', () => {
     const allSites = loadWireSites()
     const checkable = allSites.filter(isCheckableSite)
+    // Derived, not pinned: the registry grows as sites join the network.
+    const withFeed = allSites.filter(
+      (s) => typeof s.newsml === 'string' && s.newsml.trim().length > 0,
+    )
 
-    expect(checkable).toHaveLength(37)
+    expect(withFeed.length).toBeGreaterThan(0)
+    expect(checkable.map((s) => s.id)).toEqual(withFeed.map((s) => s.id))
+    expect(new Set(checkable.map((s) => s.id)).size).toBe(checkable.length)
     for (const site of checkable) {
       expect(typeof site.id).toBe('string')
       expect(site.id.length).toBeGreaterThan(0)
