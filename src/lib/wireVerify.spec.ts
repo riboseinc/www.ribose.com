@@ -13,7 +13,7 @@ import {
   type WireSignature,
 } from './wireVerify'
 import { importVerifiedWireArticles } from './sources/wireSource'
-import type { WireArticleFull } from './wire'
+import type { WireArticleFull, WireReader } from './wire'
 
 function generateEd25519Pair() {
   return generateKeyPairSync('ed25519', {
@@ -579,5 +579,41 @@ describe('hub wire import verification', () => {
       `media/😀.svg\t${sha256Hex('emoji')}\n`,
     ].join('')
     expect(mediaManifest).toBe(sha256Hex(expectedOrder))
+  })
+})
+
+describe('wire import story lifecycle', () => {
+  it('imports only the highest version of a corrected story', () => {
+    const story = (version: number, headline: string, published: string) => ({
+      id: 'urn:ribose:news:2026-09-02:ribose-wire-format',
+      version,
+      status: version === 1 ? 'published' : 'corrected',
+      headline,
+      language: 'en',
+      originSite: 'ribose-com',
+      canonical: 'https://www.ribose.com/news/ribose-wire-format/',
+      path: `articles/2026-09-02-ribose-wire-format/${version}/`,
+      published,
+      subjects: [],
+      topics: [],
+      bodyAdoc: `= ${headline}\n\nBody text.\n`,
+      authors: [{ name: 'Ribose' }],
+      media: [],
+    })
+    const entries = [
+      story(1, 'Original headline', '2026-08-30T18:00:00+08:00'),
+      story(2, 'Corrected headline', '2026-09-02T14:00:00+08:00'),
+    ]
+    const byPath = new Map(entries.map((e) => [e.path, e]))
+    const reader: WireReader = {
+      index: () => entries,
+      article: (entry) => byPath.get(entry.path)!,
+    }
+
+    const report = importVerifiedWireArticles({ reader })
+
+    expect(report.articles).toHaveLength(1)
+    expect(report.articles[0].title).toBe('Corrected headline')
+    expect(report.summary.total).toBe(1)
   })
 })

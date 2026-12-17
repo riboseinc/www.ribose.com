@@ -90,12 +90,28 @@ for (const [dir, prefix, targetPrefix] of [
   }
 }
 
+// Wire article media lives inside the published bundle next to each item;
+// the hub serves that artifact tree under /news-data so wire pages resolve
+// the /news-data/articles/... media hrefs (see LocalWireReader).
+const wireArticleAssets = () => ({
+  name: 'wire-article-assets',
+  hooks: {
+    'astro:build:done': ({ dir }) => {
+      const src = path.join(root, 'node_modules/@riboseinc/wire/publish/articles')
+      if (!fs.existsSync(src)) return
+      const dest = path.join(fileURLToPath(dir), 'news-data/articles')
+      fs.mkdirSync(path.dirname(dest), { recursive: true })
+      fs.cpSync(src, dest, { recursive: true })
+    },
+  },
+})
+
 export default defineConfig({
   site: 'https://www.ribose.com',
   prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
   output: 'static',
   trailingSlash: 'never',
-  integrations: [vue(), sitemap()],
+  integrations: [vue(), sitemap(), wireArticleAssets()],
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'fr', 'ja', 'zh-hant', 'zh-hans'],

@@ -1,6 +1,6 @@
 // Wire adapter: projects the wire publisher's output onto Article.
 import path from 'node:path'
-import { DirectoryWireReader, wire, type WireReader } from '../wire'
+import { DirectoryWireReader, wire, type WireArticle, type WireReader } from '../wire'
 import { SITE } from '../seo'
 import { cachedConvert } from '../renderCache'
 import type { Article, ArticleProvenance, NewsSource } from '../article'
@@ -52,6 +52,17 @@ export interface ImportVerifiedWireOptions {
   onWarn?: (message: string) => void
 }
 
+// Corrections and retractions publish a new version under the same story
+// id; only the newest version is current.
+function latestVersionPerStory(entries: WireArticle[]): WireArticle[] {
+  const latest = new Map<string, WireArticle>()
+  for (const entry of entries) {
+    const current = latest.get(entry.id)
+    if (!current || entry.version > current.version) latest.set(entry.id, entry)
+  }
+  return [...latest.values()]
+}
+
 export function importVerifiedWireArticles(
   options: ImportVerifiedWireOptions = {},
 ): WireImportReport {
@@ -71,7 +82,7 @@ export function importVerifiedWireArticles(
   const rejected: RejectedWireItem[] = []
   const unverifiable: UnverifiableWireItem[] = []
 
-  const entries = reader.index()
+  const entries = latestVersionPerStory(reader.index())
   let signedCount = 0
   let unsignedCount = 0
 
