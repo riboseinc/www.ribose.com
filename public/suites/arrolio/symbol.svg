@@ -1,7 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ribose">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#2864DD"/><stop offset="1" stop-color="#05C7DF"/>
-  </linearGradient></defs>
-  <rect width="64" height="64" rx="14" fill="url(#g)"/>
-  <text x="32" y="44" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="36" font-weight="700" text-anchor="middle" fill="#fff">R</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Arrolio">
+  <title>Arrolio</title>
+  <rect width="64" height="64" rx="14" fill="#10304A"/>
+  <g transform="translate(4, 6) scale(0.62)">
+    <path d="M10 26 C22 10 36 40 50 24 C60 12 74 18 86 24"
+          fill="none" stroke="#7FD3E0" stroke-width="7" stroke-linecap="round"/>
+    <rect x="14" y="44" width="68" height="11" rx="5.5" fill="#F5EFE3"/>
+    <rect x="14" y="61" width="54" height="11" rx="5.5" fill="#F5EFE3"/>
+    <rect x="14" y="78" width="40" height="11" rx="5.5" fill="#FF6F4E"/>
+  </g>
 </svg>
