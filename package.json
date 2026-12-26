@@ -11,7 +11,8 @@
     "check:conformance": "node scripts/site-conformance-check.mjs --hub",
     "audit:conformance": "node scripts/network-conformance-audit.mjs",
     "check:dispatch-coverage": "node scripts/dispatch-coverage.mjs",
-    "check:dispatch-latency": "node scripts/dispatch-latency.mjs"
+    "check:dispatch-latency": "node scripts/dispatch-latency.mjs",
+    "audit:news-quality": "node scripts/news-quality-check.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",

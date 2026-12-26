@@ -1,0 +1,59 @@
+name: news quality
+
+# Weekly advisory report of the news-quality gate
+# (riboseinc/site-guidelines, 09-news-editorial-policy.md) across every
+# NewsML-G2 feed in @riboseinc/wire/sites: title subject, length floors,
+# release rate, series throttle, canonical resolution, duplicates and feed
+# hygiene. Advisory while sites are cleaned up — the report is the product.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  news_quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Restore wire cache
+        uses: actions/cache@v4
+        with:
+          path: .wire-cache
+          key: wire-${{ github.run_id }}
+          restore-keys: wire-
+
+      - run: npm install
+
+      - name: Run the news-quality report
+        run: |
+          node scripts/news-quality-check.mjs \
+            --no-fail \
+            --json-out news-quality-report.json \
+            --markdown-out news-quality-report.md
+
+      - name: Write the job summary
+        if: always()
+        run: |
+          {
+            echo "### News quality report"
+            echo
+            head -80 news-quality-report.md 2>/dev/null || echo "report not produced"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: news-quality-report
+          path: |
+            news-quality-report.md
+            news-quality-report.json
+          retention-days: 30
