@@ -53,16 +53,43 @@ const VERSION_ANY = /\bv?\d+\.\d+(?:\.\d+)?\b/
 const RELEASE_WORDS = /\b(?:releas(?:e|ed|es|ing)|ships?|shipped|is now available)\b/i
 const LAUNCH_TITLE = /\b(?:introducing|launch(?:ed|es|ing)?|announcing)\b/i
 
+// Single-pass entity decoding (same shape as the hub conformance checker: a
+// second decode pass would let "&amp;lt;" become "<").
 export function decodeEntities(input) {
-  return String(input)
-    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(Number.parseInt(hex, 16)))
-    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number.parseInt(dec, 10)))
-    .replace(/&nbsp;/gi, ' ')
-    .replace(/&amp;/gi, '&')
-    .replace(/&lt;/gi, '<')
-    .replace(/&gt;/gi, '>')
-    .replace(/&quot;/gi, '"')
-    .replace(/&#39;|&apos;/gi, "'")
+  return String(input).replace(/&(#x[0-9a-f]+|#\d+|[a-z][a-z0-9]+);/gi, (match, entity) => {
+    switch (entity.toLowerCase()) {
+      case 'amp':
+        return '&'
+      case 'lt':
+        return '<'
+      case 'gt':
+        return '>'
+      case 'quot':
+        return '"'
+      case 'apos':
+        return "'"
+      case 'nbsp':
+        return ' '
+      case 'copy':
+        return '©'
+      case 'hellip':
+        return '…'
+      case 'mdash':
+        return '—'
+      case 'ndash':
+        return '–'
+      default:
+        break
+    }
+    try {
+      const lower = entity.toLowerCase()
+      if (lower.startsWith('#x')) return String.fromCodePoint(Number.parseInt(lower.slice(2), 16))
+      if (lower.startsWith('#')) return String.fromCodePoint(Number.parseInt(lower.slice(1), 10))
+    } catch {
+      // an invalid code point leaves the entity untouched
+    }
+    return match
+  })
 }
 
 // Lowercase, entity-decoded, punctuation collapsed: the key for duplicate and
@@ -103,31 +130,94 @@ export function isLaunchTitle(title) {
   return LAUNCH_TITLE.test(title)
 }
 
+// Tag-block scanning by index (not regex) so the stripping is the same shape
+// the hub conformance checker uses and stays clear of HTML-filter regex
+// limits (CodeQL js/bad-tag-filter).
+
+function stripTagBlock(html, tagName, replacement) {
+  const openToken = `<${tagName}`
+  const closeToken = `</${tagName}`
+  let current = html
+  for (;;) {
+    const lower = current.toLowerCase()
+    let start = lower.indexOf(openToken)
+    while (start !== -1) {
+      const nextChar = lower[start + openToken.length]
+      if (!nextChar || /[\s/>]/.test(nextChar)) break
+      start = lower.indexOf(openToken, start + openToken.length)
+    }
+    if (start === -1) break
+    const closeStart = lower.indexOf(closeToken, start + openToken.length)
+    if (closeStart === -1) {
+      current = current.slice(0, start) + replacement
+      break
+    }
+    const closeEnd = current.indexOf('>', closeStart + closeToken.length)
+    if (closeEnd === -1) {
+      current = current.slice(0, start) + replacement
+      break
+    }
+    current = current.slice(0, start) + replacement + current.slice(closeEnd + 1)
+  }
+  return current
+}
+
+function stripComments(html, replacement) {
+  let current = html
+  for (;;) {
+    const start = current.indexOf('<!--')
+    if (start === -1) break
+    const end = current.indexOf('-->', start + 4)
+    if (end === -1) {
+      current = current.slice(0, start) + replacement
+      break
+    }
+    current = current.slice(0, start) + replacement + current.slice(end + 3)
+  }
+  return current
+}
+
+// Inner HTML of the first <tagName ...>...</tagName> block, or null.
+function firstTagBlock(html, tagName) {
+  const lower = html.toLowerCase()
+  const openToken = `<${tagName}`
+  let start = lower.indexOf(openToken)
+  while (start !== -1) {
+    const nextChar = lower[start + openToken.length]
+    if (!nextChar || /[\s/>]/.test(nextChar)) break
+    start = lower.indexOf(openToken, start + openToken.length)
+  }
+  if (start === -1) return null
+  const openEnd = html.indexOf('>', start)
+  if (openEnd === -1) return null
+  const closeStart = lower.indexOf(`</${tagName}`, openEnd + 1)
+  if (closeStart === -1) return null
+  return html.slice(openEnd + 1, closeStart)
+}
+
 // Article prose extraction, dependency-free. Prefers the page's main/article
 // region, then strips chrome and code blocks (the policy counts prose, not
 // code), decodes entities and collapses whitespace.
 export function extractProse(html) {
-  let region = html
-  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)
-  const article = html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i)
-  if (main) region = main[1]
-  else if (article) region = article[1]
-  else {
-    region = region
-      .replace(/<nav\b[\s\S]*?<\/nav>/gi, ' ')
-      .replace(/<header\b[\s\S]*?<\/header>/gi, ' ')
-      .replace(/<footer\b[\s\S]*?<\/footer>/gi, ' ')
-      .replace(/<aside\b[\s\S]*?<\/aside>/gi, ' ')
+  let region = firstTagBlock(html, 'main') ?? firstTagBlock(html, 'article')
+  if (region === null) {
+    region = stripTagBlock(html, 'nav', ' ')
+    region = stripTagBlock(region, 'header', ' ')
+    region = stripTagBlock(region, 'footer', ' ')
+    region = stripTagBlock(region, 'aside', ' ')
   }
-  const stripped = region
-    .replace(/<!--[\s\S]*?-->/g, ' ')
-    .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<svg\b[\s\S]*?<\/svg>/gi, ' ')
-    .replace(/<pre\b[\s\S]*?<\/pre>/gi, ' ')
-    .replace(/<code\b[\s\S]*?<\/code>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
-  return decodeEntities(stripped).replace(/\s+/g, ' ').trim()
+  let cleaned = stripTagBlock(region, 'script', ' ')
+  cleaned = stripTagBlock(cleaned, 'style', ' ')
+  cleaned = stripTagBlock(cleaned, 'svg', ' ')
+  cleaned = stripTagBlock(cleaned, 'pre', ' ')
+  cleaned = stripTagBlock(cleaned, 'code', ' ')
+  cleaned = stripComments(cleaned, ' ')
+  let prev
+  do {
+    prev = cleaned
+    cleaned = cleaned.replace(/<[^>]+>/g, ' ')
+  } while (cleaned !== prev)
+  return decodeEntities(cleaned).replace(/\s+/g, ' ').trim()
 }
 
 export function countWords(text) {
