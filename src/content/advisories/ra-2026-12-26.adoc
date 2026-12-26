@@ -1,0 +1,75 @@
+---
+title:  "RA-2026-12-26: Security vulnerability fixed in moxml 0.6.77"
+date: 2026-12-26
+categories: advisory
+id: RA-2026-12-26
+excerpt: >-
+  This advisory notice covers GHSA-rxc2-66gj-vrmx: untrusted XML data
+  forges entity references via marker collision.
+---
+= RA-2026-12-26: Security vulnerability fixed in moxml 0.6.77
+
+== Metadata
+
+ID:: RA-2026-12-26
+
+This advisory notice covers the following:
+
+* <<GHSA-rxc2-66gj-vrmx>>
+
+
+[[GHSA-rxc2-66gj-vrmx]]
+== GHSA-rxc2-66gj-vrmx
+
+link:https://github.com/moxml/moxml-ruby/security/advisories/GHSA-rxc2-66gj-vrmx[GHSA-rxc2-66gj-vrmx^]
+
+Name:: Untrusted XML data forges entity references via marker collision
+Link:: https://github.com/moxml/moxml-ruby/security/advisories/GHSA-rxc2-66gj-vrmx[GHSA-rxc2-66gj-vrmx^]
+Problem:: https://cwe.mitre.org/data/definitions/115.html[CWE-115^] Misinterpretation of Input
+Impact:: Integrity and data-faithfulness issue: attacker text becomes an entity reference on a plain round-trip
+Affected vendors:: Ribose
+Affected products:: https://github.com/moxml/moxml-ruby[moxml (moxml-ruby)], versions 0.6.76 and earlier (text-marker adapters, default configuration)
+
+=== Vulnerability details
+
+moxml preserves custom and named entity references across a parse and
+serialize round-trip by replacing each `&name;` with an internal in-band
+marker, the two characters U+FFFC U+FEFF, and turning that marker back into
+`&name;` on output. The same two characters are ordinary text characters:
+an attacker who controls the XML being parsed can place
+`U+FFFC U+FEFF name ;` — or its numeric character references
+`&#xFFFC;&#xFEFF;name;` — inside a text node, and moxml emitted it as the
+entity reference `&name;` on `to_xml` and exposed it as an entity-reference
+node in the DOM. Inert attacker data became markup and changed node type on
+a plain round-trip, with no configuration changes needed.
+
+The injected reference is limited to an entity name, not arbitrary markup,
+so this is an integrity and data-faithfulness issue rather than direct code
+or markup execution. The behaviour was adapter-independent (reproduced on
+the default leptris adapter and on nokogiri).
+
+=== Additional details
+
+In moxml 0.6.77 every minted marker carries a keyed tag over its entity
+name, computed with a per-process secret; the restore paths and the leptris
+child split only convert a marker whose tag verifies. A marker in untrusted
+data carries no valid tag, so it stays literal text and round-trips
+faithfully.
+
+Upgrading to moxml 0.6.77 fixes this issue.
+
+=== Timeline
+
+* 2026-12-26: Vulnerability reported through GitHub private vulnerability reporting by @NotAFlightRisk
+* 2026-12-26: Fix developed and tested
+* 2026-12-26: moxml 0.6.77 released with the fix
+* 2026-12-26: Public disclosure (GHSA-rxc2-66gj-vrmx and this advisory)
+
+==== References
+
+* **Advisory:** https://github.com/moxml/moxml-ruby/security/advisories/GHSA-rxc2-66gj-vrmx[GHSA-rxc2-66gj-vrmx^]
+* **GitHub Release:** https://github.com/moxml/moxml-ruby/releases/tag/v0.6.77
+
+=== Credits
+
+- @NotAFlightRisk (https://github.com/NotAFlightRisk[^]) (reporter)
