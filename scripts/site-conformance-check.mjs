@@ -33,6 +33,7 @@
 
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
 const REQUIRED_ROUTES = [
@@ -97,56 +98,71 @@ Options:
   -h, --help         Show this help`);
 }
 
-let opts;
-try {
-  opts = parseArgs({
-    options: {
-      "site-dir": { type: "string" },
-      url: { type: "string" },
-      origin: { type: "string" },
-      timeout: { type: "string", default: "10000" },
-      "max-pages": { type: "string", default: "200" },
-      hub: { type: "boolean", default: false },
-      json: { type: "boolean", default: false },
-      help: { type: "boolean", short: "h", default: false },
-    },
-  }).values;
-} catch (err) {
-  console.error(`site-conformance-check: ${err.message}`);
-  printUsage();
-  process.exit(2);
-}
+// Defaults so the module can be imported (tests) without CLI argv.
+let opts = {
+  hub: false,
+  json: false,
+  timeout: "10000",
+  "max-pages": "200",
+  "site-dir": "dist",
+};
+let timeout = 10000;
+let maxPages = 200;
+let siteDir = "dist";
 
-if (opts.help) {
-  printUsage();
-  process.exit(0);
-}
-if (opts.url && opts["site-dir"]) {
-  console.error(
-    "site-conformance-check: use either --url or --site-dir, not both",
-  );
-  process.exit(2);
-}
-if (opts.url && opts.origin) {
-  console.error(
-    "site-conformance-check: --origin only applies to --site-dir mode",
-  );
-  process.exit(2);
-}
+function parseCliArgs() {
+  let parsed;
+  try {
+    parsed = parseArgs({
+      options: {
+        "site-dir": { type: "string" },
+        url: { type: "string" },
+        origin: { type: "string" },
+        timeout: { type: "string", default: "10000" },
+        "max-pages": { type: "string", default: "200" },
+        hub: { type: "boolean", default: false },
+        json: { type: "boolean", default: false },
+        help: { type: "boolean", short: "h", default: false },
+      },
+    }).values;
+  } catch (err) {
+    console.error(`site-conformance-check: ${err.message}`);
+    printUsage();
+    process.exit(2);
+  }
 
-const timeout = Number.parseInt(opts.timeout, 10);
-if (!Number.isFinite(timeout) || timeout <= 0) {
-  console.error(`site-conformance-check: invalid --timeout: ${opts.timeout}`);
-  process.exit(2);
+  if (parsed.help) {
+    printUsage();
+    process.exit(0);
+  }
+  if (parsed.url && parsed["site-dir"]) {
+    console.error(
+      "site-conformance-check: use either --url or --site-dir, not both",
+    );
+    process.exit(2);
+  }
+  if (parsed.url && parsed.origin) {
+    console.error(
+      "site-conformance-check: --origin only applies to --site-dir mode",
+    );
+    process.exit(2);
+  }
+
+  timeout = Number.parseInt(parsed.timeout, 10);
+  if (!Number.isFinite(timeout) || timeout <= 0) {
+    console.error(`site-conformance-check: invalid --timeout: ${parsed.timeout}`);
+    process.exit(2);
+  }
+  maxPages = Number.parseInt(parsed["max-pages"], 10);
+  if (!Number.isFinite(maxPages) || maxPages <= 0) {
+    console.error(
+      `site-conformance-check: invalid --max-pages: ${parsed["max-pages"]}`,
+    );
+    process.exit(2);
+  }
+  siteDir = parsed["site-dir"] || "dist";
+  return parsed;
 }
-const maxPages = Number.parseInt(opts["max-pages"], 10);
-if (!Number.isFinite(maxPages) || maxPages <= 0) {
-  console.error(
-    `site-conformance-check: invalid --max-pages: ${opts["max-pages"]}`,
-  );
-  process.exit(2);
-}
-const siteDir = opts["site-dir"] || "dist";
 
 // ---------------------------------------------------------------------------
 // HTML helpers (regex-based: no DOM dependency, good enough for conformance).
@@ -258,15 +274,24 @@ function stripNonMarkup(html) {
   return cleaned;
 }
 
-function extractHrefs(html) {
+export function extractHrefs(html) {
+  // Code samples are not navigation: drop <pre>/<code> entirely so neither
+  // entity-escaped examples (href="…") nor nested sample tags can
+  // look like real links. Then only take hrefs from remaining real tags —
+  // visible text like `href="/api/"` in a paragraph is not a link either.
+  // Keep the leading boundary at whitespace, not \b, so xlink:href does
+  // not match.
+  let cleaned = stripTagBlock(html, "pre", "");
+  cleaned = stripTagBlock(cleaned, "code", "");
   const hrefs = [];
-  // The leading boundary must be whitespace, not \b: an anchor whose TEXT
-  // is "href=" (a rendered code example) and "xlink:href" in escaped
-  // markup otherwise match as attributes.
-  const pattern = /(?:^|(?<=\s))href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi;
-  for (const match of html.matchAll(pattern)) {
-    const raw = match[1] ?? match[2] ?? match[3] ?? "";
-    hrefs.push(decodeEntities(raw.trim()));
+  const tagPattern = /<[^>]+>/g;
+  const hrefPattern =
+    /(?:^|(?<=\s))href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi;
+  for (const tag of cleaned.matchAll(tagPattern)) {
+    for (const match of tag[0].matchAll(hrefPattern)) {
+      const raw = match[1] ?? match[2] ?? match[3] ?? "";
+      hrefs.push(decodeEntities(raw.trim()));
+    }
   }
   return hrefs;
 }
@@ -1006,14 +1031,22 @@ function report() {
   process.exit(failed > 0 ? 1 : 0);
 }
 
-if (!opts.json) {
-  console.log("Ribose property-site conformance check\n");
-}
+const isMainModule =
+  process.argv[1] != null &&
+  resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
-if (opts.url) {
-  await checkRemote();
-} else {
-  checkFilesystem();
-}
+if (isMainModule) {
+  opts = parseCliArgs();
 
-report();
+  if (!opts.json) {
+    console.log("Ribose property-site conformance check\n");
+  }
+
+  if (opts.url) {
+    await checkRemote();
+  } else {
+    checkFilesystem();
+  }
+
+  report();
+}
