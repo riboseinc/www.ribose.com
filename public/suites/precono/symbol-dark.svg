@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Precono">
+  <rect width="64" height="64" rx="14" fill="#f6f1e7"/>
+  <circle cx="20" cy="44" r="5" fill="#a5321f"/>
+  <path d="M27 37c4-4.5 4-11.5 0-16" fill="none" stroke="#a5321f" stroke-width="4" stroke-linecap="round"/>
+  <path d="M35 43c7.5-8 7.5-19.5 0-27.5" fill="none" stroke="#8a6b25" stroke-width="4" stroke-linecap="round"/>
+  <path d="M44 50c11.5-12.5 11.5-30 0-42.5" fill="none" stroke="#8a6b25" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+</svg>
