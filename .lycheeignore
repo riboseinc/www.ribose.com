@@ -97,3 +97,8 @@ cmor-faculty\.rice\.edu
 # Investment's /team/ path is gone while http times out.
 cs\.hku\.hk
 argainvest\.com
+
+# Fonts.com / MyFonts rate-limit the link checker (429) after a redirect
+# chain — Plurimath math-font licensing citation in spoke content (2026-12-29)
+fonts\.com
+myfonts\.com
