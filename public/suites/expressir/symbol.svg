@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0a1226"/>
+  <g transform="translate(-5.5 -5.2) scale(0.0833)"><line x1="450" y1="394" x2="186" y2="550" stroke="#9fc3ee" stroke-width="14" stroke-linecap="round"/><line x1="450" y1="394" x2="362" y2="550" stroke="#9fc3ee" stroke-width="14" stroke-linecap="round"/><line x1="450" y1="394" x2="538" y2="550" stroke="#9fc3ee" stroke-width="14" stroke-linecap="round"/><line x1="450" y1="394" x2="714" y2="550" stroke="#9fc3ee" stroke-width="14" stroke-linecap="round"/><g stroke="#9fc3ee" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+  <polygon points="366,242 450,284 450,394 366,352" fill="#f7faff"/>
+  <polygon points="534,242 450,284 450,394 534,352" fill="#edf4fb"/>
+  <polygon points="450,200 534,242 450,284 366,242" fill="#66c4ab"/>
+</g>
+<g stroke="#9fc3ee" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+  <polygon points="126,580 186,610 186,694 126,664" fill="#f7faff"/>
+  <polygon points="246,580 186,610 186,694 246,664" fill="#edf4fb"/>
+  <polygon points="186,550 246,580 186,610 126,580" fill="#5b9cd4"/>
+</g>
+<g stroke="#9fc3ee" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+  <polygon points="302,580 362,610 362,694 302,664" fill="#f7faff"/>
+  <polygon points="422,580 362,610 362,694 422,664" fill="#edf4fb"/>
+  <polygon points="362,550 422,580 362,610 302,580" fill="#e48d67"/>
+</g>
+<g stroke="#9fc3ee" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+  <polygon points="478,580 538,610 538,694 478,664" fill="#f7faff"/>
+  <polygon points="598,580 538,610 538,694 598,664" fill="#edf4fb"/>
+  <polygon points="538,550 598,580 538,610 478,580" fill="#a4d9cc"/>
+</g>
+<g stroke="#9fc3ee" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+  <polygon points="654,580 714,610 714,694 654,664" fill="#f7faff"/>
+  <polygon points="774,580 714,610 714,694 774,664" fill="#edf4fb"/>
+  <polygon points="714,550 774,580 714,610 654,580" fill="#bcd6f0"/>
+</g>
+</g>
+</svg>

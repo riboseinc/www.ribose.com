@@ -34,6 +34,12 @@ export const SITES = [
   { name: 'ceradoc', repo: 'ceradoc/ceradoc.github.io' },
   { name: 'unidpp', repo: 'unidpp/unidpp.github.io' },
   { name: 'eikogram', repo: 'eikogram/eikogram.github.io' },
+  { name: 'selagraph', repo: 'selagraph/selagraph.github.io' },
+  { name: 'eikomatrix', repo: 'eikomatrix/eikomatrix.github.io' },
+  { name: 'eikopixel', repo: 'eikopixel/eikopixel.github.io' },
+  { name: 'moxml', repo: 'moxml/moxml.github.io' },
+  { name: 'expressir', repo: 'expressir/expressir.github.io' },
+  { name: 'precono', repo: 'precono/precono.github.io' },
   {
     name: 'geolexica',
     repo: 'glossarist/concept-browser',
