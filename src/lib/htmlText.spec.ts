@@ -16,4 +16,8 @@ describe('htmlToText', () => {
   it('strips tags, scripts, styles and comments and collapses whitespace', () => {
     expect(htmlToText('<p>Hello   <strong>world</strong></p>\n<script>alert(1)</script><style>p{}</style><!-- note -->')).toBe('Hello world')
   })
+
+  it('drops raw-text blocks closed by whitespace-separated end tags', () => {
+    expect(htmlToText('<p>Keep</p><script>alert(1)</script\t\n bar><p>This</p>')).toBe('Keep This')
+  })
 })

@@ -25,13 +25,16 @@ export const decodeEntities = (input: string): string =>
     return NAMED_ENTITIES[lower] ?? match
   })
 
+/** Raw-text blocks (script, style): the HTML end tag is the tag name
+ *  followed by whitespace, `/` or `>` (e.g. `</script\t\n bar>`). */
+const stripRawText = (html: string, tag: string): string =>
+  html.replace(new RegExp(`<${tag}(?:\\s[^>]*)?>[\\s\\S]*?<\\/${tag}(?=[\\s/>])[^>]*>`, 'gi'), ' ')
+
 /** Plain text of an HTML fragment: scripts, styles and comments dropped,
  *  tags stripped, entities decoded, whitespace collapsed. */
 export const htmlToText = (html: string): string =>
   decodeEntities(
-    html
-      .replace(/<script\b[\s\S]*?<\/script\s*>/gi, ' ')
-      .replace(/<style\b[\s\S]*?<\/style\s*>/gi, ' ')
+    stripRawText(stripRawText(html, 'script'), 'style')
       .replace(/<!--[\s\S]*?-->/g, ' ')
       .replace(/<[^>]+>/g, ' '),
   )

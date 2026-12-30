@@ -51,7 +51,7 @@ describe('htmlToMarkdown', () => {
 
   it('renders tables as pipe tables, escaping cell pipes', () => {
     const html = '<table><thead><tr><th>Name</th><th>Note</th></tr></thead><tbody><tr><td>RNP</td><td>a | b</td></tr><tr><td>Confium</td><td>c</td></tr></tbody></table>'
-    expect(htmlToMarkdown(html)).toBe('| Name | Note |\n| --- | --- |\n| RNP | a \\| b |\n| Confium | c |')
+    expect(htmlToMarkdown(html)).toBe('| Name | Note |\n| --- | --- |\n| RNP | a &#124; b |\n| Confium | c |')
   })
 
   it('renders definition lists', () => {

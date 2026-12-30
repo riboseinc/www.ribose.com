@@ -233,7 +233,9 @@ const renderTable = (el: El): string => {
   const cellsOf = (row: El): string[] =>
     row.children
       .filter((c): c is El => typeof c !== 'string' && (c.tag === 'th' || c.tag === 'td'))
-      .map((cell) => flatten(renderBlocks(cell.children)).replace(/\|/g, '\\|'))
+      // an HTML entity keeps the pipe out of both the cell split and the
+      // backslash-escape grammar
+      .map((cell) => flatten(renderBlocks(cell.children)).replace(/\|/g, '&#124;'))
   const grid = rows.map(cellsOf)
   const width = Math.max(...grid.map((r) => r.length))
   if (width === 0) return ''
