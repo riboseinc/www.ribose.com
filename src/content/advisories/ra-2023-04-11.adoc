@@ -3,7 +3,7 @@ title:  "RA-2023-04-11: Security vulnerabilities fixed in RNP 0.16.3"
 date: 2023-04-11
 categories: advisory
 id: RA-2023-04-11
-cve_id: CVE-2021-33589
+cve_id: CVE-2023-29479
 excerpt: >-
   This advisory notice covers the following: CVE-2023-29479 and
   CVE-2023-29480.
