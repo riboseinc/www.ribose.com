@@ -6,8 +6,12 @@ import EdgeLinks from '../../components/EdgeLinks.astro'
 import { suites, suiteById, domainById, platformConsumerSuites } from '../../lib/registry'
 import BrandMark from '../../components/BrandMark.astro'
 import Crumbs from '../../components/Crumbs.astro'
-import { suiteMark } from '../../lib/identity'
+import { suiteMark, productMarkFor } from '../../lib/identity'
 import { softwareJsonLd, breadcrumbJsonLd } from '../../lib/seo'
+import { indexArticles } from '../../lib/newsIndex'
+import { originGroups, originGroupFor, originHref, originFeedHref } from '../../lib/originHubs'
+import { networkSites, siteOrigin } from '../../lib/sites'
+import { siteForSuite } from '../../lib/network'
 
 export function getStaticPaths() {
   return suites.map((suite) => ({ params: { id: suite.id } }))
@@ -18,6 +22,10 @@ const suite = suiteById(id!)!
 const domain = domainById(suite.domain)
 const platforms = platformConsumerSuites(suite)
 const related = suites.filter((s) => s.domain === suite.domain && s.id !== suite.id).slice(0, 3)
+const site = siteForSuite(suite, networkSites())
+const origin = site ? originGroupFor(originGroups(await indexArticles()), siteOrigin(site)) : undefined
+const stories = origin ? origin.articles.slice(0, 3) : []
+const originMark = origin ? productMarkFor(origin.label) : undefined
 const jsonLd = [
   softwareJsonLd(suite),
   breadcrumbJsonLd([
@@ -43,6 +51,38 @@ const jsonLd = [
     <EdgeLinks powers={[...(platforms.map((p) => p.id)), ...(suite.powers ?? [])].filter((p, i, a) => a.indexOf(p) === i)} uses={suite.uses ?? []} />
     <SoftwareList softwares={suite.softwares} org={suite.org} />
     <p class="mt-10 text-sm text-slate-500 dark:text-slate-400">Full inventory: <a href={`https://github.com/orgs/${suite.org}/repositories`}>all repositories in {suite.org} ↗</a></p>
+
+    {origin && stories.length > 0 && (
+      <section class="mt-14 border-t border-line pt-10 dark:border-slate-800" aria-labelledby="news-heading">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <p class="eyebrow">News</p>
+            <h2 id="news-heading" class="h-display mt-1.5 text-2xl font-bold">Latest from {origin.label}</h2>
+          </div>
+          <p class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+            <a href={originHref(origin.origin)} class="font-semibold text-brand-700 no-underline hover:underline dark:text-brand-400">Follow {origin.label} →</a>
+            <a href={originFeedHref(origin.origin)} class="font-semibold text-brand-700 no-underline hover:underline dark:text-brand-400">Atom feed</a>
+          </p>
+        </div>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {stories.map((item) => (
+            <a href={item.href} class="card group flex flex-col p-5">
+              <div class="flex items-baseline justify-between gap-2">
+                <time class="text-xs text-slate-500 dark:text-slate-500">{item.date}</time>
+                {originMark && (
+                  <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-2 py-0.5 text-xs font-medium text-slate-600 dark:border-slate-700 dark:bg-ink-2 dark:text-slate-300">
+                    <BrandMark mark={originMark} name={origin.label} imgClass="h-3.5 w-3.5" fallback="none" decorative />
+                    {origin.label}
+                  </span>
+                )}
+              </div>
+              <h3 class="mt-2.5 font-semibold leading-snug group-hover:text-brand-700 dark:group-hover:text-brand-300">{item.title}</h3>
+              <span class="mt-4 text-sm font-medium text-brand-700 no-underline group-hover:underline dark:text-brand-400">Read <span class="read-arrow" aria-hidden="true">→</span></span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
 
     {related.length > 0 && (
       <section class="mt-14 border-t border-line pt-10 dark:border-slate-800" aria-labelledby="related-heading">
