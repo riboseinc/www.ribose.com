@@ -8,6 +8,9 @@
 //   length            launch posts >= 2,000 words, others >= 800
 //                     (a transitional floor applies during cleanup)
 //   release-rate      <= 2 release-related posts per rolling 7 days
+//                     (release-train digests — a version span in the title,
+//                     per the policy's "the digest names the span" — are
+//                     retrospective and do not count toward the cadence)
 //   series-throttle   <= 2 posts sharing a 3-word title prefix in 7 days
 //   canonical         the feed canonical resolves 200 with no redirect
 //   duplicate-title   no duplicate or near-duplicate titles within a site
@@ -51,7 +54,17 @@ const PLUMBING_PATTERNS = [
 const VERSION_LEAD = /^\s*(?:v(?:ersion)?\s*)?\d+(?:\.\d+)+(?:[\w.+-]*)?(?:\s|$|:|,)/i
 const VERSION_ANY = /\bv?\d+\.\d+(?:\.\d+)?\b/
 const RELEASE_WORDS = /\b(?:releas(?:e|ed|es|ing)|ships?|shipped|is now available)\b/i
-const LAUNCH_TITLE = /\b(?:introducing|launch(?:ed|es|ing)?|announcing)\b/i
+// A release-train digest names the span in its title: "0.3.73–0.3.86",
+// "1.0.0 to 1.0.19", "1.8.21 through 1.8.25", "1.0-1.2".
+const VERSION_SPAN = /\bv?\d+\.\d+(?:\.\d+)?\s*(?:[–—-]|to|through|thru)\s*v?\d+\.\d+(?:\.\d+)?\b/i
+// A launch title leads with the launch verb and names the new project or
+// product right after it: "Introducing Omnizip: …", "Announcing Tebako
+// v0.11.0: …". Feature introductions ("Introducing the Relaton MCP
+// server", "Introducing Windows Docker containers for Metanorma") are not
+// launches.
+const LAUNCH_LEAD = /^\s*(?:introducing|announcing|launching)\s+/i
+const ARTICLE = /^(?:the|a|an)$/i
+const VERSION_TOKEN = /^v?\d+(?:\.\d+)*(?:[\w.+-]*)?$/i
 
 // Single-pass entity decoding (same shape as the hub conformance checker: a
 // second decode pass would let "&amp;lt;" become "<").
@@ -126,8 +139,30 @@ export function isReleaseRelated(title) {
   return VERSION_ANY.test(title) || RELEASE_WORDS.test(title)
 }
 
+// A release-train digest covers many versions of a train in one post; the
+// policy sanctions it ("the digest names the span in the title") and it is
+// retrospective, so it does not count toward the release-rate cadence.
+export function isReleaseDigest(title) {
+  return VERSION_SPAN.test(String(title ?? ''))
+}
+
+// A launch post introduces a new project, product or org: the launch verb
+// leads and the name that follows is a proper name (capitalised words or a
+// version, e.g. "Tebako v0.11.0"; brand casing like "eikogram" is fine for
+// a single word). "Introducing the …" feature articles and lowercase
+// common-noun phrases are not launches.
 export function isLaunchTitle(title) {
-  return LAUNCH_TITLE.test(title)
+  const text = String(title ?? '').trim()
+  const m = LAUNCH_LEAD.exec(text)
+  if (!m) return false
+  const name = text
+    .slice(m[0].length)
+    .split(/\s*(?::|,|—|–|\s-\s)\s*/)[0]
+    .trim()
+  if (!name) return false
+  const words = name.split(/\s+/)
+  if (ARTICLE.test(words[0])) return false
+  return words.slice(1).every((w) => /^[A-Z0-9]/.test(w) || VERSION_TOKEN.test(w))
 }
 
 // Tag-block scanning by index (not regex) so the stripping is the same shape
@@ -293,7 +328,10 @@ export function analyzeItems(items, options = {}) {
       .filter((r) => r.time !== null)
       .sort((a, b) => a.time - b.time)
     const times = order.map((r) => r.time)
-    const releaseKeys = order.map((r) => (isReleaseRelated(r.row.item.title ?? '') ? 'release' : `none-${r.idx}`))
+    const releaseKeys = order.map((r) => {
+      const title = r.row.item.title ?? ''
+      return isReleaseRelated(title) && !isReleaseDigest(title) ? 'release' : `none-${r.idx}`
+    })
     const releaseMembers = windowMembers(times, releaseKeys)
     const seriesKeysArr = order.map((r) => {
       const key = seriesKey(r.row.item.title ?? '')

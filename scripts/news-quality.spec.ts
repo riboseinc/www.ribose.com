@@ -6,6 +6,7 @@ import {
   formatMarkdownReport,
   formatTextReport,
   isLaunchTitle,
+  isReleaseDigest,
   isReleaseRelated,
   normalizeTitle,
   seriesKey,
@@ -44,10 +45,36 @@ describe('isReleaseRelated', () => {
   })
 })
 
+describe('isReleaseDigest', () => {
+  it('matches release-train titles that name a version span', () => {
+    expect(isReleaseDigest('LimniFS engine 0.3.73–0.3.86: smaller vaults, faster restores')).toBe(true)
+    expect(isReleaseDigest('kotoshu 1.0.0 to 1.0.19: from the stability freeze to Ruby 4.1')).toBe(true)
+    expect(isReleaseDigest('The 1.8.21 through 1.8.25 trains: the compiled front door')).toBe(true)
+    expect(isReleaseDigest('Parsanol Ruby 1.0-1.2: a Parslet-compatible core')).toBe(true)
+  })
+  it('does not match single-version release posts', () => {
+    expect(isReleaseDigest('LimniFS engine 0.3.87: the ratio frontier')).toBe(false)
+    expect(isReleaseDigest('Ratio frontier: every source tree beats tar+xz-6 — v0.3.87')).toBe(false)
+    expect(isReleaseDigest('Rendering Mermaid and PlantUML diagrams with Sirena')).toBe(false)
+  })
+})
+
 describe('isLaunchTitle', () => {
   it('recognises launch and announcement titles', () => {
     expect(isLaunchTitle('Introducing UnitsML: machine-readable units of measure')).toBe(true)
+    expect(isLaunchTitle('Announcing Tebako v0.11.0: decoupling runtime and application')).toBe(true)
+    expect(isLaunchTitle('Introducing eikogram: the internal vector image model')).toBe(true)
+    expect(isLaunchTitle('Introducing Engyon Protected Text')).toBe(true)
+    expect(isLaunchTitle('Introducing NIST PubID, and the migration of publication identifiers')).toBe(true)
+    expect(isLaunchTitle('Announcing PARG — a language-independent grammar language')).toBe(true)
+  })
+
+  it('does not treat feature introductions or mid-title launch words as launches', () => {
     expect(isLaunchTitle('CalConnect establishes TC UNITS, adopts UnitsML')).toBe(false)
+    expect(isLaunchTitle('Introducing the Relaton MCP server')).toBe(false)
+    expect(isLaunchTitle('Introducing the Metanorma collection, through the SI Brochure')).toBe(false)
+    expect(isLaunchTitle('Introducing Windows Docker containers for Metanorma')).toBe(false)
+    expect(isLaunchTitle('Moxml launches as an independent project at moxml.org')).toBe(false)
   })
 })
 
@@ -109,13 +136,26 @@ describe('analyzeItems', () => {
       base({
         guid: 'g2',
         date: '2026-02-01T00:00:00+00:00',
-        title: 'Introducing the Widget',
+        title: 'Introducing Widget: fast paths for everyone',
         words: 1500,
       }),
     ])
     const flags = result.sites[0].items.flatMap((i) => i.flags.map((f) => f.check))
     expect(flags).toContain('short')
     expect(flags).toContain('launch-length')
+  })
+
+  it('applies the normal floor to "Introducing the …" feature articles', () => {
+    const short = analyzeItems([
+      base({ guid: 'g1', date: '2026-02-01T00:00:00+00:00', title: 'Introducing the Widget hub', words: 600 }),
+    ])
+    expect(short.sites[0].items[0].flags.map((f) => f.check)).toContain('short')
+    expect(short.sites[0].items[0].flags.map((f) => f.check)).not.toContain('launch-length')
+
+    const fine = analyzeItems([
+      base({ guid: 'g1', date: '2026-02-01T00:00:00+00:00', title: 'Introducing the Widget hub', words: 900 }),
+    ])
+    expect(fine.sites[0].items[0].flags).toEqual([])
   })
 
   it('flags duplicate titles within a site', () => {
@@ -142,6 +182,26 @@ describe('analyzeItems', () => {
       base({ guid: 'g3', date: '2026-03-20T00:00:00+00:00', title: 'Widget CLI 1.2.2 released' }),
     ])
     expect(result.sites[0].byCheck['release-rate']).toBeUndefined()
+  })
+
+  it('does not count release-train digests toward the release rate', () => {
+    const result = analyzeItems([
+      base({ guid: 'g1', date: '2026-12-28T00:00:00+00:00', title: 'Widget 1.0.0 to 1.0.19: the stable line' }),
+      base({ guid: 'g2', date: '2026-12-28T00:00:00+00:00', title: 'Widget 0.7.0 to 0.11.1: model tiers' }),
+      base({ guid: 'g3', date: '2026-12-28T00:00:00+00:00', title: 'Widget 0.2.0 to 0.5.0: faster sweeps' }),
+      base({ guid: 'g4', date: '2026-12-29T00:00:00+00:00', title: 'Widget 1.0.20: the precompiled engine' }),
+    ])
+    expect(result.sites[0].byCheck['release-rate']).toBeUndefined()
+  })
+
+  it('still flags three non-digest release posts in the window alongside digests', () => {
+    const result = analyzeItems([
+      base({ guid: 'g1', date: '2026-12-28T00:00:00+00:00', title: 'Widget 1.0.0 to 1.0.19: the stable line' }),
+      base({ guid: 'g2', date: '2026-12-28T00:00:00+00:00', title: 'Widget 2.0.0 released' }),
+      base({ guid: 'g3', date: '2026-12-28T00:00:00+00:00', title: 'Widget 2.0.1 released' }),
+      base({ guid: 'g4', date: '2026-12-29T00:00:00+00:00', title: 'Widget 2.1.0 shipped' }),
+    ])
+    expect(result.sites[0].byCheck['release-rate']).toBe(3)
   })
 
   it('flags more than two posts sharing a three-word title prefix in seven days', () => {
