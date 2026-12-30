@@ -56,6 +56,9 @@ const NEWS_LINKS: LinkItem[] = [
   { label: 'Atom feed', path: '/news/feed.xml', description: 'Atom feed of the Ribose news stream.' },
   { label: 'ninjs JSON feed', path: '/news-data/feed.json', description: 'IPTC ninjs (News in JSON) feed of the Ribose news stream.' },
   { label: 'NewsML-G2 feed', path: '/news-data/newsml.xml', description: 'IPTC NewsML-G2 feed of the Ribose news stream.' },
+  { label: 'News feeds', path: '/news/feeds', description: 'Every feed format the Ribose newsroom publishes, with per-origin Atom feeds.' },
+  { label: 'Feeds OPML', path: '/news/feeds.opml', description: 'OPML 2.0 outline of the hub, per-origin, and network site feeds.' },
+  { label: 'Network directory', path: '/network', description: 'Every site in the Ribose news network, with its origin hub, NewsML feed, and latest hub story.' },
 ]
 
 const OPTIONAL_LINKS: LinkItem[] = [

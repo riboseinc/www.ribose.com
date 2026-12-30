@@ -61,6 +61,7 @@ describe('llmsTxt', () => {
       '/company', '/people', '/customers', '/community', '/company/awards',
       '/security', '/security/advisories', '/cve-policy', '/openpgp_keys',
       '/news', '/news/feed.xml', '/news-data/feed.json', '/news-data/newsml.xml',
+      '/news/feeds', '/news/feeds.opml', '/network',
       '/registry.json', '/llms-full.txt',
     ]) {
       expect(text).toContain(`https://www.ribose.com${path}`)

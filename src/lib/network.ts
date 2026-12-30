@@ -5,9 +5,9 @@ import type { Article } from './article'
 import type { Suite } from './registry'
 import type { BrandMark } from './identity'
 import type { OriginGroup } from './originHubs'
-import type { NetworkSite } from './sites'
+import type { NetworkSite } from './networkSites'
 import { originSlug } from './originHubs'
-import { siteOrigin } from './sites'
+import { siteOrigin } from './networkSites'
 import { productMarkFor, suiteMark } from './identity'
 
 const hostOf = (url: string | undefined): string => {
@@ -68,7 +68,7 @@ export const networkEntries = (
         site,
         suite,
         name,
-        description: suite?.tagline ?? site.type,
+        description: suite?.tagline ?? site.type ?? 'network site',
         mark,
         origin,
         latest: origin?.articles[0],

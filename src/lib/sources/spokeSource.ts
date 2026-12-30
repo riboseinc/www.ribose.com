@@ -7,7 +7,7 @@
 import { parseNewsMessage, parseNewsItem } from 'newsmlg2-ts'
 import { cachedFetch } from '../cachedFetch'
 import { mapWithConcurrency } from '../mapWithConcurrency'
-import { newsSites, type NetworkSite } from '../sites'
+import { newsSites, type NetworkSite } from '../networkSites'
 import type { Article, NewsSource } from '../article'
 
 const SPOKE_FETCH_CONCURRENCY = Number(process.env.SPOKE_FETCH_CONCURRENCY ?? 12)

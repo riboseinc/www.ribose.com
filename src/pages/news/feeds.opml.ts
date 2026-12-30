@@ -3,7 +3,7 @@
 import type { APIRoute } from 'astro'
 import { indexArticles } from '../../lib/newsIndex'
 import { originGroups } from '../../lib/originHubs'
-import { networkSites } from '../../lib/sites'
+import { networkSites } from '../../lib/networkSites'
 import { escapeXml } from '../../lib/xml'
 import { SITE } from '../../lib/seo'
 

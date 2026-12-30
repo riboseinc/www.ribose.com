@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { networkEntries, networkSiteEntries, siteForSuite, suiteForSite } from './network'
-import { networkSites, newsSites } from './sites'
+import { networkSites, newsSites, siteOrigin } from './networkSites'
 import { suites, suiteById } from './registry'
 import { originGroups } from './originHubs'
 import type { Article } from './article'
-import type { NetworkSite } from './sites'
+import type { NetworkSite } from './networkSites'
 
 const site = (over: Partial<NetworkSite>): NetworkSite => ({
   id: 'example-org',
@@ -126,5 +126,15 @@ describe('wire sites registry', () => {
     for (const s of networkSites().filter((x) => x.type !== 'hub')) {
       expect(suiteForSite(s, suites), s.id).toBeDefined()
     }
+  })
+
+  it('maps a site to the origin label its articles carry', () => {
+    expect(siteOrigin({ name: 'Ribose', type: 'hub' })).toBe('ribose.com')
+    expect(siteOrigin({ name: 'Expressir', type: 'project' })).toBe('Expressir')
+  })
+
+  it('selects only the sites that publish a NewsML feed', () => {
+    for (const s of newsSites()) expect(s.newsml, s.id).toBeTruthy()
+    expect(newsSites().length).toBeLessThan(networkSites().length)
   })
 })
