@@ -7,6 +7,7 @@ import type { Article } from '../../lib/article'
 import type { ProvenanceRecord } from '../../lib/provenance'
 import { newsArticleJsonLd, breadcrumbJsonLd } from '../../lib/seo'
 import { originalSource } from '../../lib/origin'
+import { originHref, originLabel } from '../../lib/originHubs'
 
 export async function getStaticPaths() {
   const all = await allArticles()
@@ -31,7 +32,11 @@ const next = older && Date.parse(article.date) - Date.parse(older.date) < 365 * 
   : undefined
 
 const jsonLd = [
-  breadcrumbJsonLd([{ name: 'News', path: '/news' }, { name: article.title, path: canonicalPath }]),
+  breadcrumbJsonLd([
+    { name: 'News', path: '/news' },
+    { name: originLabel(article.origin), path: originHref(article.origin) },
+    { name: article.title, path: canonicalPath },
+  ]),
   newsArticleJsonLd({ headline: article.title, canonical: article.canonical, published: article.date, language: article.lang }),
 ]
 ---
@@ -46,7 +51,7 @@ const jsonLd = [
   lang={article.lang}
 >
   <ArticleShell
-    crumbs={[{ href: '/news', label: 'News' }]}
+    crumbs={[{ href: '/news', label: 'News' }, { href: originHref(article.origin), label: originLabel(article.origin) }]}
     title={article.title}
     sub={article.subheadline}
     date={article.date}

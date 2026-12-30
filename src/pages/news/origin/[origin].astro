@@ -1,0 +1,72 @@
+---
+// Per-origin news hub: every story from one site of the Ribose network,
+// with its Atom feed. Origins come from the news index itself — adding a
+// spoke with stories adds its page on the next build.
+import BaseLayout from '../../../layouts/Base.astro'
+import PageHero from '../../../components/PageHero.astro'
+import BrandMark from '../../../components/BrandMark.astro'
+import { indexArticles } from '../../../lib/newsIndex'
+import { originGroups, originFeedHref, type OriginGroup } from '../../../lib/originHubs'
+import { productMarkFor } from '../../../lib/identity'
+
+export async function getStaticPaths() {
+  const groups = originGroups(await indexArticles())
+  return groups.map((group) => ({ params: { origin: group.slug }, props: { group } }))
+}
+
+const { group } = Astro.props as { group: OriginGroup }
+const mark = productMarkFor(group.label)
+const feedHref = originFeedHref(group.origin)
+const count = group.articles.length
+const feedAlternate = { href: feedHref, title: `${group.label} — Ribose News` }
+---
+<BaseLayout
+  title={`${group.label} news`}
+  description={`News from ${group.label} across the Ribose network — ${count} ${count === 1 ? 'story' : 'stories'}, with an Atom feed.`}
+  path={`/news/origin/${group.slug}`}
+  feedAlternate={feedAlternate}
+>
+  <PageHero
+    eyebrow="Newsroom · Origin"
+    title={group.label}
+    lede={`Stories from ${group.label} across the Ribose network.`}
+    crumbs={[{ href: '/news', label: 'News' }]}
+  >
+    <div class="mt-4 flex flex-wrap items-center gap-3">
+      <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-xs font-medium text-slate-600 dark:border-slate-700 dark:bg-ink-2 dark:text-slate-300">
+        <BrandMark mark={mark} name={group.label} imgClass="h-4 w-4" fallback="none" decorative />
+        {group.label}
+      </span>
+      <span class="text-sm text-slate-500 dark:text-slate-400">{count} {count === 1 ? 'story' : 'stories'}</span>
+    </div>
+    <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+      <a href={feedHref} class="inline-flex items-center gap-1 font-semibold text-brand-700 no-underline hover:underline dark:text-brand-400">
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+        Atom feed
+      </a>
+      <a href="/news/feeds" class="font-semibold text-brand-700 no-underline hover:underline dark:text-brand-400">All feeds</a>
+      <a href="/network" class="font-semibold text-brand-700 no-underline hover:underline dark:text-brand-400">Network directory</a>
+      <a href="/news" class="font-semibold text-brand-700 no-underline hover:underline dark:text-brand-400">All news</a>
+    </div>
+  </PageHero>
+
+  <section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6" aria-label={`${group.label} stories`}>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {group.articles.map((item) => (
+        <a href={item.href} class="card group flex flex-col p-5">
+          <div class="flex items-baseline justify-between gap-2">
+            <time class="text-xs text-slate-500 dark:text-slate-500">{item.date}</time>
+            {mark && (
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-2 py-0.5 text-xs font-medium text-slate-600 dark:border-slate-700 dark:bg-ink-2 dark:text-slate-300">
+                <BrandMark mark={mark} name={group.label} imgClass="h-3.5 w-3.5" fallback="none" decorative />
+                {group.label}
+              </span>
+            )}
+          </div>
+          <h2 class="mt-2.5 font-semibold leading-snug group-hover:text-brand-700 dark:group-hover:text-brand-300">{item.title}</h2>
+          <span class="mt-4 text-sm font-medium text-brand-700 no-underline group-hover:underline dark:text-brand-400">Read <span class="read-arrow" aria-hidden="true">→</span></span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

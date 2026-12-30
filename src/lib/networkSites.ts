@@ -16,6 +16,14 @@ export interface NetworkSite {
 export const networkSites = (): NetworkSite[] =>
   (parseYaml(sitesYaml) as { sites?: NetworkSite[] }).sites ?? []
 
+/** Sites that publish a NewsML-G2 feed the hub can import. */
+export const newsSites = (): NetworkSite[] =>
+  networkSites().filter((site) => Boolean(site.newsml))
+
+/** The origin label a site's articles carry in the news index. */
+export const siteOrigin = (site: Pick<NetworkSite, 'name' | 'type'>): string =>
+  site.type === 'hub' ? 'ribose.com' : site.name
+
 export interface OriginFeed {
   /** site display name, e.g. "Metanorma" */
   name: string

@@ -1,0 +1,107 @@
+---
+// Every feed the hub publishes: what each format is for, plus one-click
+// subscription through the OPML outline.
+import BaseLayout from '../../layouts/Base.astro'
+import PageHero from '../../components/PageHero.astro'
+import { indexArticles } from '../../lib/newsIndex'
+import { originGroups, originHref, originFeedHref } from '../../lib/originHubs'
+import { networkSites, type NetworkSite } from '../../lib/networkSites'
+
+const groups = originGroups(await indexArticles()).sort((a, b) => a.label.localeCompare(b.label))
+const spokeFeeds = networkSites().filter((site): site is NetworkSite & { newsml: string } => Boolean(site.newsml))
+
+const hubFeeds = [
+  {
+    href: '/news/feed.xml',
+    name: 'Atom feed',
+    format: 'Atom 1.0',
+    description: 'The full news stream, newest 50 entries, with summary, author, origin category and the article body. For feed readers and syndication. Also served at /news-data/feed.xml.',
+  },
+  {
+    href: '/news-data/feed.json',
+    name: 'ninjs feed',
+    format: 'IPTC ninjs (JSON)',
+    description: 'The same stream as IPTC News-in-JSON — the JSON sibling of NewsML-G2, for newsroom and publishing systems.',
+  },
+  {
+    href: '/news-data/newsml.xml',
+    name: 'NewsML-G2 feed',
+    format: 'NewsML-G2 2.35 (IPTC)',
+    description: 'The network wire format: newest 100 items with canonical and hub links, headline, description, byline, language and the body as inline XHTML. Consumed by the network sites.',
+  },
+  {
+    href: '/news-data/news.json',
+    name: 'News index',
+    format: 'JSON',
+    description: 'A lightweight index of every story — id, path, date, title and origin — for build-time consumers and scripts.',
+  },
+]
+---
+<BaseLayout title="News feeds" description="Every feed format the Ribose newsroom publishes: Atom, ninjs JSON, NewsML-G2, per-origin Atom feeds and OPML." path="/news/feeds">
+  <PageHero
+    eyebrow="Newsroom · Feeds"
+    title="News feeds"
+    lede="The Ribose newsroom publishes its stream in every format the network speaks. Subscribe to everything at once with the OPML outline, or pick a format or an origin below."
+    crumbs={[{ href: '/news', label: 'News' }]}
+  >
+    <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+      <a href="/news/feeds.opml" class="font-semibold text-brand-700 no-underline hover:underline dark:text-brand-400">Subscribe to all (OPML)</a>
+      <a href="/network" class="font-semibold text-brand-700 no-underline hover:underline dark:text-brand-400">Network directory</a>
+    </div>
+  </PageHero>
+
+  <section class="mx-auto max-w-6xl px-4 pb-6 sm:px-6" aria-labelledby="hub-feeds">
+    <h2 id="hub-feeds" class="h-display text-2xl font-bold">Hub feeds</h2>
+    <div class="mt-5 grid gap-4 sm:grid-cols-2">
+      {hubFeeds.map((feed) => (
+        <article class="card p-5">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="font-semibold leading-snug">{feed.name}</h3>
+            <span class="rounded-full border border-line px-2 py-0.5 text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">{feed.format}</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">{feed.description}</p>
+          <a href={feed.href} class="mt-3 inline-block font-mono text-sm font-semibold text-brand-700 no-underline hover:underline dark:text-brand-400">{feed.href}</a>
+        </article>
+      ))}
+    </div>
+    <div class="mt-4 rounded-2xl border border-line bg-slate-50 p-5 dark:border-slate-800 dark:bg-ink-2">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 class="font-semibold leading-snug">OPML outline</h3>
+        <span class="rounded-full border border-line px-2 py-0.5 text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">OPML 2.0</span>
+      </div>
+      <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Every feed in one file: the hub Atom feed, one Atom feed per origin, and the network sites' own NewsML-G2 feeds. Import it into any feed reader to subscribe to all of them.</p>
+      <a href="/news/feeds.opml" class="mt-3 inline-block font-mono text-sm font-semibold text-brand-700 no-underline hover:underline dark:text-brand-400">/news/feeds.opml</a>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pb-6 sm:px-6" aria-labelledby="origin-feeds">
+    <h2 id="origin-feeds" class="h-display text-2xl font-bold">Per-origin Atom feeds</h2>
+    <p class="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">One Atom feed per origin present in the news index, with that origin's stories and an origin hub page.</p>
+    <ul class="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      {groups.map((group) => (
+        <li class="flex items-baseline justify-between gap-3 rounded-xl border border-line bg-white px-4 py-2.5 text-sm dark:border-slate-800 dark:bg-ink-2">
+          <span class="min-w-0">
+            <a href={originHref(group.origin)} class="font-semibold text-ink no-underline hover:underline dark:text-slate-100">{group.label}</a>
+            <span class="ml-1.5 text-xs text-slate-500 dark:text-slate-500">{group.articles.length}</span>
+          </span>
+          <a href={originFeedHref(group.origin)} class="shrink-0 font-mono text-xs font-semibold text-brand-700 no-underline hover:underline dark:text-brand-400">feed.xml</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {spokeFeeds.length > 0 && (
+    <section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6" aria-labelledby="site-feeds">
+      <h2 id="site-feeds" class="h-display text-2xl font-bold">Network site NewsML-G2 feeds</h2>
+      <p class="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">Each network site publishes its own NewsML-G2 feed; the hub imports them at build time, and they are included in the OPML outline.</p>
+      <ul class="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        {spokeFeeds.map((site) => (
+          <li class="flex items-baseline justify-between gap-3 rounded-xl border border-line bg-white px-4 py-2.5 text-sm dark:border-slate-800 dark:bg-ink-2">
+            <a href={site.url} rel="noopener" class="min-w-0 font-semibold text-ink no-underline hover:underline dark:text-slate-100">{site.name}</a>
+            <a href={site.newsml} rel="noopener" class="shrink-0 font-mono text-xs font-semibold text-brand-700 no-underline hover:underline dark:text-brand-400">newsml.xml ↗</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</BaseLayout>

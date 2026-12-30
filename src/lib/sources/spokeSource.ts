@@ -4,29 +4,23 @@
 // article packages at one-at-a-time latency made rebuilds take hours
 // (#227); the pool keeps load on each CDN modest while the wall time
 // tracks the slowest handful of requests rather than the request count.
-import { parse as parseYaml } from 'yaml'
 import { parseNewsMessage, parseNewsItem } from 'newsmlg2-ts'
-import sitesYaml from '@riboseinc/wire/sites?raw'
 import { cachedFetch } from '../cachedFetch'
 import { mapWithConcurrency } from '../mapWithConcurrency'
+import { newsSites, type NetworkSite } from '../networkSites'
 import type { Article, NewsSource } from '../article'
-
-interface SpokeSite { id: string; name: string; url: string; newsml?: string }
 
 const SPOKE_FETCH_CONCURRENCY = Number(process.env.SPOKE_FETCH_CONCURRENCY ?? 12)
 
-const spokeSites = (): SpokeSite[] => {
-  const sites = (parseYaml(sitesYaml) as { sites?: SpokeSite[] }).sites ?? []
-  return sites.filter((s) => s.newsml)
-}
+const spokeSites = (): NetworkSite[] => newsSites()
 
 const stripHtmlWrapper = (xhtml: string): string =>
   xhtml.replace(/^\s*<html[^>]*>/, '').replace(/<\/html>\s*$/, '').trim()
 
 interface IndexItem { guid: string; seg: string[]; date: string; slug: string; headline?: string; lang?: string }
-interface SiteIndex { site: SpokeSite; items: IndexItem[] }
+interface SiteIndex { site: NetworkSite; items: IndexItem[] }
 
-const indexItems = (site: SpokeSite, indexXml: string): SiteIndex | null => {
+const indexItems = (site: NetworkSite, indexXml: string): SiteIndex | null => {
   let items
   try { items = parseNewsMessage(indexXml).items } catch (e) {
     console.warn(`[spoke:${site.id}] index parse failed: ${e}`)
