@@ -2,15 +2,24 @@
 import BaseLayout from '../layouts/Base.astro'
 import PageHero from '../components/PageHero.astro'
 import { team, advisors } from '../lib/collections'
+import { breadcrumbJsonLd, personJsonLd } from '../lib/seo'
 
 const Asciidoctor = (await import('asciidoctor')).default
 const asciidoctor = Asciidoctor()
 const render = (body: string) => asciidoctor.convert(body, { safe: 'safe' }) as string
 
-const members = team().map((p) => ({ ...p, html: render(p.bodyAdoc) }))
-const advisoryBoard = advisors().map((p) => ({ ...p, html: render(p.bodyAdoc) }))
+const teamPeople = team()
+const advisorPeople = advisors()
+const members = teamPeople.map((p) => ({ ...p, html: render(p.bodyAdoc) }))
+const advisoryBoard = advisorPeople.map((p) => ({ ...p, html: render(p.bodyAdoc) }))
+
+const jsonLd = [
+  breadcrumbJsonLd([{ name: 'Company', path: '/company' }, { name: 'People', path: '/people' }]),
+  ...teamPeople.map((p) => personJsonLd({ name: p.fullName, role: p.roleName, picture: p.picture })),
+  ...advisorPeople.map((p) => personJsonLd({ name: p.fullName, picture: p.picture, profileUrl: p.detailLink })),
+]
 ---
-<BaseLayout title="People" description="The Ribose team and advisory board." path="/people">
+<BaseLayout title="People" description="The Ribose team and advisory board." path="/people" jsonLd={jsonLd}>
   <PageHero eyebrow="Company" title="People" lede="The people behind Ribose's open infrastructure — and the advisors who guide it." crumbs={[{ href: '/company', label: 'Company' }, { label: 'People' }]}>
     <section class="mt-10" aria-labelledby="team-heading">
       <h2 id="team-heading" class="eyebrow">Team</h2>

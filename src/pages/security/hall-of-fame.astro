@@ -2,11 +2,16 @@
 import BaseLayout from '../../layouts/Base.astro'
 import PageHero from '../../components/PageHero.astro'
 import { hallOfFame } from '../../lib/collections'
+import { breadcrumbJsonLd } from '../../lib/seo'
 
 const hof = hallOfFame()
 const years = hof.years_hofs ?? []
+const jsonLd = [breadcrumbJsonLd([
+  { name: 'Security', path: '/security' },
+  { name: 'Hall of Fame', path: '/security/hall-of-fame' },
+])]
 ---
-<BaseLayout title="Security Hall of Fame" description="Researchers who responsibly disclosed issues to Ribose." path="/security/hall-of-fame">
+<BaseLayout title="Security Hall of Fame" description="Researchers who responsibly disclosed issues to Ribose." path="/security/hall-of-fame" jsonLd={jsonLd}>
   <PageHero eyebrow="Security" title="Security Hall of Fame" lede="With thanks to the researchers who have responsibly disclosed issues to Ribose." width="prose" crumbs={[{ href: '/security', label: 'Security' }, { label: 'Hall of Fame' }]}>
     <div class="mt-8 space-y-6">
       {years.map((year: any) => (

@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro'
 import OrgCard from '../components/OrgCard.astro'
 import { clients } from '../lib/collections'
 import { clientMark } from '../lib/identity'
+import { breadcrumbJsonLd } from '../lib/seo'
 
 const all = clients()
 const byGroup = (id: string) => all.filter((c) => c.group === id)
@@ -19,8 +20,9 @@ const tabs = [
   { id: 'all', label: 'All', count: all.length },
   ...groups.map((g) => ({ ...g, count: byGroup(g.id).length })),
 ]
+const jsonLd = [breadcrumbJsonLd([{ name: 'Customers', path: '/customers' }])]
 ---
-<BaseLayout title="Customers" description="The standards bodies, government agencies, and enterprises that rely on Ribose technology." path="/customers">
+<BaseLayout title="Customers" description="The standards bodies, government agencies, and enterprises that rely on Ribose technology." path="/customers" jsonLd={jsonLd}>
   <PageHero eyebrow="Customers" title="The organizations we work for" lede="The standards bodies, government agencies, and enterprises that rely on Ribose technology.">
     <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-slate-400">
       See <a href="/work" class="font-semibold text-brand-700 no-underline hover:underline dark:text-brand-400">case studies</a>

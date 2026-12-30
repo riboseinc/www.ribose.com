@@ -60,6 +60,15 @@ describe('original-source wiring', () => {
   it('renders the origin link in the article header and after the body', () => {
     const shell = readFileSync(resolve(process.cwd(), 'src/components/ArticleShell.astro'), 'utf8')
     expect(shell).toContain('{source && <ArticleOrigin source={source} />}')
-    expect(shell).toContain('<ArticleOrigin source={source} variant="card" authors={authors} />')
+    expect(shell).toContain('<ArticleOrigin source={source} variant="card" />')
+    // the byline lives in the article header, not on the origin card
+    expect(shell).toContain('By {byline}')
+    expect(shell).not.toContain('authors={authors}')
+  })
+
+  it('keeps the byline out of the origin card', () => {
+    const card = readFileSync(resolve(process.cwd(), 'src/components/ArticleOrigin.astro'), 'utf8')
+    expect(card).not.toContain('authors')
+    expect(card).not.toContain('By ')
   })
 })

@@ -1,8 +1,11 @@
 ---
 import BaseLayout from '../layouts/Base.astro'
 import PageHero from '../components/PageHero.astro'
+import { breadcrumbJsonLd } from '../lib/seo'
+
+const jsonLd = [breadcrumbJsonLd([{ name: 'Search', path: '/search' }])]
 ---
-<BaseLayout title="Search" description="Search ribose.com — platforms, technologies, news, and company pages." path="/search">
+<BaseLayout title="Search" description="Search ribose.com — platforms, technologies, news, and company pages." path="/search" jsonLd={jsonLd}>
   <PageHero eyebrow="Search" title="Find anything on ribose.com" lede="Platforms, technologies, news, security advisories, and company pages." width="compact">
 
     <div class="mt-8 overflow-hidden rounded-2xl border border-line bg-white shadow-sm dark:border-slate-800 dark:bg-ink-2">

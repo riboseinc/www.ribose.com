@@ -4,6 +4,7 @@ import OrgCard from '../../components/OrgCard.astro'
 import { partners, supporters, memberships } from '../../lib/collections'
 import { clientMark } from '../../lib/identity'
 import { stats } from '../../lib/registry'
+import { breadcrumbJsonLd } from '../../lib/seo'
 
 const item = (o: { name: string; full_name?: string; logo?: string; logo_dark?: string; url?: string; legacy?: boolean }) => ({
   mark: clientMark(o), name: o.name, fullName: o.full_name, href: o.url, legacy: o.legacy,
@@ -41,8 +42,10 @@ const rail = [
   { id: 'contact', label: 'Contact' },
   { id: 'elsewhere', label: 'Elsewhere' },
 ]
+
+const jsonLd = [breadcrumbJsonLd([{ name: 'Company', path: '/company' }])]
 ---
-<BaseLayout title="Company" description="Ribose is an open technology company — founded 2012, headquartered in London, with an office in Hong Kong. Memberships, partners, and contact." path="/company">
+<BaseLayout title="Company" description="Ribose is an open technology company — founded 2012, headquartered in London, with an office in Hong Kong. Memberships, partners, and contact." path="/company" jsonLd={jsonLd}>
   <article class="mx-auto max-w-6xl px-4 sm:px-6">
     <header class="pt-16">
       <p class="eyebrow text-brand-700 dark:text-brand-400">Company</p>

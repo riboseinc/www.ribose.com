@@ -2,10 +2,15 @@
 import BaseLayout from '../../../layouts/Base.astro'
 import PageHero from '../../../components/PageHero.astro'
 import { advisories } from '../../../lib/advisories'
+import { breadcrumbJsonLd } from '../../../lib/seo'
 
 const all = advisories()
+const jsonLd = [breadcrumbJsonLd([
+  { name: 'Security', path: '/security' },
+  { name: 'Advisories', path: '/security/advisories' },
+])]
 ---
-<BaseLayout title="Security Advisories" description="Ribose security advisories (CVE Numbering Authority)." path="/security/advisories">
+<BaseLayout title="Security Advisories" description="Ribose security advisories (CVE Numbering Authority)." path="/security/advisories" jsonLd={jsonLd}>
   <PageHero eyebrow="Security" title="Security Advisories" crumbs={[{ href: '/security', label: 'Security' }, { label: 'Advisories' }]}>
     <p class="mt-3 text-slate-600 dark:text-slate-400">Ribose is a CVE Numbering Authority. Policy: <a href="/cve-policy">CVE policy</a>.</p>
     <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">

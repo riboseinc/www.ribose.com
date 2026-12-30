@@ -4,7 +4,14 @@
 // buttons, and image lightbox (see the script at the end of this file).
 import Crumbs, { type Crumb } from './Crumbs.astro'
 import ArticleOrigin from './ArticleOrigin.astro'
+import BrandMark from './BrandMark.astro'
 import type { OriginalSource } from '../lib/origin'
+import type { Article } from '../lib/article'
+import type { StoryEdition } from '../lib/editions'
+import { hreflangOf, languageName } from '../lib/editions'
+import { productMarkFor } from '../lib/identity'
+import { originLabel } from '../lib/originHubs'
+import { readingTime } from '../lib/readingTime'
 interface Props {
   crumbs: Crumb[]
   title: string
@@ -20,9 +27,16 @@ interface Props {
   /** original location on the origin site — renders the source line and end card */
   source?: OriginalSource
   authors?: { name: string }[]
+  /** language editions of the same story — rendered as "Also available in" */
+  editions?: StoryEdition[]
+  /** related stories from the same origin — rendered after the body */
+  related?: Article[]
 }
 
-const { crumbs, title, sub, meta, date, lang, bodyHtml, media, notice, prevNext, share, source, authors } = Astro.props
+const { crumbs, title, sub, meta, date, lang, bodyHtml, media, notice, prevNext, share, source, authors = [], editions = [], related = [] } = Astro.props
+const byline = authors.map((a) => a.name).join(', ')
+const readTime = readingTime(bodyHtml)
+const otherEditions = editions.filter((edition) => !edition.current)
 const xHref = share ? `https://twitter.com/intent/tweet?url=${encodeURIComponent(share.url)}&text=${encodeURIComponent(share.title)}` : ''
 const liHref = share ? `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(share.url)}` : ''
 const mailHref = share ? `mailto:?subject=${encodeURIComponent(share.title)}&body=${encodeURIComponent(share.url)}` : ''
@@ -52,6 +66,27 @@ const dateFmt = date ? new Date(date).toISOString().slice(0, 10) : null
     <h1 class="h-display article-title mt-2 text-3xl font-bold leading-tight sm:text-4xl">{title}</h1>
     {sub && <p class="mt-3 text-lg leading-8 text-slate-600 dark:text-slate-400">{sub}</p>}
     {meta && <p class="mt-2 font-mono text-sm text-brand-700 dark:text-brand-400">{meta}</p>}
+    <p class="article-meta mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-600 dark:text-slate-400">
+      {byline && <span class="byline font-medium text-slate-700 dark:text-slate-200">By {byline}</span>}
+      {byline && <span aria-hidden="true" class="text-slate-300 dark:text-slate-600">·</span>}
+      <span class="reading-time">{readTime}</span>
+    </p>
+    {otherEditions.length > 0 && (
+      <p class="editions mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-600 dark:text-slate-400">
+        <span>Also available in:</span>
+        {otherEditions.map((edition, i) => (
+          <>
+            {i > 0 && <span aria-hidden="true" class="text-slate-300 dark:text-slate-600">·</span>}
+            <a
+              href={edition.href}
+              hreflang={hreflangOf(edition.lang)}
+              lang={edition.lang}
+              class="font-semibold text-brand-700 underline decoration-brand-700/30 underline-offset-4 hover:decoration-brand-700 dark:text-brand-400 dark:decoration-brand-400/30 dark:hover:decoration-brand-400"
+            >{languageName(edition.lang)}</a>
+          </>
+        ))}
+      </p>
+    )}
     {source && <ArticleOrigin source={source} />}
   </header>
 
@@ -97,7 +132,37 @@ const dateFmt = date ? new Date(date).toISOString().slice(0, 10) : null
     )}
   </div>
 
-  {source && <ArticleOrigin source={source} variant="card" authors={authors} />}
+  {source && <ArticleOrigin source={source} variant="card" />}
+
+  {related.length > 0 && (
+    <section class="related-stories mt-12 max-w-2xl border-t border-line pt-8 dark:border-slate-800" aria-labelledby="related-heading">
+      <h2 id="related-heading" class="eyebrow">Related stories</h2>
+      <div class="mt-4 grid gap-4 sm:grid-cols-3">
+        {related.map((item) => {
+          const label = originLabel(item.origin)
+          const mark = productMarkFor(label)
+          return (
+            <a href={item.href} class="card group flex flex-col p-4">
+              <div class="flex items-baseline justify-between gap-2">
+                <time class="text-xs text-slate-500 dark:text-slate-400" datetime={item.date}>{item.date}</time>
+                {mark && (
+                  <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-2 py-0.5 text-xs font-medium text-slate-600 dark:border-slate-700 dark:bg-ink-2 dark:text-slate-300">
+                    <BrandMark mark={mark} name={label} imgClass="h-3.5 w-3.5" fallback="none" decorative />
+                    {label}
+                  </span>
+                )}
+              </div>
+              <h3 class="mt-2.5 font-semibold leading-snug group-hover:text-brand-700 dark:group-hover:text-brand-300">{item.title}</h3>
+              <span class="mt-3 flex items-center justify-between gap-2 text-sm">
+                <span class="font-medium text-brand-700 no-underline group-hover:underline dark:text-brand-400">Read <span class="read-arrow" aria-hidden="true">→</span></span>
+                <span class="text-xs text-slate-500 dark:text-slate-400">{readingTime(item.bodyHtml)}</span>
+              </span>
+            </a>
+          )
+        })}
+      </div>
+    </section>
+  )}
 
   {share && (
     <div class="share-row mt-10 flex max-w-2xl flex-wrap items-center gap-2 border-t border-line pt-6 dark:border-slate-800">

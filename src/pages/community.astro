@@ -4,10 +4,12 @@ import PageHero from '../components/PageHero.astro'
 import OrgCard from '../components/OrgCard.astro'
 import { nonprofits } from '../lib/collections'
 import { clientMark } from '../lib/identity'
+import { breadcrumbJsonLd } from '../lib/seo'
 
 const orgs = nonprofits().map((n) => ({ mark: clientMark(n), name: n.name, fullName: n.full_name, url: n.url }))
+const jsonLd = [breadcrumbJsonLd([{ name: 'Community', path: '/community' }])]
 ---
-<BaseLayout title="Community" description="The non-profit organizations, open registries, and community services Ribose supports with engineering and stewardship." path="/community">
+<BaseLayout title="Community" description="The non-profit organizations, open registries, and community services Ribose supports with engineering and stewardship." path="/community" jsonLd={jsonLd}>
   <PageHero eyebrow="Community" title="Community work" lede="Non-profit organizations, open registries, and community services we support with engineering and stewardship." />
 
   <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6" aria-labelledby="community-work-heading">
