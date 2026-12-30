@@ -43,16 +43,22 @@ export const formatOgDate = (iso: string): string => {
   return `${Number(day)} ${name} ${year}`
 }
 
-/** Strip inline markup and decode the handful of entities feeds emit. */
+const ENTITIES: Record<string, string> = {
+  '&amp;': '&',
+  '&lt;': '<',
+  '&gt;': '>',
+  '&quot;': '"',
+  '&#39;': "'",
+  '&apos;': "'",
+  '&nbsp;': ' ',
+}
+
+/** Strip inline markup and decode the handful of entities feeds emit
+ * (single pass, so an escaped entity like `&amp;lt;` stays literal text). */
 export const plainText = (raw: string): string =>
   raw
     .replace(/<[^>]+>/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&nbsp;/g, ' ')
+    .replace(/&(?:amp|lt|gt|quot|#39|apos|nbsp);/g, (entity) => ENTITIES[entity] ?? entity)
     .replace(/\s+/g, ' ')
     .trim()
 
