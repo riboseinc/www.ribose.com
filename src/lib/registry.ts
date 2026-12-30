@@ -44,6 +44,17 @@ export const githubOrgs = (): string[] => {
   return [...orgs].sort()
 }
 
+/** A suite is current when neither it nor its domain is deprecated. */
+export const isSuiteActive = (suite: Suite): boolean =>
+  !suite.deprecated && !domainById(suite.domain)?.deprecated
+
+export const activeSuites = (): Suite[] => suites.filter(isSuiteActive)
+
+/** The suite's website when the registry carries a real URL (unresolved
+ * entries hold placeholders like "todo: none found"). */
+export const suiteWebsite = (suite: Suite): string | undefined =>
+  suite.site && /^https?:\/\//i.test(suite.site) ? suite.site : undefined
+
 export const stats = () => ({
   suites: suites.length,
   domains: domains.length,
