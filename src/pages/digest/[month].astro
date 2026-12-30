@@ -1,0 +1,155 @@
+---
+// Monthly network digest (#283): one month of the non-archived news stream,
+// grouped by origin and rolled up into portfolio product domains. Every
+// count, label and link is derived from the stream — no hand-written copy.
+import BaseLayout from '../../layouts/Base.astro'
+import PageHero from '../../components/PageHero.astro'
+import BrandMark from '../../components/BrandMark.astro'
+import { newsStreamArticles } from '../../lib/newsIndex'
+import { digestMonths, type DigestMonth } from '../../lib/digest'
+import { originFeedHref, originHref } from '../../lib/originHubs'
+import { productMarkFor } from '../../lib/identity'
+
+export async function getStaticPaths() {
+  const months = digestMonths(await newsStreamArticles())
+  return months.map((digest, i) => ({
+    params: { month: digest.month },
+    props: { digest, newer: months[i - 1], older: months[i + 1] },
+  }))
+}
+
+interface Props {
+  digest: DigestMonth
+  newer?: DigestMonth
+  older?: DigestMonth
+}
+
+const { digest, newer, older } = Astro.props as Props
+const highlights = digest.articles.slice(0, 3)
+const plural = (n: number, one: string, many: string) => (n === 1 ? one : many)
+const lede = `${digest.storyCount} ${plural(digest.storyCount, 'story', 'stories')} from ${digest.originCount} ${plural(digest.originCount, 'origin', 'origins')} across the Ribose network in ${digest.label}.`
+const link = 'font-semibold text-brand-700 no-underline hover:underline dark:text-brand-400'
+const stats = [
+  { label: 'Stories', value: digest.storyCount },
+  { label: 'Origins', value: digest.originCount },
+  { label: 'Domains', value: digest.domainCount },
+]
+---
+<BaseLayout title={digest.title} description={lede} path={`/digest/${digest.month}`}>
+  <PageHero eyebrow="Digest" title={digest.title} lede={lede} crumbs={[{ href: '/digest', label: 'Digest' }]}>
+    <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+      {newer && <a href={newer.href} class={link}><span aria-hidden="true">←</span> {newer.label}</a>}
+      {older && <a href={older.href} class={link}>{older.label} <span aria-hidden="true">→</span></a>}
+      <a href="/digest" class={link}>All digests</a>
+      <a href="/news" class={link}>All news</a>
+      <a href="/news/feed.xml" class={link}>Atom feed</a>
+    </div>
+
+    <dl class="mt-8 grid max-w-xl grid-cols-1 gap-4 sm:grid-cols-3">
+      {stats.map((stat) => (
+        <div class="card p-4">
+          <dt class="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">{stat.label}</dt>
+          <dd class="mt-1 text-3xl font-bold tabular-nums">{stat.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </PageHero>
+
+  {highlights.length > 0 && (
+    <section class="mx-auto max-w-6xl px-4 pb-12 sm:px-6" aria-labelledby="digest-highlights">
+      <p class="eyebrow">Highlights</p>
+      <h2 id="digest-highlights" class="h-display mt-1.5 text-2xl font-bold">Latest in {digest.label}</h2>
+      <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {highlights.map((item) => {
+          const label = item.origin === 'ribose.com' ? 'Ribose' : item.origin
+          const mark = productMarkFor(label)
+          return (
+            <a href={item.href} class="card group flex flex-col p-5">
+              <div class="flex items-baseline justify-between gap-2">
+                <time class="text-xs text-slate-500 dark:text-slate-400" datetime={item.date}>{item.date}</time>
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-2 py-0.5 text-xs font-medium text-slate-600 dark:border-slate-700 dark:bg-ink-2 dark:text-slate-300">
+                  {mark && <BrandMark mark={mark} name={label} imgClass="h-3.5 w-3.5" fallback="none" decorative />}
+                  {label}
+                </span>
+              </div>
+              <h3 class="mt-2.5 font-semibold leading-snug group-hover:text-brand-700 dark:group-hover:text-brand-300">{item.title}</h3>
+              <span class="mt-4 text-sm font-medium text-brand-700 no-underline group-hover:underline dark:text-brand-400">Read <span class="read-arrow" aria-hidden="true">→</span></span>
+            </a>
+          )
+        })}
+      </div>
+    </section>
+  )}
+
+  {digest.domains.length > 0 && (
+    <section class="mx-auto max-w-6xl px-4 pb-12 sm:px-6" aria-labelledby="digest-domains">
+      <p class="eyebrow">Coverage</p>
+      <h2 id="digest-domains" class="h-display mt-1.5 text-2xl font-bold">By domain</h2>
+      <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {digest.domains.map((domain) => (
+          <article class="card p-5">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="font-semibold leading-snug">{domain.name}</h3>
+              <span class="shrink-0 text-xs tabular-nums text-slate-500 dark:text-slate-400">
+                {domain.count} {plural(domain.count, 'story', 'stories')}
+              </span>
+            </div>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              {domain.origins.map((group) => {
+                const mark = productMarkFor(group.label)
+                return (
+                  <li>
+                    <a href={originHref(group.origin)} class="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-2.5 py-1 text-xs font-medium text-slate-600 no-underline transition hover:border-slate-400 hover:text-ink dark:border-slate-700 dark:bg-ink-2 dark:text-slate-300 dark:hover:border-slate-500 dark:hover:text-white">
+                      {mark && <BrandMark mark={mark} name={group.label} imgClass="h-3.5 w-3.5" fallback="none" decorative />}
+                      {group.label}
+                      <span class="tabular-nums text-slate-500 dark:text-slate-400">{group.articles.length}</span>
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6" aria-labelledby="digest-origins">
+    <p class="eyebrow">Stories</p>
+    <h2 id="digest-origins" class="h-display mt-1.5 text-2xl font-bold">By origin</h2>
+    <div class="mt-5 grid gap-4 lg:grid-cols-2">
+      {digest.origins.map((group) => {
+        const mark = productMarkFor(group.label)
+        return (
+          <article class="card p-5" data-origin={group.slug}>
+            <header class="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <BrandMark mark={mark} name={group.label} imgClass="h-6 w-6 shrink-0" decorative />
+              <h3 class="font-semibold leading-snug">{group.label}</h3>
+              <span class="rounded-full border border-line px-2 py-0.5 text-xs tabular-nums text-slate-600 dark:border-slate-700 dark:text-slate-400">
+                {group.articles.length} {plural(group.articles.length, 'story', 'stories')}
+              </span>
+              <span class="ml-auto flex items-center gap-x-3 text-xs">
+                <a href={originHref(group.origin)} class={link}>Origin hub</a>
+                <a href={originFeedHref(group.origin)} class={link}>Atom feed</a>
+              </span>
+            </header>
+            <ul class="mt-4 space-y-3">
+              {group.articles.map((item) => (
+                <li class="flex gap-3 text-sm">
+                  <time class="w-20 shrink-0 pt-0.5 text-xs tabular-nums text-slate-500 dark:text-slate-400" datetime={item.date}>{item.date}</time>
+                  <a href={item.href} class="font-medium leading-snug text-ink no-underline hover:text-brand-700 hover:underline dark:text-slate-100 dark:hover:text-brand-300">{item.title}</a>
+                </li>
+              ))}
+            </ul>
+          </article>
+        )
+      })}
+    </div>
+
+    <nav aria-label="Digest months" class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-sm dark:border-slate-800">
+      {older ? <a href={older.href} class={link}><span aria-hidden="true">←</span> {older.label}</a> : <span class="text-slate-500 dark:text-slate-500">Oldest digest</span>}
+      <a href="/digest" class={link}>All digests</a>
+      {newer ? <a href={newer.href} class={link}>{newer.label} <span aria-hidden="true">→</span></a> : <span class="text-slate-500 dark:text-slate-500">Newest digest</span>}
+    </nav>
+  </section>
+</BaseLayout>
