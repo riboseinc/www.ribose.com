@@ -1,0 +1,87 @@
+---
+import CaseStudyPage from '../../components/CaseStudyPage.astro'
+
+const facts = [
+  { label: 'Client', value: 'Internet Engineering Task Force (IETF)' },
+  { label: 'Service', value: 'IETF BibXML service' },
+  { label: 'Status', value: 'Operated in production' },
+]
+
+const links = [
+  {
+    href: '/news/2022-01-07-ribose-deployed-bibxml-service-in-aws-eks-fargate',
+    label: 'Deploying BibXML Service in AWS EKS Fargate',
+    desc: 'Ribose News — how the service is deployed and what it runs on',
+  },
+  {
+    href: 'https://github.com/ietf-ribose/bibxml-service',
+    label: 'ietf-ribose/bibxml-service on GitHub',
+    desc: 'BibXML Service — Django-based web service implementing IETF BibXML APIs',
+    external: true,
+  },
+  {
+    href: '/news/2020-01-06-metanorma-metanorma-ietf-v2-released',
+    label: 'Metanorma IETF v2 released with native RFC XML v3 support',
+    desc: 'Metanorma — related IETF authoring tooling',
+  },
+  {
+    href: '/news/2020-06-10-metanorma-upgrading-metanorma-ietf-documents-to-v2',
+    label: 'Upgrading Metanorma IETF documents from metanorma-ietf v1 to v2',
+    desc: 'Metanorma — related IETF authoring tooling',
+  },
+]
+---
+<CaseStudyPage
+  slug="ietf-bibxml"
+  client="IETF"
+  title="The IETF BibXML service"
+  lede="Bibliographic infrastructure behind RFC and Internet-Draft authoring, operated in production."
+  facts={facts}
+>
+  <section aria-labelledby="need-heading">
+    <h2 id="need-heading" class="eyebrow">What the client needed</h2>
+    <div class="prose-news mt-3">
+      <p>
+        Bibliographic infrastructure behind RFC and Internet-Draft authoring — a service the IETF's
+        authoring workflow relies on.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="built-heading">
+    <h2 id="built-heading" class="eyebrow">What Ribose built and operates</h2>
+    <div class="prose-news mt-3">
+      <p>
+        The BibXML Service is a Django-based web service implementing IETF BibXML APIs. Ribose
+        deployed the service in production on AWS EKS Fargate: the Django web application runs
+        with Celery workers for background jobs such as BibXML indexing, PostgreSQL on AWS RDS,
+        and Redis on AWS ElastiCache.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="status-heading">
+    <h2 id="status-heading" class="eyebrow">Status</h2>
+    <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">
+      The BibXML service is operated in production. Ribose's deployment write-up is published in
+      Ribose News (see below).
+    </p>
+  </section>
+
+  <section aria-labelledby="links-heading">
+    <h2 id="links-heading" class="eyebrow">Links and coverage</h2>
+    <ul class="mt-4 divide-y divide-line border-y border-line dark:divide-slate-800 dark:border-slate-800">
+      {links.map((l) => (
+        <li>
+          <a href={l.href} class="group flex items-baseline justify-between gap-4 py-3.5 no-underline" rel={'external' in l && l.external ? 'noopener' : undefined}>
+            <span>
+              <span class="font-semibold text-ink group-hover:text-brand-700 dark:text-slate-100 dark:group-hover:text-brand-300">{l.label}</span>
+              <span class="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">{l.desc}</span>
+            </span>
+            <svg class="h-4 w-4 shrink-0 text-slate-400 transition group-hover:text-brand-600 dark:text-slate-500 dark:group-hover:text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</CaseStudyPage>

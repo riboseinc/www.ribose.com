@@ -1,0 +1,44 @@
+---
+// Shared frame for a /work case study: breadcrumb, client eyebrow, title,
+// lede, and the key-facts table. The case narrative (need, build, status,
+// links) arrives through the default slot.
+import BaseLayout from '../layouts/Base.astro'
+import Crumbs from './Crumbs.astro'
+import { breadcrumbJsonLd } from '../lib/seo'
+
+interface Props {
+  slug: string
+  client: string
+  title: string
+  lede: string
+  description?: string
+  facts: { label: string; value: string }[]
+}
+const { slug, client, title, lede, description, facts } = Astro.props
+const path = `/work/${slug}`
+const jsonLd = [breadcrumbJsonLd([{ name: 'Work', path: '/work' }, { name: title, path }])]
+---
+<BaseLayout title={title} description={description ?? lede} path={path} jsonLd={jsonLd}>
+  <article class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <Crumbs items={[{ href: '/work', label: 'Work' }, { label: title }]} />
+    <header class="mt-6">
+      <p class="eyebrow text-brand-700 dark:text-brand-400">{client}</p>
+      <h1 class="h-display mt-2 text-4xl font-bold sm:text-5xl">{title}</h1>
+      <p class="mt-4 max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-400">{lede}</p>
+    </header>
+    <dl class="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-y border-line py-5 sm:grid-cols-3 dark:border-slate-800">
+      {facts.map((f) => (
+        <div>
+          <dt class="eyebrow">{f.label}</dt>
+          <dd class="mt-1.5 text-sm font-semibold text-ink dark:text-slate-100">{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+    <div class="mt-10 max-w-3xl space-y-10">
+      <slot />
+    </div>
+    <p class="mt-12 border-t border-line pt-6 text-sm dark:border-slate-800">
+      <a href="/work" class="font-semibold text-brand-700 no-underline hover:underline dark:text-brand-400">← All case studies</a>
+    </p>
+  </article>
+</BaseLayout>

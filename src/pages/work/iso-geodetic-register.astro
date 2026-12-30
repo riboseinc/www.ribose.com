@@ -1,0 +1,98 @@
+---
+import CaseStudyPage from '../../components/CaseStudyPage.astro'
+
+const facts = [
+  { label: 'Client', value: 'ISO' },
+  { label: 'Standard', value: 'ISO 19127' },
+  { label: 'Role', value: 'Registration Authority' },
+  { label: 'Status', value: 'Operated by Ribose' },
+]
+
+const links = [
+  {
+    href: 'https://www.isogr.org/',
+    label: 'isogr.org',
+    desc: 'The ISO Geodetic Register',
+    external: true,
+  },
+  {
+    href: 'https://github.com/isogr/isogr',
+    label: 'isogr/isogr on GitHub',
+    desc: 'The open-source implementation of the register',
+    external: true,
+  },
+  {
+    href: '/technologies/paneron',
+    label: 'Paneron',
+    desc: 'The open-source suite whose ISO Geodetic Registry extension is listed in the portfolio',
+  },
+  {
+    href: '/news/2019-09-23-ribose-wins-two-gold-and-one-silver-stevie-awards-at-2019-international-business-awards',
+    label: 'Ribose named official Registration Authority of the ISO Geodetic Registry',
+    desc: 'Ribose News, 2019 — records the 2018 designation and the register’s purpose',
+  },
+  {
+    href: '/community',
+    label: 'Community work',
+    desc: 'ISO and the other community organizations Ribose supports',
+  },
+]
+---
+<CaseStudyPage
+  slug="iso-geodetic-register"
+  client="ISO"
+  title="ISO Geodetic Register"
+  lede="The ISO 19127 geodetic register — geodetic codes, coordinate reference systems and transformations — operated by Ribose."
+  description="Ribose operates the ISO Geodetic Register (ISO 19127) — geodetic codes, coordinate reference systems and transformations — as ISO's Registration Authority."
+  facts={facts}
+>
+  <section aria-labelledby="need-heading">
+    <h2 id="need-heading" class="eyebrow">What the client needed</h2>
+    <div class="prose-news mt-3">
+      <p>
+        A registration authority to operate the ISO Geodetic Register (ISO 19127) — the register of
+        geodetic codes, coordinate reference systems and transformations.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="built-heading">
+    <h2 id="built-heading" class="eyebrow">What Ribose builds and operates</h2>
+    <div class="prose-news mt-3">
+      <p>
+        Ribose operates the ISO Geodetic Register (ISO 19127 — geodetic codes, coordinate reference
+        systems and transformations). In 2018, Ribose was named the official Registration Authority
+        of the ISO Geodetic Registry, which allows coordinates to be translated between different
+        GNSS systems.
+      </p>
+      <p>
+        The register's software is open source as <strong>isogr</strong>, published at
+        <a href="https://github.com/isogr/isogr" rel="noopener">github.com/isogr/isogr</a>.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="status-heading">
+    <h2 id="status-heading" class="eyebrow">Status</h2>
+    <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">
+      Operated by Ribose and published at <a href="https://www.isogr.org/" class="font-semibold text-brand-700 no-underline hover:underline dark:text-brand-400" rel="noopener">isogr.org</a>.
+    </p>
+  </section>
+
+  <section aria-labelledby="links-heading">
+    <h2 id="links-heading" class="eyebrow">Links and coverage</h2>
+    <ul class="mt-4 divide-y divide-line border-y border-line dark:divide-slate-800 dark:border-slate-800">
+      {links.map((l) => (
+        <li>
+          <a href={l.href} class="group flex items-baseline justify-between gap-4 py-3.5 no-underline" rel={'external' in l && l.external ? 'noopener' : undefined}>
+            <span>
+              <span class="font-semibold text-ink group-hover:text-brand-700 dark:text-slate-100 dark:group-hover:text-brand-300">{l.label}</span>
+              <span class="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">{l.desc}</span>
+            </span>
+            <svg class="h-4 w-4 shrink-0 text-slate-400 transition group-hover:text-brand-600 dark:text-slate-500 dark:group-hover:text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</CaseStudyPage>

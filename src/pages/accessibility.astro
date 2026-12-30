@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../layouts/Base.astro'
+import PageHero from '../components/PageHero.astro'
+import { breadcrumbJsonLd } from '../lib/seo'
+
+const jsonLd = [breadcrumbJsonLd([{ name: 'Accessibility', path: '/accessibility' }])]
+
+const measures = [
+  {
+    title: 'Static HTML',
+    text: 'Every page is prerendered as static HTML, so the content, headings, and links are present in the markup that reaches the browser.',
+  },
+  {
+    title: 'Semantic structure',
+    text: 'Pages use HTML landmarks (header, navigation, main content, footer), a “Skip to content” link, one h1 per page, and headings in order.',
+  },
+  {
+    title: 'Keyboard access and focus',
+    text: 'Links and buttons are native HTML controls reachable and operable by keyboard, with a visible focus indicator (:focus-visible outline).',
+  },
+  {
+    title: 'Light and dark themes',
+    text: 'The site follows the system color-scheme preference and offers a manual light/dark switch; text and interface contrast are checked in both themes.',
+  },
+  {
+    title: 'Reduced motion',
+    text: 'When prefers-reduced-motion is set, animations, transitions, scroll reveal, and smooth scrolling are disabled.',
+  },
+  {
+    title: 'Responsive layout and zoom',
+    text: 'Layouts reflow at narrow widths, and the viewport does not disable pinch zoom or text scaling.',
+  },
+  {
+    title: 'Text alternatives',
+    text: 'Informative images carry alt text; decorative icons and inline SVGs are hidden from assistive technology.',
+  },
+  {
+    title: 'Language',
+    text: 'Each page declares its language on the html element, and Chinese-language editions are marked with their language.',
+  },
+]
+
+const limitations = [
+  {
+    title: 'Scripting-dependent controls',
+    text: 'Site search, the narrow-screen navigation menu, and the light/dark theme switch require JavaScript. With scripts disabled, every page remains readable and its links work, but those controls are unavailable.',
+  },
+  {
+    title: 'Legacy news archive',
+    text: 'News articles from 2012–2023 were imported from the retired site. They inherit the accessible templates, navigation, and landmarks, but their article bodies have not all been individually reviewed to WCAG 2.2 AA.',
+  },
+  {
+    title: 'Linked external sites',
+    text: 'Third-party websites and documents linked from this site are outside our control.',
+  },
+]
+---
+<BaseLayout title="Accessibility" description="Ribose's accessibility statement for www.ribose.com — our WCAG 2.2 AA conformance target, measures, known limitations, and feedback contact." path="/accessibility" jsonLd={jsonLd}>
+  <PageHero eyebrow="Accessibility" title="Accessibility statement" lede="Ribose is committed to making www.ribose.com usable by everyone, including people with disabilities. This statement explains the standard we work to, the measures in place, and how to tell us about a barrier." />
+
+  <article class="mx-auto max-w-3xl space-y-12 px-4 pb-16 sm:px-6">
+    <section aria-labelledby="scope-heading">
+      <h2 id="scope-heading" class="eyebrow">Scope</h2>
+      <div class="prose-news mt-3">
+        <p>
+          This statement applies to <strong>www.ribose.com</strong>, the Ribose corporate website, including its
+          pages and the news articles published on this domain. It does not cover other websites that Ribose
+          operates or third-party sites linked from this site.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="conformance-heading">
+      <h2 id="conformance-heading" class="eyebrow">Conformance target</h2>
+      <div class="prose-news mt-3">
+        <p>
+          We design and test www.ribose.com against the
+          <a href="https://www.w3.org/TR/WCAG22/" rel="noopener">Web Content Accessibility Guidelines (WCAG) 2.2</a>
+          at Level AA.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="measures-heading">
+      <h2 id="measures-heading" class="eyebrow">What we do</h2>
+      <div class="prose-news mt-3">
+        <ul>
+          {measures.map((m) => (
+            <li><strong>{m.title}.</strong> {m.text}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="audit-heading">
+      <h2 id="audit-heading" class="eyebrow">Automated checks</h2>
+      <div class="prose-news mt-3">
+        <p>
+          The site ships an automated accessibility audit — <code>npm run audit:a11y</code> — that serves the built
+          site locally and runs axe-core through Playwright Chromium over the main templates in both light and dark
+          themes. The audit fails on serious or critical WCAG 2.2 A/AA violations. Automated testing cannot detect
+          every barrier, so it complements rather than replaces manual review.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="limitations-heading">
+      <h2 id="limitations-heading" class="eyebrow">Known limitations</h2>
+      <div class="prose-news mt-3">
+        <ul>
+          {limitations.map((l) => (
+            <li><strong>{l.title}.</strong> {l.text}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="feedback-heading">
+      <h2 id="feedback-heading" class="eyebrow">Feedback</h2>
+      <div class="prose-news mt-3">
+        <p>
+          If you encounter an accessibility barrier on www.ribose.com, or have a suggestion for improvement, email
+          <a href="mailto:info@ribose.com">info@ribose.com</a> with the page address and a description of the problem.
+          We will investigate and respond.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="date-heading">
+      <h2 id="date-heading" class="eyebrow">Statement date</h2>
+      <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">
+        This statement was prepared and last reviewed on <time datetime="2026-12-30">30 December 2026</time>.
+      </p>
+    </section>
+  </article>
+</BaseLayout>

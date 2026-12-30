@@ -89,7 +89,7 @@ const reset = () => { query.value = ''; domain.value = 'all' }
             <h3 class="text-lg font-semibold leading-tight group-hover:text-brand-700 dark:group-hover:text-brand-300">{{ s.name }}</h3>
           </div>
           <p class="mt-3 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-400">{{ s.tagline }}</p>
-          <p class="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-slate-500">
+          <p class="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
             <span class="rounded-full border border-line px-2.5 py-1 font-medium dark:border-slate-700">{{ s.domainName }}</span>
             <span>{{ s.softwares }} repositories</span>
             <span aria-hidden="true">·</span>

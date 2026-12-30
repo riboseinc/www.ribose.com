@@ -1,0 +1,107 @@
+---
+import CaseStudyPage from '../../components/CaseStudyPage.astro'
+
+const facts = [
+  { label: 'Client', value: 'BIPM — International Bureau of Weights and Measures' },
+  { label: 'Work', value: 'Machine-readable CGPM and CIPM outcomes; semantic SI Brochure' },
+  { label: 'Built with', value: 'Metanorma collections' },
+  { label: 'Status', value: 'Published in bilingual, French, and English editions' },
+]
+
+const links = [
+  {
+    href: '/news/2022-07-11-metanorma-metanorma-collection-si-brochure',
+    label: 'Introducing the Metanorma collection, through the SI Brochure',
+    desc: 'Metanorma News — how the SI Brochure is composed and published as a collection',
+  },
+  {
+    href: '/news/2021-08-26-metanorma-pdf-accessibility-for-math-formulas',
+    label: 'Making math accessible in Metanorma PDFs',
+    desc: 'Metanorma News — the SI Brochure’s PDF/UA and accessible-math techniques',
+  },
+  {
+    href: '/platforms/metanorma',
+    label: 'Metanorma platform',
+    desc: 'Author once, publish in any standards flavor',
+  },
+  {
+    href: '/technologies/metanorma',
+    label: 'Metanorma suite',
+    desc: 'Includes bipm-data-outcomes — machine-readable BIPM outcomes',
+  },
+  {
+    href: 'https://www.bipm.org/en/publications/si-brochure',
+    label: 'The SI Brochure at bipm.org',
+    desc: 'BIPM’s publication page',
+    external: true,
+  },
+  {
+    href: '/customers',
+    label: 'Customers',
+    desc: 'BIPM and the other organizations we work for',
+  },
+]
+---
+<CaseStudyPage
+  slug="bipm-si-brochure"
+  client="BIPM"
+  title="Machine-readable BIPM outcomes"
+  lede="CGPM and CIPM resolutions as structured, citable data — the semantic edition of the SI Brochure."
+  facts={facts}
+>
+  <section aria-labelledby="need-heading">
+    <h2 id="need-heading" class="eyebrow">What the client needed</h2>
+    <div class="prose-news mt-3">
+      <p>
+        The Metanorma team has been tasked by BIPM to develop a machine-readable form of the BIPM
+        SI Brochure — the authoritative document detailing the International System of Units (SI).
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="built-heading">
+    <h2 id="built-heading" class="eyebrow">What Ribose built and operates</h2>
+    <div class="prose-news mt-3">
+      <p>
+        CGPM and CIPM resolutions as structured, citable data — the semantic edition of the SI
+        Brochure.
+      </p>
+      <p>
+        The SI Brochure is structured as a Metanorma collection: the main content, CGPM and CIPM
+        outcomes in both French and English, all cross-linked, together with over 20 mise en
+        pratique documents, each of which can be individually published. It is published in a
+        French-English bilingual version, a French version, and an English version.
+      </p>
+      <p>
+        The publication uses advanced PDF accessibility techniques, including PDF/UA features and
+        math formulas accessible in non-Adobe PDF viewers. The Metanorma suite lists
+        <strong>bipm-data-outcomes</strong> for machine-readable BIPM outcomes.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="status-heading">
+    <h2 id="status-heading" class="eyebrow">Status</h2>
+    <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">
+      Published as a Metanorma collection in bilingual, French, and English editions; see the
+      coverage below.
+    </p>
+  </section>
+
+  <section aria-labelledby="links-heading">
+    <h2 id="links-heading" class="eyebrow">Links and coverage</h2>
+    <ul class="mt-4 divide-y divide-line border-y border-line dark:divide-slate-800 dark:border-slate-800">
+      {links.map((l) => (
+        <li>
+          <a href={l.href} class="group flex items-baseline justify-between gap-4 py-3.5 no-underline" rel={'external' in l && l.external ? 'noopener' : undefined}>
+            <span>
+              <span class="font-semibold text-ink group-hover:text-brand-700 dark:text-slate-100 dark:group-hover:text-brand-300">{l.label}</span>
+              <span class="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">{l.desc}</span>
+            </span>
+            <svg class="h-4 w-4 shrink-0 text-slate-400 transition group-hover:text-brand-600 dark:text-slate-500 dark:group-hover:text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</CaseStudyPage>

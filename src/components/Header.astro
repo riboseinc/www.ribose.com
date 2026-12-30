@@ -37,10 +37,10 @@ const onNews = current.startsWith('/news')
           </div>
         </div>
       )}
-      <button type="button" data-search-toggle class="group flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-500 transition hover:border-slate-300 hover:text-ink dark:border-slate-800 dark:bg-ink-2 dark:text-slate-400 dark:hover:border-slate-600 dark:hover:text-white" aria-label="Search" data-pagefind-ignore>
+      <button type="button" data-search-toggle class="group flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-500 transition hover:border-slate-300 hover:text-ink dark:border-slate-800 dark:bg-ink-2 dark:text-slate-400 dark:hover:border-slate-600 dark:hover:text-white" aria-keyshortcuts="Meta+K Control+K" data-pagefind-ignore>
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-        <span class="hidden sm:inline">Search</span>
-        <kbd class="kbd ml-1 hidden lg:inline">⌘K</kbd>
+        <span class="sr-only sm:not-sr-only">Search</span>
+        <kbd class="kbd ml-1 hidden lg:inline" aria-hidden="true">⌘K</kbd>
       </button>
       <button id="theme-toggle" type="button" class="icon-btn border border-slate-200 dark:border-slate-800" aria-label="Toggle dark mode" aria-pressed="false">
         <svg class="h-[18px] w-[18px] dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>

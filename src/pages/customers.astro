@@ -21,14 +21,19 @@ const tabs = [
 ]
 ---
 <BaseLayout title="Customers" description="The standards bodies, government agencies, and enterprises that rely on Ribose technology." path="/customers">
-  <PageHero eyebrow="Customers" title="The organizations we work for" lede="The standards bodies, government agencies, and enterprises that rely on Ribose technology." />
+  <PageHero eyebrow="Customers" title="The organizations we work for" lede="The standards bodies, government agencies, and enterprises that rely on Ribose technology.">
+    <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-slate-400">
+      See <a href="/work" class="font-semibold text-brand-700 no-underline hover:underline dark:text-brand-400">case studies</a>
+      of the services and registers we build and operate.
+    </p>
+  </PageHero>
 
   <section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6" aria-labelledby="customers-heading">
     <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter customers">
       {tabs.map((tab) => (
         <button type="button" class="news-filter-chip" data-customer-filter={tab.id} aria-pressed={tab.id === 'all' ? 'true' : 'false'}>
           {tab.label}
-          <span class="text-[10px] tabular-nums opacity-60">{tab.count}</span>
+          <span class="text-[10px] tabular-nums">{tab.count}</span>
         </button>
       ))}
     </div>
