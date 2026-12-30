@@ -1,7 +1,8 @@
 ---
 // The link back to a republished article's original location on its origin
 // site. `line` is the quiet source line under the article title; `card` is
-// the end-of-article call to action (and carries the byline).
+// the end-of-article call to action. The byline lives in the article
+// header (ArticleShell), not here.
 import { productMarkFor } from '../lib/identity'
 import type { OriginalSource } from '../lib/origin'
 import BrandMark from './BrandMark.astro'
@@ -9,10 +10,9 @@ import BrandMark from './BrandMark.astro'
 interface Props {
   source: OriginalSource
   variant?: 'line' | 'card'
-  authors?: { name: string }[]
 }
 
-const { source, variant = 'line', authors = [] } = Astro.props
+const { source, variant = 'line' } = Astro.props
 const mark = productMarkFor(source.name)
 ---
 
@@ -47,11 +47,6 @@ const mark = productMarkFor(source.name)
       <span class="mt-1 block font-semibold leading-snug text-ink dark:text-slate-100">
         This article was originally published on {source.name}.
       </span>
-      {authors.length > 0 && (
-        <span class="mt-0.5 block text-sm text-slate-600 dark:text-slate-400">
-          By {authors.map((a) => a.name).join(', ')}
-        </span>
-      )}
       <span class="mt-4 inline-block rounded-xl border border-brand-300 bg-white px-4 py-2 text-sm font-semibold text-brand-700 transition group-hover:border-brand-500 dark:border-slate-600 dark:bg-ink dark:text-brand-400 dark:group-hover:border-slate-400">
         Read the original on {source.host}<span aria-hidden="true" class="ml-1 inline-block transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
       </span>

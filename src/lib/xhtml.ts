@@ -18,7 +18,8 @@ const VOID = new Set([
 const RAW_SKIP = new Set(['script', 'style'])
 
 // HTML5 elements plus the inline SVG / MathML elements Asciidoctor emits.
-const ELEMENTS = new Set([
+// Shared with the Markdown converter so both agree on what is markup.
+export const ELEMENTS = new Set([
   'a', 'abbr', 'address', 'article', 'aside', 'b', 'bdi', 'bdo', 'blockquote', 'br',
   'caption', 'cite', 'code', 'col', 'colgroup', 'dd', 'del', 'details', 'dfn', 'div',
   'dl', 'dt', 'em', 'figcaption', 'figure', 'footer', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',

@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/Base.astro'
 import PageHero from '../../components/PageHero.astro'
 import { awards } from '../../lib/collections'
+import { breadcrumbJsonLd } from '../../lib/seo'
 
 const Asciidoctor = (await import('asciidoctor')).default
 const asciidoctor = Asciidoctor()
@@ -19,8 +20,13 @@ const docs = awards()
     html: asciidoctor.convert(doc.body.trim(), { safe: 'safe' }) as string,
   }))
   .sort((a, b) => b.year - a.year)
+
+const jsonLd = [breadcrumbJsonLd([
+  { name: 'Company', path: '/company' },
+  { name: 'Awards', path: '/company/awards' },
+])]
 ---
-<BaseLayout title="Awards" description="Recognition received by Ribose." path="/company/awards">
+<BaseLayout title="Awards" description="Recognition received by Ribose." path="/company/awards" jsonLd={jsonLd}>
   <PageHero eyebrow="Company" title="Awards" crumbs={[{ href: '/company', label: 'Company' }, { label: 'Awards' }]}>
     <div class="mt-8 space-y-4">
       {docs.map((doc) => (

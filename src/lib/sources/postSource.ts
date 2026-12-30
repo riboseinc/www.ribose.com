@@ -18,7 +18,7 @@ export const postSource: NewsSource = {
       subheadline: p.excerpt,
       bodyHtml: cachedConvert(adoc, 'posts', p.bodyAdoc, { doctype: 'book' }),
       bodyAdoc: p.bodyAdoc,
-      authors: [],
+      authors: p.authors,
       origin: 'ribose.com',
       canonical: `${SITE}/news/${p.lang === 'en' ? '' : `${p.lang}/`}${p.slug}`,
       lang: p.lang,

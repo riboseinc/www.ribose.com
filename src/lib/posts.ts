@@ -9,6 +9,7 @@ export interface Post {
   lang: 'en' | 'zh-hant' | 'zh-hans'
   archived?: boolean      // collaboration-platform era post (2012–2023)
   excerpt?: string
+  authors: { name: string }[]
   categories: string[]
   bodyAdoc: string
 }
@@ -23,6 +24,17 @@ const zhHansFiles = import.meta.glob('../content/posts-zh-hans/*.adoc', {
   query: '?raw', import: 'default', eager: true,
 }) as Record<string, string>
 
+// Jekyll posts carry `author: { name, email }` (or a bare name). Only the
+// display name is data the hub publishes — emails stay out of the output.
+const postAuthors = (author: unknown): { name: string }[] => {
+  const name = typeof author === 'string'
+    ? author.trim()
+    : typeof (author as { name?: unknown } | undefined)?.name === 'string'
+      ? String((author as { name: string }).name).trim()
+      : ''
+  return name ? [{ name }] : []
+}
+
 function parsePost(doc: { id: string; frontmatter: Record<string, any>; body: string }, lang: 'en' | 'zh-hant' | 'zh-hans'): Post {
   const fm = doc.frontmatter
   const body = doc.body
@@ -36,6 +48,7 @@ function parsePost(doc: { id: string; frontmatter: Record<string, any>; body: st
     lang,
     archived: fm.archived === true,
     excerpt: fm.excerpt as string | undefined,
+    authors: postAuthors(fm.author),
     categories: (fm.categories as string[]) ?? [],
     bodyAdoc: body,
   }

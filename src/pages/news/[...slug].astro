@@ -8,6 +8,8 @@ import type { ProvenanceRecord } from '../../lib/provenance'
 import { newsArticleJsonLd, breadcrumbJsonLd } from '../../lib/seo'
 import { originalSource } from '../../lib/origin'
 import { originHref, originLabel } from '../../lib/originHubs'
+import { storyEditions, hreflangAlternates } from '../../lib/editions'
+import { relatedStories } from '../../lib/related'
 
 export async function getStaticPaths() {
   const all = await allArticles()
@@ -20,8 +22,14 @@ const kind = articleKind(article)
 const isZh = article.lang === 'zh-hant'
 const source = originalSource(article)
 
+const all = await allArticles()
+
+// language editions of the same story (self included), and their hreflang links
+const editions = storyEditions(article, all)
+const alternates = hreflangAlternates(editions)
+
 // prev/next within the same stream (news vs archive), newest first
-const sameStream = (await allArticles()).filter((a) =>
+const sameStream = all.filter((a) =>
   isZh ? a.lang === 'zh-hant' : articleKind(a) === kind,
 )
 const i = sameStream.findIndex((a) => a.urn === article.urn)
@@ -31,13 +39,24 @@ const next = older && Date.parse(article.date) - Date.parse(older.date) < 365 * 
   ? older
   : undefined
 
+// more from the same origin (ribose.com articles get the latest other news)
+const related = relatedStories(article, all)
+
 const jsonLd = [
   breadcrumbJsonLd([
     { name: 'News', path: '/news' },
     { name: originLabel(article.origin), path: originHref(article.origin) },
     { name: article.title, path: canonicalPath },
   ]),
-  newsArticleJsonLd({ headline: article.title, canonical: article.canonical, published: article.date, language: article.lang }),
+  newsArticleJsonLd({
+    headline: article.title,
+    canonical: article.canonical,
+    published: article.date,
+    language: article.lang,
+    authors: article.authors,
+    isBasedOn: source?.href,
+    articleSection: originLabel(article.origin),
+  }),
 ]
 ---
 <BaseLayout
@@ -49,6 +68,8 @@ const jsonLd = [
   jsonLd={jsonLd}
   canonicalHref={source ? article.canonical : undefined}
   lang={article.lang}
+  alternates={alternates}
+  markdownHref={`${article.href}.md`}
 >
   <ArticleShell
     crumbs={[{ href: '/news', label: 'News' }, { href: originHref(article.origin), label: originLabel(article.origin) }]}
@@ -68,6 +89,8 @@ const jsonLd = [
     share={{ url: article.canonical, title: article.title }}
     source={source ?? undefined}
     authors={article.authors}
+    editions={editions}
+    related={related}
   >
     <ArticleProvenance provenance={(article as { provenance?: ProvenanceRecord }).provenance} />
   </ArticleShell>

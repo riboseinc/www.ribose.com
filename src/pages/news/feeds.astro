@@ -6,6 +6,12 @@ import PageHero from '../../components/PageHero.astro'
 import { indexArticles } from '../../lib/newsIndex'
 import { originGroups, originHref, originFeedHref } from '../../lib/originHubs'
 import { networkSites, type NetworkSite } from '../../lib/networkSites'
+import { breadcrumbJsonLd } from '../../lib/seo'
+
+const jsonLd = [breadcrumbJsonLd([
+  { name: 'News', path: '/news' },
+  { name: 'Feeds', path: '/news/feeds' },
+])]
 
 const groups = originGroups(await indexArticles()).sort((a, b) => a.label.localeCompare(b.label))
 const spokeFeeds = networkSites().filter((site): site is NetworkSite & { newsml: string } => Boolean(site.newsml))
@@ -37,7 +43,7 @@ const hubFeeds = [
   },
 ]
 ---
-<BaseLayout title="News feeds" description="Every feed format the Ribose newsroom publishes: Atom, ninjs JSON, NewsML-G2, per-origin Atom feeds and OPML." path="/news/feeds">
+<BaseLayout title="News feeds" description="Every feed format the Ribose newsroom publishes: Atom, ninjs JSON, NewsML-G2, per-origin Atom feeds and OPML." path="/news/feeds" jsonLd={jsonLd}>
   <PageHero
     eyebrow="Newsroom · Feeds"
     title="News feeds"

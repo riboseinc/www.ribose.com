@@ -12,8 +12,13 @@ interface Props {
   jsonLd?: unknown[]; canonicalHref?: string; lang?: Locale
   /** additional Atom feed for autodiscovery (e.g. a per-origin feed) */
   feedAlternate?: { href: string; title: string }
+  /** hreflang alternates for translated stories (each edition + x-default);
+   *  when absent the head keeps its lone x-default link */
+  alternates?: { hreflang: string; href: string }[]
+  /** Markdown rendition of this page (rel="alternate" type="text/markdown") */
+  markdownHref?: string
 }
-const { title, description, path = '/', type = 'website', publishedTime, jsonLd = [], canonicalHref, lang = 'en' as Locale, feedAlternate } = Astro.props
+const { title, description, path = '/', type = 'website', publishedTime, jsonLd = [], canonicalHref, lang = 'en' as Locale, feedAlternate, alternates, markdownHref } = Astro.props
 const canonical = canonicalHref ?? new URL(path, Astro.site).href
 const orgJsonLd = (await import('../lib/seo')).organizationJsonLd()
 ---
@@ -48,9 +53,12 @@ const orgJsonLd = (await import('../lib/seo')).organizationJsonLd()
     <link rel="preload" href="/fonts/source-sans-3-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#fcfcfa" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
-    <link rel="alternate" hreflang="x-default" href={canonical} />
+    {alternates && alternates.length > 0
+      ? alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)
+      : <link rel="alternate" hreflang="x-default" href={canonical} />}
     <link rel="alternate" type="application/rss+xml" title="Ribose News" href="/news/feed.xml" />
     {feedAlternate && <link rel="alternate" type="application/atom+xml" title={feedAlternate.title} href={feedAlternate.href} />}
+    {markdownHref && <link rel="alternate" type="text/markdown" href={markdownHref} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
