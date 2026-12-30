@@ -355,8 +355,14 @@ page.on('requestfailed', (req) => {
     const match = line.match(/^([A-Za-z-]+):\s*(.+)$/)
     if (match) (fields[match[1]] ??= []).push(match[2])
   }
-  check(fields.Contact?.includes('mailto:security.reports@ribose.com'), 'security.txt Contact mailto')
-  check(fields.Contact?.includes('https://www.ribose.com/security'), 'security.txt Contact web')
+  check(
+    fields.Contact?.some((value) => value === 'mailto:security.reports@ribose.com'),
+    'security.txt Contact mailto',
+  )
+  check(
+    fields.Contact?.some((value) => value === 'https://www.ribose.com/security'),
+    'security.txt Contact web',
+  )
   check(fields.Policy?.[0] === 'https://www.ribose.com/security', 'security.txt Policy')
   check(
     fields.Canonical?.[0] === 'https://www.ribose.com/.well-known/security.txt',
