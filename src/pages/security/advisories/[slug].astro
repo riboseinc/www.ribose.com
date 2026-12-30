@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/Base.astro'
 import ArticleShell from '../../../components/ArticleShell.astro'
-import { advisories, type Advisory } from '../../../lib/advisories'
+import { advisories, csafHref, type Advisory } from '../../../lib/advisories'
 import { breadcrumbJsonLd } from '../../../lib/seo'
 
 const Asciidoctor = (await import('asciidoctor')).default
@@ -13,13 +13,29 @@ export function getStaticPaths() {
 
 const { advisory } = Astro.props as { advisory: Advisory }
 const html = asciidoctor.convert(advisory.bodyAdoc, { safe: 'safe', doctype: 'book' }) as string
+const meta = advisory.id + (advisory.cveIds.length ? ` · ${advisory.cveIds.join(', ')}` : '')
 ---
 <BaseLayout title={advisory.title} description={advisory.excerpt ?? advisory.title} path={`/security/advisories/${advisory.slug}`} type="article" publishedTime={advisory.date} jsonLd={[breadcrumbJsonLd([{ name: 'Security', path: '/security' }, { name: 'Advisories', path: '/security/advisories' }, { name: advisory.title, path: `/security/advisories/${advisory.slug}` }])]}>
   <ArticleShell
     crumbs={[{ href: '/security', label: 'Security' }, { href: '/security/advisories', label: 'Advisories' }]}
     title={advisory.title.replace(/^[^:]+:\s*/, '')}
-    meta={advisory.id + (advisory.cveId ? ` · ${advisory.cveId}` : '')}
+    meta={meta}
     date={advisory.date}
     bodyHtml={html}
-  />
+  >
+    <section class="mt-10 max-w-2xl border-t border-line pt-6 dark:border-slate-800" aria-labelledby="machine-readable-heading">
+      <p class="eyebrow" id="machine-readable-heading">Machine-readable</p>
+      <ul class="mt-3 space-y-1.5 text-sm">
+        <li><a href={csafHref(advisory)}>CSAF 2.0 advisory ({advisory.id})</a></li>
+        {advisory.cveIds.map((cve) => (
+          <li><a href={`/cves/${cve}.json`}>{cve} — CVE JSON 5.0 record</a></li>
+        ))}
+      </ul>
+      <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">
+        Feed: <a href="/.well-known/csaf/provider-metadata.json">CSAF provider metadata</a> ·
+        <a href="/.well-known/csaf/feed-tlp-white.json">ROLIE feed</a> ·
+        <a href="/.well-known/security.txt">security.txt</a>
+      </p>
+    </section>
+  </ArticleShell>
 </BaseLayout>
