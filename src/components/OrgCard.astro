@@ -17,6 +17,15 @@ interface Props {
 
 const { mark, name, fullName, href, legacy = false, group } = Astro.props
 const label = fullName ?? name
+// Without a logo the card's wordmark is the name itself, so the label below
+// is only rendered when it adds something (a full name); showing the name
+// twice is both redundant and a WCAG 2.5.3 (Label in Name) mismatch.
+const showLabel = Boolean(mark || fullName)
+// The link's accessible name must contain the visible text of the card —
+// the wordmark (no logo), the label, and the legacy tag.
+const visibleText = [!mark ? name : '', showLabel ? label : '', legacy ? 'legacy' : '']
+  .filter(Boolean)
+  .join(' ')
 const imgClass = mark?.treatment === 'large'
   ? 'h-14 w-auto max-w-[10.5rem] object-contain object-left'
   : 'h-10 w-auto max-w-[9rem] object-contain object-left'
@@ -24,7 +33,7 @@ const Tag = href ? 'a' : 'div'
 ---
 <Tag
   class:list={['card reveal group relative flex min-h-32 flex-col justify-between p-5', href && 'no-underline']}
-  {...(href ? { href, 'aria-label': `${label} — their website` } : {})}
+  {...(href ? { href, 'aria-label': `${visibleText} — their website` } : {})}
   data-group={group}
 >
   {href && (
@@ -35,8 +44,8 @@ const Tag = href ? 'a' : 'div'
       ? <BrandMark mark={mark} name={name} decorative imgClass={imgClass} />
       : <span class="text-[15px] font-bold leading-snug tracking-tight text-slate-700 dark:text-slate-200">{name}</span>}
   </div>
-  <div class="mt-3">
-    <p class="text-[13px] font-medium leading-snug text-slate-600 dark:text-slate-300">{label}</p>
-    {legacy && <span class="mt-1.5 inline-block rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:bg-slate-800 dark:text-slate-400">legacy</span>}
+  <div class={showLabel ? 'mt-3' : 'mt-3 empty:hidden'}>
+    {showLabel && <p class="text-[13px] font-medium leading-snug text-slate-600 dark:text-slate-300">{label}</p>}
+    {legacy && <span class="mt-1.5 inline-block rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-600 dark:bg-slate-800 dark:text-slate-400">legacy</span>}
   </div>
 </Tag>

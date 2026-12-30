@@ -11,9 +11,9 @@ const zh = posts.filter((p) => p.lang === 'zh-hans').sort((a, b) => b.date.local
     <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {zh.map((p) => (
         <a href={`/news/zh-hans/${p.slug}`} class:list={['card group flex flex-col p-5', p.archived && 'hidden']} data-archived={p.archived ? 'true' : undefined}>
-          <time class="text-xs text-slate-500 dark:text-slate-500">{p.date}</time>
+          <time class="text-xs text-slate-500 dark:text-slate-400">{p.date}</time>
           <h3 class="mt-2.5 font-semibold leading-snug group-hover:text-brand-700 dark:group-hover:text-brand-300" lang="zh-hans">{p.title}</h3>
-          {p.archived && <span class="mt-2 w-fit rounded-full border border-line px-2 py-0.5 text-xs text-slate-400 dark:border-slate-700 dark:text-slate-500">archive</span>}
+          {p.archived && <span class="mt-2 w-fit rounded-full border border-line px-2 py-0.5 text-xs text-slate-600 dark:border-slate-700 dark:text-slate-400">archive</span>}
         </a>
       ))}
     </div>

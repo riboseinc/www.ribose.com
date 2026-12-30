@@ -7,17 +7,18 @@ import { suiteMark } from '../lib/identity'
 import { platforms, suitesByDomain, domains } from '../lib/registry'
 import { newsStreamArticles } from '../lib/newsIndex'
 import { audiences } from '../lib/collections'
+import { caseStudies, caseStudyHref } from '../lib/work'
 import { t } from '../lib/i18n'
 const byDomain = suitesByDomain()
 const latest = (await newsStreamArticles()).slice(0, 3)
   .map((a) => ({ href: a.href, date: a.date, title: a.title, origin: a.origin }))
 
-const work = [
-  { client: 'IETF', title: 'The IETF BibXML service', what: 'Bibliographic infrastructure behind RFC and Internet-Draft authoring, operated in production.' },
-  { client: 'ISO', title: 'Registration Authority & Registration Agency', what: 'Ribose operates the ISO Geodetic Register (ISO 19127 — geodetic codes, coordinate reference systems and transformations) and maintains the ISO 24229 registry of written language conversion systems.' },
-  { client: 'BIPM', title: 'Machine-readable BIPM outcomes', what: 'CGPM and CIPM resolutions as structured, citable data — the semantic edition of the SI Brochure.' },
-  { client: 'ISO/TC 211', title: 'Geolexica terminology portals', what: 'The Multi-Lingual Glossary of Terms for ISO/TC 211 and terminology sites for standards committees.' },
-]
+const work = caseStudies.map((study) => ({
+  client: study.client,
+  title: study.title,
+  what: study.summary,
+  href: caseStudyHref(study.slug),
+}))
 ---
 <BaseLayout title="Ribose" description="Ribose builds the digital infrastructure of the standards world — modernizing how standards bodies author, publish, and govern, with open-source platforms used worldwide." path="/">
   <section class="relative overflow-hidden bg-paper text-ink transition-colors duration-300 dark:bg-ink dark:text-white">
@@ -111,15 +112,19 @@ const work = [
           <p class="eyebrow reveal">Selected work</p>
           <h2 id="work-heading" class="h-display reveal mt-2 text-3xl font-bold sm:text-4xl">In production, worldwide</h2>
         </div>
-        <a href="/customers" class="reveal text-sm font-semibold text-brand-700 no-underline hover:underline dark:text-brand-400">All customers →</a>
+        <div class="reveal flex flex-wrap items-center gap-4 text-sm font-semibold">
+          <a href="/work" class="text-brand-700 no-underline hover:underline dark:text-brand-400">Case studies →</a>
+          <a href="/customers" class="text-brand-700 no-underline hover:underline dark:text-brand-400">All customers →</a>
+        </div>
       </div>
       <div class="mt-8 grid gap-4 sm:grid-cols-2">
         {work.map((item, i) => (
-          <article class="card reveal p-6" style={`--reveal-delay: ${i * 60}ms`}>
+          <a href={item.href} class="card reveal group block p-6 no-underline" style={`--reveal-delay: ${i * 60}ms`}>
             <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-700 dark:text-brand-400">{item.client}</p>
-            <h3 class="mt-2 text-lg font-semibold leading-snug">{item.title}</h3>
+            <h3 class="mt-2 text-lg font-semibold leading-snug group-hover:text-brand-700 dark:group-hover:text-brand-300">{item.title}</h3>
             <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">{item.what}</p>
-          </article>
+            <span class="mt-4 inline-block text-sm font-semibold text-brand-700 dark:text-brand-400">Read the case study <span class="read-arrow" aria-hidden="true">→</span></span>
+          </a>
         ))}
       </div>
     </div>
@@ -133,7 +138,7 @@ const work = [
         <a href={`/technologies?domain=${domain.id}`} class="card reveal block p-5">
           <div class="flex items-baseline justify-between gap-2">
             <h3 class="font-semibold">{domain.name}</h3>
-            <span class="shrink-0 text-xs font-medium text-slate-500 dark:text-slate-500">{(byDomain.get(domain.id) ?? []).length}</span>
+            <span class="shrink-0 text-xs font-medium text-slate-500 dark:text-slate-400">{(byDomain.get(domain.id) ?? []).length}</span>
           </div>
           <p class="mt-1.5 text-sm leading-6 text-slate-600 dark:text-slate-400">{domain.description}</p>
         </a>
@@ -154,8 +159,8 @@ const work = [
         <div class="reveal">
           <a href={item.href} class="card group flex h-full flex-col p-5">
             <div class="flex items-baseline justify-between gap-2">
-              <time class="text-xs text-slate-500 dark:text-slate-500">{item.date}</time>
-              <span class="text-xs text-slate-400 dark:text-slate-500">{item.origin}</span>
+              <time class="text-xs text-slate-500 dark:text-slate-400">{item.date}</time>
+              <span class="text-xs text-slate-500 dark:text-slate-400">{item.origin}</span>
             </div>
             <h3 class="mt-2.5 font-semibold leading-snug group-hover:text-brand-700 dark:group-hover:text-brand-300">{item.title}</h3>
             <span class="mt-4 text-sm font-medium text-brand-700 no-underline group-hover:underline dark:text-brand-400">Read <span class="read-arrow" aria-hidden="true">→</span></span>

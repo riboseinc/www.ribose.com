@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/Base.astro'
+import PageHero from '../../components/PageHero.astro'
+import { caseStudies, caseStudyHref } from '../../lib/work'
+import { breadcrumbJsonLd } from '../../lib/seo'
+
+const jsonLd = [breadcrumbJsonLd([{ name: 'Work', path: '/work' }])]
+---
+<BaseLayout title="Case studies" description="Selected work: the services and registers Ribose builds and operates for the standards world." path="/work" jsonLd={jsonLd}>
+  <PageHero eyebrow="Work" title="Case studies" lede="Selected work: the services and registers Ribose builds and operates for the standards world." />
+
+  <section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6" aria-labelledby="work-list-heading">
+    <h2 id="work-list-heading" class="sr-only">Case studies</h2>
+    <div class="grid gap-4 sm:grid-cols-2">
+      {caseStudies.map((study) => (
+        <a href={caseStudyHref(study.slug)} class="card group block p-6 no-underline">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-700 dark:text-brand-400">{study.client}</p>
+          <h3 class="mt-2 text-lg font-semibold leading-snug group-hover:text-brand-700 dark:group-hover:text-brand-300">{study.title}</h3>
+          <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">{study.summary}</p>
+          <span class="mt-4 inline-block text-sm font-semibold text-brand-700 dark:text-brand-400">Read the case study <span class="read-arrow" aria-hidden="true">→</span></span>
+        </a>
+      ))}
+    </div>
+    <p class="mt-8 max-w-3xl text-sm leading-6 text-slate-600 dark:text-slate-400">
+      For ISO, Ribose acts as Registration Authority and Registration Agency — operating the ISO Geodetic Register (ISO 19127)
+      and maintaining the ISO 24229 registry. The <a href="/customers" class="font-semibold text-brand-700 no-underline hover:underline dark:text-brand-400">customers page</a>
+      lists the organizations we work for.
+    </p>
+  </section>
+</BaseLayout>

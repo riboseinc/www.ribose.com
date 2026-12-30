@@ -1,0 +1,90 @@
+---
+import CaseStudyPage from '../../components/CaseStudyPage.astro'
+
+const facts = [
+  { label: 'Client', value: 'ISO' },
+  { label: 'Registry', value: 'ISO 24229 Registry' },
+  { label: 'Standard', value: 'ISO 24229' },
+  { label: 'Status', value: 'Maintained by Ribose' },
+]
+
+const links = [
+  {
+    href: 'https://www.iso24229.org/',
+    label: 'iso24229.org',
+    desc: 'The ISO 24229 Registry — “the official register of written-language conversion systems, designated by ISO under ISO 24229”',
+    external: true,
+  },
+  {
+    href: '/news/2019-09-23-ribose-wins-two-gold-and-one-silver-stevie-awards-at-2019-international-business-awards',
+    label: 'Ribose recognised for its leadership in creating standards for transcription system codes (ISO 24229)',
+    desc: 'Ribose News, 2019',
+  },
+  {
+    href: '/community',
+    label: 'Community work',
+    desc: 'The ISO 24229 Registry and the other open registries Ribose supports',
+  },
+  {
+    href: '/work/iso-geodetic-register',
+    label: 'ISO Geodetic Register',
+    desc: 'Ribose’s other ISO registry role',
+  },
+]
+---
+<CaseStudyPage
+  slug="iso-24229"
+  client="ISO"
+  title="ISO 24229 registry"
+  lede="The registry of written language conversion systems — maintained by Ribose."
+  description="Ribose maintains the ISO 24229 registry of written language conversion systems."
+  facts={facts}
+>
+  <section aria-labelledby="need-heading">
+    <h2 id="need-heading" class="eyebrow">What the client needed</h2>
+    <div class="prose-news mt-3">
+      <p>
+        A registry for ISO 24229, the standard for written language conversion systems. Ribose's
+        contribution has included leadership in creating standards for transcription system codes
+        (ISO 24229).
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="built-heading">
+    <h2 id="built-heading" class="eyebrow">What Ribose builds and operates</h2>
+    <div class="prose-news mt-3">
+      <p>
+        Ribose maintains the ISO 24229 registry of written language conversion systems. The
+        registry is published at <a href="https://www.iso24229.org/" rel="noopener">iso24229.org</a>,
+        which describes itself as the official register of written-language conversion systems
+        designated by ISO under ISO 24229.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="status-heading">
+    <h2 id="status-heading" class="eyebrow">Status</h2>
+    <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">
+      Maintained by Ribose and live at <a href="https://www.iso24229.org/" class="font-semibold text-brand-700 no-underline hover:underline dark:text-brand-400" rel="noopener">iso24229.org</a>.
+      The register is also listed on the <a href="/community" class="font-semibold text-brand-700 no-underline hover:underline dark:text-brand-400">community page</a>.
+    </p>
+  </section>
+
+  <section aria-labelledby="links-heading">
+    <h2 id="links-heading" class="eyebrow">Links and coverage</h2>
+    <ul class="mt-4 divide-y divide-line border-y border-line dark:divide-slate-800 dark:border-slate-800">
+      {links.map((l) => (
+        <li>
+          <a href={l.href} class="group flex items-baseline justify-between gap-4 py-3.5 no-underline" rel={'external' in l && l.external ? 'noopener' : undefined}>
+            <span>
+              <span class="font-semibold text-ink group-hover:text-brand-700 dark:text-slate-100 dark:group-hover:text-brand-300">{l.label}</span>
+              <span class="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">{l.desc}</span>
+            </span>
+            <svg class="h-4 w-4 shrink-0 text-slate-400 transition group-hover:text-brand-600 dark:text-slate-500 dark:group-hover:text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</CaseStudyPage>

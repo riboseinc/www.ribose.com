@@ -12,7 +12,8 @@
     "audit:conformance": "node scripts/network-conformance-audit.mjs",
     "check:dispatch-coverage": "node scripts/dispatch-coverage.mjs",
     "check:dispatch-latency": "node scripts/dispatch-latency.mjs",
-    "audit:news-quality": "node scripts/news-quality-check.mjs"
+    "audit:news-quality": "node scripts/news-quality-check.mjs",
+    "audit:a11y": "node scripts/a11y-audit.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
@@ -29,6 +30,7 @@
     "yaml": "^2.8.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "pagefind": "^1.4.0",
     "playwright": "^1.65.1",
     "vitest": "^4.1.11"
