@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { domains, domainById, platformById, platforms, stats, suiteById, suites } from './registry'
+import { activeSuites, domains, domainById, isSuiteActive, platformById, platforms, stats, suiteById, suites, suiteWebsite } from './registry'
 
 describe('registry (portfolio package)', () => {
   it('loads the full catalog', () => {
@@ -31,5 +31,19 @@ describe('registry (portfolio package)', () => {
         expect(platformById(p), `suite ${s.id} → powers ${p}`).toBeDefined()
       }
     }
+  })
+
+  it('treats a suite as active only when it and its domain are current', () => {
+    expect(isSuiteActive(suiteById('metanorma')!)).toBe(true)
+    expect(isSuiteActive(suiteById('cryptode')!)).toBe(false)
+    expect(isSuiteActive(suiteById('ribose-platform')!)).toBe(false)
+    expect(activeSuites().map((s) => s.id)).not.toContain('cryptode')
+    expect(activeSuites().map((s) => s.id)).not.toContain('ribose-platform')
+  })
+
+  it('exposes only real suite websites (placeholders are dropped)', () => {
+    expect(suiteWebsite(suiteById('metanorma')!)).toBe('https://www.metanorma.org')
+    expect(suiteWebsite(suiteById('arrolio')!)).toBeUndefined()
+    expect(suiteWebsite({ ...suiteById('metanorma')!, site: undefined })).toBeUndefined()
   })
 })
