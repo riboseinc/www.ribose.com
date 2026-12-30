@@ -142,5 +142,10 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss(), pagefindDevProxy()],
+    // Keep every Astro-compiled <script> as an external /_astro/*.js module.
+    // Inlined module scripts make ClientRouter insert a data: module probe,
+    // which the CSP in public/_headers (script-src 'self') blocks and logs as
+    // a violation on every client-side navigation.
+    build: { assetsInlineLimit: 0 },
   },
 })

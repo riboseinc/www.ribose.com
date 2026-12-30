@@ -1,0 +1,12 @@
+# Ribose security contact information (RFC 9116)
+# Human-readable policy: https://www.ribose.com/security
+
+Contact: mailto:security.reports@ribose.com
+Contact: https://www.ribose.com/security
+Expires: 2027-12-31T00:00:00.000Z
+Encryption: https://www.ribose.com/openpgp/23D663C894A197250E9E8A4F0530FAAB6619692940B83980EEED19112E4FF254-DD3A84BC33C9B26CC3AFF27A4F6DE2E5555289DC5140278558B54E1C4424B939.asc
+Acknowledgments: https://www.ribose.com/security/hall-of-fame
+Preferred-Languages: en
+Canonical: https://www.ribose.com/.well-known/security.txt
+Policy: https://www.ribose.com/security
+CSAF: https://www.ribose.com/.well-known/csaf/provider-metadata.json

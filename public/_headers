@@ -1,0 +1,22 @@
+# Cloudflare Pages response headers for https://www.ribose.com (issue #268).
+#
+# CSP notes:
+# - 'unsafe-inline' in script-src/style-src covers the theme bootstrap, the
+#   Astro ClientRouter payloads and the inline styles the site ships.
+# - 'wasm-unsafe-eval' is required by Pagefind's WebAssembly search runtime.
+# - img-src allows https: because news articles embed images hosted by the
+#   sibling network sites (metanorma.org, lutaml.org, …).
+# - HSTS deliberately omits includeSubDomains/preload: subdomains are not
+#   managed by this repository.
+
+/*
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000
+  Cross-Origin-Opener-Policy: same-origin
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

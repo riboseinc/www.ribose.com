@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/fix-redirect-stubs.mjs && pagefind --site dist",
+    "build": "astro build && node scripts/fix-redirect-stubs.mjs && node scripts/emit-csaf.mjs && pagefind --site dist",
     "preview": "astro preview",
     "test": "vitest run",
     "check:conformance": "node scripts/site-conformance-check.mjs --hub",
