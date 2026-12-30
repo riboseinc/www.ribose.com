@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/fix-redirect-stubs.mjs && node scripts/emit-csaf.mjs && pagefind --site dist",
+    "build": "astro build && node scripts/fix-redirect-stubs.mjs && node scripts/emit-csaf.mjs && node scripts/emit-og.mjs && pagefind --site dist",
     "preview": "astro preview",
     "test": "vitest run",
     "check:conformance": "node scripts/site-conformance-check.mjs --hub",
@@ -31,8 +31,10 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@resvg/resvg-js": "^2.6.2",
     "pagefind": "^1.4.0",
     "playwright": "^1.65.1",
+    "satori": "^0.67.2",
     "vitest": "^4.1.11"
   },
   "overrides": {
