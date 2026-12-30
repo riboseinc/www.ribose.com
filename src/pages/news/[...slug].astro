@@ -6,6 +6,7 @@ import { allArticles, articleKind } from '../../lib/newsIndex'
 import type { Article } from '../../lib/article'
 import type { ProvenanceRecord } from '../../lib/provenance'
 import { newsArticleJsonLd, breadcrumbJsonLd } from '../../lib/seo'
+import { originalSource } from '../../lib/origin'
 
 export async function getStaticPaths() {
   const all = await allArticles()
@@ -16,6 +17,7 @@ const { article } = Astro.props as { article: Article }
 const canonicalPath = article.href
 const kind = articleKind(article)
 const isZh = article.lang === 'zh-hant'
+const source = originalSource(article)
 
 // prev/next within the same stream (news vs archive), newest first
 const sameStream = (await allArticles()).filter((a) =>
@@ -40,7 +42,7 @@ const jsonLd = [
   type="article"
   publishedTime={article.date}
   jsonLd={jsonLd}
-  canonicalHref={article.origin !== 'ribose.com' ? article.canonical : undefined}
+  canonicalHref={source ? article.canonical : undefined}
   lang={article.lang}
 >
   <ArticleShell
@@ -59,15 +61,9 @@ const jsonLd = [
       next: next ? { href: next.href, title: next.title } : undefined,
     }}
     share={{ url: article.canonical, title: article.title }}
+    source={source ?? undefined}
+    authors={article.authors}
   >
     <ArticleProvenance provenance={(article as { provenance?: ProvenanceRecord }).provenance} />
-    {article.origin !== 'ribose.com' && (
-      <footer class="mt-10 max-w-2xl rounded-2xl border border-brand-200 bg-brand-50 p-5 text-sm dark:border-slate-700 dark:bg-ink-2">
-        <p>Published at <a href={article.canonical} class="font-semibold">{article.origin}</a></p>
-        {article.authors.length > 0 && (
-          <p class="mt-1 text-slate-600 dark:text-slate-400">By {article.authors.map((a) => a.name).join(', ')}</p>
-        )}
-      </footer>
-    )}
   </ArticleShell>
 </BaseLayout>
