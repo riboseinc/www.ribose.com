@@ -1,8 +1,10 @@
 ---
 // "Cite this article": links the machine-readable citation records generated
-// for every article — BibTeX (/news/<slug>.bib) and CSL-JSON
-// (/news/<slug>.csl.json) — the same records advertised in the page head.
+// for every article — Relaton XML / JSON / YAML (/news/<slug>.relaton.*),
+// BibTeX (/news/<slug>.bib) and CSL-JSON (/news/<slug>.csl.json) — the same
+// records advertised in the page head.
 import { bibtexHref, cslJsonHref } from '../lib/citations'
+import { relatonJsonHref, relatonXmlHref, relatonYamlHref } from '../lib/relaton'
 
 interface Props {
   href: string
@@ -10,6 +12,9 @@ interface Props {
 
 const { href } = Astro.props
 const exports = [
+  { label: 'Relaton XML', format: '.relaton.xml', href: relatonXmlHref({ href }) },
+  { label: 'Relaton JSON', format: '.relaton.json', href: relatonJsonHref({ href }) },
+  { label: 'Relaton YAML', format: '.relaton.yaml', href: relatonYamlHref({ href }) },
   { label: 'BibTeX', format: '.bib', href: bibtexHref({ href }) },
   { label: 'CSL-JSON', format: '.csl.json', href: cslJsonHref({ href }) },
 ]

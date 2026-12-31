@@ -8,6 +8,7 @@ import type { Article } from '../../lib/article'
 import type { ProvenanceRecord } from '../../lib/provenance'
 import { newsArticleJsonLd, breadcrumbJsonLd } from '../../lib/seo'
 import { citationMeta, citationLinks } from '../../lib/citations'
+import { relatonLinks } from '../../lib/relaton'
 import { originalSource } from '../../lib/origin'
 import { originHref, originLabel } from '../../lib/originHubs'
 import { storyEditions, hreflangAlternates } from '../../lib/editions'
@@ -73,7 +74,7 @@ const jsonLd = [
   alternates={alternates}
   markdownHref={`${article.href}.md`}
   citationMeta={citationMeta(article)}
-  citationLinks={citationLinks(article)}
+  citationLinks={[...relatonLinks(article), ...citationLinks(article)]}
 >
   <ArticleShell
     crumbs={[{ href: '/news', label: 'News' }, { href: originHref(article.origin), label: originLabel(article.origin) }]}
