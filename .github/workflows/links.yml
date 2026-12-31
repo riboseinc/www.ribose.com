@@ -31,7 +31,13 @@ jobs:
           restore-keys: wire-
 
       - run: npm install
+      # A link check must see the wire as it is now: the restored .wire-cache
+      # is only a fallback for fetch failures. The cache is saved only when a
+      # run succeeds, so a stale snapshot would otherwise pin a dead link in
+      # the build forever.
       - run: npm run build
+        env:
+          WIRE_REFRESH: '1'
 
       - name: Restore lychee cache
         uses: actions/cache@v4
