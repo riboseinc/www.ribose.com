@@ -45,6 +45,68 @@ moxml 0.6.96 把同一個理念帶到各種格式：以 Rust、TypeScript、Pyth
 
 這一年的規則，各專案已經說得很清楚：先拿出可量測的證據，用完整的句子說明界限，再談主張；而一切保持開放、形式化、模型驅動。
 
+== 各專案的 2026 年度回顧與 2027 年計畫
+
+網絡中的每個專案，都在新年這一天發表了自己的 2026 年度回顧與 2027 年計畫。以下按領域列出。
+
+*標準與術語*
+
+* link:/news/2027-01-01-relaton-relaton-2026-in-review-and-2027-programme[Relaton in 2027: the 2026 record and the programme for the year]
+* link:/news/2027-01-01-glossarist-glossarist-2026-in-review-and-2027-programme[Glossarist in 2027: the model, the suite and the programme for the year]
+* link:/news/2027-01-01-ceradoc-ceradoc-2026-in-review-and-2027-lookahead[Ceradoc in 2027: the seal of 2026 and the programme for the year]
+* link:/news/2026-12-20-pubid-state-of-pubid-2026[PubID in 2027: one corpus, three engines — the 2026 review and the programme for the year]
+
+*資訊建模*
+
+* link:/news/2026-12-31-lutaml-state-of-lutaml-2027[State of LutaML 2027]
+* link:/news/2026-12-31-kaleidl-kaleidl-2027-labeling-for-standards-and-agents[Kaleidl in 2027: one profile, every label — the 2026 review and the programme for the year]
+* link:/news/2026-12-31-expressir-expressir-in-2027-the-semantic-layer-and-programme[Expressir in 2027: the semantic layer and the programme for the year]
+* link:/news/2027-01-01-selagraph-year-in-review[The Selagraph team wishes the community a happy New Year and summarizes the progress of 2026]
+
+*語言處理*
+
+* link:/news/2027-01-01-kotoshu-kotoshu-2026-in-review-2027-programme[The Kotoshu team wishes the community a happy New Year: 2026 in review and the 2027 programme]
+* link:/news/2027-01-01-interscript-year-in-review[The Interscript team wishes the community a happy New Year: 2026 in review and the 2027 programme]
+* link:/news/2027-01-01-rhoella-year-in-review[The Rhoella team wishes the community a happy New Year: 2026 in review and the 2027 programme]
+* link:/news/2027-01-01-semalume-year-in-review[The Semalume team wishes the community a happy New Year: 2026 in review and the 2027 programme]
+
+*數學與化學符號*
+
+* link:/news/2027-01-01-logifos-logifos-in-2027[Logifos in 2027: the conformance testsuite first, the 0.1 release train, and the MathJax profile ahead]
+* link:/news/2027-01-01-asciichem-asciichem-in-2027[AsciiChem in 2027: chemistry as plain text, a semantic model underneath, and the polymers ahead]
+* link:/news/2027-01-01-plurimath-plurimath-in-2027[Plurimath in 2027: AsciiMath and Asciimath, the notation family, and the year ahead]
+
+*字型*
+
+* link:/news/2027-01-01-fontist-fontist-2027-year-in-review[Fontist in 2027: the year in review and the programme]
+
+*資料管理與處理*
+
+* link:/news/2027-01-01-moxml-moxml-in-2027[moxml in 2027: one model, four runtimes, and the conformance endgame]
+* link:/news/2027-01-01-precono-precono-in-2027[Precono in 2027: schema 0.3.0, five runtimes, and one herald for every message]
+* link:/news/2027-01-01-leptris-leptris-in-2026[Leptris in 2026: one XML engine, two siblings, and a measured year]
+* link:/news/2026-12-31-parsanol-2027-technical-report[Parsanol in 2027: one grammar, every runtime, the same tree — the 2026 review and the programme for the year]
+
+*基礎設施與封裝*
+
+* link:/news/2027-01-01-omnizip-year-in-review[The Omnizip team wishes the community a happy New Year and summarizes the progress of 2026]
+* link:/news/2027-01-01-tebako-tebako-2027-features-and-programme[Tebako in 2027: the features available today and the programme for the year]
+* link:/news/2027-01-01-limnifs-limnifs-in-2027[LimniFS in 2027: every classic corpus ahead of tar+xz-6 — the 2026 review and the programme for the year]
+* link:/news/2027-01-01-limnium-limnium-in-2026[Limnium in 2026: the first version, the pure-Rust stack, and the road ahead]
+* link:/news/2027-01-01-serialbench-serialbench-in-2026[Serialbench in 2026: frozen fixtures, named environments, and a record that only grows]
+
+*安全與合規*
+
+* link:/news/2027-01-01-rnpgp-rnp-in-2026[RNP in 2026: post-quantum OpenPGP in email, HSMs, smartcards and the road to 0.19]
+* link:/news/2026-12-19-confium-confium-assurance-gates-and-2027-programme[Confium in 2027: the assurance gates in place today and the programme for the year]
+* link:/news/2027-01-01-engyon-year-in-review-2027[The Engyon team wishes the community a happy New Year and summarizes the progress of 2026]
+
+*圖形與版面*
+
+* link:/news/2027-01-01-arrolio-year-in-review[The Arrolio team wishes the community a happy New Year and summarizes the progress of 2026]
+* link:/news/2027-01-01-claricle-year-in-review[The Claricle team wishes the community a happy New Year and summarizes the progress of 2026]
+* link:/news/2027-01-01-etassia-year-in-review[Etassia: 2026 in review and the 2027 programme]
+
 == 感謝
 
 Ribose 是一個社群專案，2026 年的工具鏈匯聚了許多人的心血。感謝每一位提出問題、重現故障、測試版本、審閱 pull request，或是在標準組織、課堂上使用這些工具的人。每個專案都有自己的新聞饋送，網絡的新聞彙整於 https://www.ribose.com/news/[ribose.com/news]，每月摘要則把一個月的網絡動態收在一頁之中。

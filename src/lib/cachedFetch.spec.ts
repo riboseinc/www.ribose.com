@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -83,5 +83,64 @@ describe('cachedFetch', () => {
 
     expect(body).toBe('<cached-body/>')
     expect(warn).toHaveBeenCalledWith('[test] using cached newsml/example/newsml.xml (fetch failed)')
+  })
+
+  it('honours a fresh miss marker without refetching when WIRE_REFRESH is unset', async () => {
+    const cacheKey = 'newsml/example/newsml.xml'
+    const missMarker = join(tmpDir, '.wire-cache', `${cacheKey}.miss`)
+    mkdirSync(dirname(missMarker), { recursive: true })
+    writeFileSync(missMarker, '', 'utf8')
+
+    const fetchMock = vi.fn()
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { cachedFetch } = await import('./cachedFetch')
+    const body = await cachedFetch('https://example.org/news-data/newsml.xml', cacheKey, 'test')
+
+    expect(body).toBeNull()
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it('retries after a miss marker expires with the cache TTL', async () => {
+    const cacheKey = 'newsml/example/newsml.xml'
+    const missMarker = join(tmpDir, '.wire-cache', `${cacheKey}.miss`)
+    mkdirSync(dirname(missMarker), { recursive: true })
+    writeFileSync(missMarker, '', 'utf8')
+    const stale = new Date(Date.now() - 24 * 3600_000)
+    utimesSync(missMarker, stale, stale)
+
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      text: async () => '<fresh-body/>',
+    })
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { cachedFetch } = await import('./cachedFetch')
+    const body = await cachedFetch('https://example.org/news-data/newsml.xml', cacheKey, 'test')
+
+    expect(body).toBe('<fresh-body/>')
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(existsSync(missMarker)).toBe(false)
+  })
+
+  it('bypasses a fresh miss marker and clears it when WIRE_REFRESH=1', async () => {
+    const cacheKey = 'newsml/example/newsml.xml'
+    const missMarker = join(tmpDir, '.wire-cache', `${cacheKey}.miss`)
+    mkdirSync(dirname(missMarker), { recursive: true })
+    writeFileSync(missMarker, '', 'utf8')
+
+    process.env.WIRE_REFRESH = '1'
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      text: async () => '<fresh-body/>',
+    })
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { cachedFetch } = await import('./cachedFetch')
+    const body = await cachedFetch('https://example.org/news-data/newsml.xml', cacheKey, 'test')
+
+    expect(body).toBe('<fresh-body/>')
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(existsSync(missMarker)).toBe(false)
   })
 })

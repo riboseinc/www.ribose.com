@@ -32,7 +32,14 @@ jobs:
 
       - run: npm install
       - run: npm test
+      # The conformance check follows links to spoke posts built from the wire.
+      # The restored .wire-cache is only a fallback for fetch failures: a PR
+      # build must see the wire as it is now, or a newly published post linked
+      # from a change looks like a dead link. Gated builds save the cache only
+      # on success, so a stale snapshot would otherwise pin that failure.
       - run: npm run build
+        env:
+          WIRE_REFRESH: '1'
       - run: npm run check:conformance
 
   actionlint:
