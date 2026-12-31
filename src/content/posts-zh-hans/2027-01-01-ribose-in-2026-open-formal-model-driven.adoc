@@ -1,0 +1,52 @@
+---
+title: "Ribose 2026 年度回顾：开放、形式化与模型驱动"
+date: 2027-01-01 09:00:00
+categories: [announcement]
+lang: zh-hans
+author: Ribose
+excerpt: "2026 年，Ribose 把工具与标准开放、形式化并加以标准化，让一切都可配置、开放、由模型驱动。本文回顾这一年，并展望 2027 年的工作。"
+---
+2026 年即将结束，2027 年即将开始。Ribose 团队感谢这一年来与我们一同工作的标准组织、实作者、审阅者和读者，并祝大家新年快乐。
+
+Ribose 为互通的世界建构开放原始码基础设施。2026 年的工作，是把同一个理念贯穿整条工具链：支撑标准工作的工具与标准，应该开放、经过形式化，并由模型驱动。开放，让任何人都能阅读、执行、审阅与延伸；形式化，让每一项行为都以模型、文法或纲要写下，交给机器检查；模型驱动，让工具的一切行为都是设定——一份设定档、一套文法、一个定义、一项登录资料——而不是锁在实作里的东西。2026 年，这个理念走进了每一层：文件模型、剖析器、引用与识别码、术语、数学与化学、字型、封存与执行环境，以及连结各网站的新闻网络。
+
+== 开放原始码是起点
+
+Ribose 出品的每一项都是开放原始码。产品组合现有 56 套开源套件、横跨 11 个领域，公开储存库超过 234 个。2026 年推出了十五个新专案，全部开放：Confium（阈值后量子密码）、Rhoella（地区设定层）、moxml（横跨 XML、JSON、TOML 与 YAML 的单一文件模型）、Selagraph（模型撰写语言）、Expressir（EXPRESS 建模语言）、Precono（工具链正规化）、Arrolio（分页媒体）、Limnium 与其 LimniFS 引擎（备份与复原）、Semalume（语意语法高亮）、Eikogram、Eikopixel、Eikomatrix（向量影像模型）、Engyon Protected Text、PARG（文法语言），以及 Konneal（标准的知识退火）。
+
+既有专案也在开放中前行。RNP——Mozilla Thunderbird 所采用的 OpenPGP 函式库——在十二月发布 0.19.0 先行版，支援后量子 OpenPGP（RFC 9980）、硬体安全模组与智慧卡，Botan 与 OpenSSL 两个后端皆可。Metanorma CLI 1.9.6–1.11.5 带来 collections、Presentation XML 与东亚排版；1.17–1.19 重建工具链，并透过 Tebako 发布。Commenter 0.3–0.6 完成投票工作流程。Tebako 在 Ruby 4.1 推出首日即支援 0.18.0，具备双后量子签章与强化的执行环境。Omnizip 把 Rust 引擎与各语言的系结整合为每个执行环境单一软体包，并新增串流读取、7-Zip PPMd7、大视窗 Brotli 与 WebAssembly 支援。Kotoshu 从 0.7 走到 1.0，支援 55 种语言；Interscript 在四个执行环境上推出原生引擎、457 套转写系统与 43 个模型的神经网络层；Logifos、AsciiChem、Plurimath 与 Chemomer 把数学与化学标记带进每一个执行环境；Fontist Formula v5 加入可变字型与纯 Ruby 的 UFO 编译器；LutaML、moxml、Parsanol、Leptris、Kaleidl、PubID、Relaton、Glossarist 以及工具链的其余部分，也都在这一年持续发布。
+
+== 每一件工具都有形式模型
+
+形式化建模成为整条工具链的骨干。LutaML 0.12 让模型与文件可以无损往返，并以「Complement」保留模型未描述的位元组。这个版本附上六篇案例研究：OSCAL 1.2.1 与 NIST Metaschema、NISO STS 与 ISO STS 的往返、Metanorma、Relaton 与 PubID 迁移至 lutaml 0.12、Expressir 与 Parsanol 的 ISO 10303 与 STEP EXPRESS、无损 XML 整合，以及 AI 代理契约的验证收据与拒绝边界。
+
+moxml 0.6.96 把同一个理念带到各种格式：以 Rust、TypeScript、Python 与 Ruby 实作的单一模型，涵盖 XML、JSON、TOML 与 YAML，支援 HTML、XSD 验证、位元组范围、执行绪安全的 XPath 编译、XPath 2.0 与 3.1、串流 C14N、NISO STS 纲要编译，以及不受信任文件设定档。Parsanol 的 PARG 是不依赖特定语言的文法语言，在每个执行环境都有系结；这一年结束时，552 份深度 ANTLR 文法已移植为 PARG，其中 505 份附有接受测试，Ruby 实作也与 Parslet 相容。Expressir 让 EXPRESS 建模语言在每种语言中共用同一个引擎。Selagraph 推出具备两种模式的模型撰写语言与第五版规格。Kaleidl、PubID、Relaton 与 Glossarist 则分别为标签、识别码、引用与术语建立了自己的形式模型。
+
+== 标准，在开放中标准化
+
+标准组织也看到了同一件工作的具体成果：Metanorma 的 collections、Presentation XML 与东亚排版；Commenter 完整的投票工作流程；以及教导助理认识标准规则的 Metanorma AI skills。这些模型对齐已发布的标准：Glossarist 完成 ISO 704 第一阶段覆盖；LutaML 涵盖 OSCAL 1.2.1、NIST Metaschema、NISO STS 与 ISO STS；Expressir 与 Parsanol 承载 ISO 10303 与 STEP EXPRESS；Chemomer 实作 IUPAC 国际化学识别码；Relaton 把 ASTM、ASME 与 AAMI 加入书目资料。
+
+网络本身也说标准的语言。新闻馈送采用 NewsML-G2 2.35；安全公告是 CSAF 2.0 文件；机器可读介面由 RFC 9727 API 目录与 JSON Schema 描述；网站发布 JSON Feed 1.1、Schema.org JSON-LD 与 Highwire 引用中继资料；每篇文章现在都有 XML、JSON 与 YAML 三种 Relaton 记录。九月推出的 Ribose wire format，则把网络中各网站的发布方式标准化。
+
+== 一切皆可配置
+
+模型驱动的实用检验只有一个：不改程式码，能不能改变行为？2026 年，整条工具链的答案变成了「可以」。Kaleidl 的设定档把每一条标签规则表达成资料——一个设定档，所有标签；Logifos 用公式旁的一份设计文件描述整个设定介面；Precono 的政策引擎与五个执行环境到处套用同一套规则；Tebako 的执行环境系列与 OCI 套件按软体包选择；LutaML 的模型是宣告出来的，不是写死的；moxml 的格式是同一模型上的定义；Parsanol 的文法本身就是程式。
+
+枢纽网站（hub）也把同一条规则套用在自己身上：登录资料以资料形式发布，馈送是开放标准，网站的引用记录、API 目录与纲要都由与页面相同的模型产生。无法配置的标准工具链是一把锁；Ribose 在 2026 年发布的一切，都是为了成为钥匙。
+
+== 展望 2027
+
+各专案在岁末年初公布的 2027 年计划，延续同一个方向：
+
+* Omnizip 的 2027 年验证、相容性与安全计划：跨执行环境的确定性向量、封存剖析器模糊测试、解压政策强化、软体物料清单与建置溯源。
+* Tebako 的 2027 年计划：欧盟《网路韧性法》技术文件包、CNSA 2.0 设定档与密码学物料清单、代理身分与关机控制、供应链交换格式、发布管道，以及公开的可重现性证明——时间点紧扣这一年的期限：CNSA 2.0 自 1 月 1 日起、欧盟《人工智慧法》高风险义务在 8 月、欧盟《网路韧性法》于 2027 年 12 月 11 日全面适用。
+* LutaML 的 2027 年路线图、Kaleidl 的「一个设定档，所有标签」、Expressir 的语意层、Parsanol 的技术报告、Confium 的常时后量子工作与形式验证，以及 LimniFS 的 2027 年路线图。
+* 以及让这些主张可被检验的一致性套件与确定性向量：moxml 的下一阶段一致性收尾、Kaleidl 的向量集、Omnizip 的 16 组跨执行环境向量。
+
+这一年的规则，各专案已经说得很清楚：先拿出可量测的证据，用完整的句子说明界限，再谈主张；而一切保持开放、形式化、模型驱动。
+
+== 感谢
+
+Ribose 是一个社群专案，2026 年的工具链汇聚了许多人的心血。感谢每一位提出问题、重现故障、测试版本、审阅 pull request，或是在标准组织、课堂上使用这些工具的人。每个专案都有自己的新闻馈送，网络的新闻汇整于 https://www.ribose.com/news/[ribose.com/news]，每月摘要则把一个月的网络动态收在一页之中。
+
+Ribose 全体同仁敬祝新年快乐。
