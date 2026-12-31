@@ -1,0 +1,51 @@
+---
+title: "Ribose in 2026: open, formal, and model-driven"
+date: 2027-01-01 09:00:00
+categories: [announcement]
+author: Ribose
+excerpt: "In 2026 Ribose opened, formalized and standardized its tools and standards so that everything is configurable, open and model-driven. This is the year in review, and the programme for 2027."
+---
+As 2026 closes and 2027 begins, the Ribose team thanks the standards bodies, implementers, reviewers and readers who worked with us through the year, and wishes everyone a happy New Year.
+
+Ribose builds open-source infrastructure for an interoperable world. The work of 2026 carried one idea through the whole toolchain: the tools and the standards behind standards work should be open source, formally specified, and model-driven. Open source, so that anyone can read, run, review and extend them. Formal, so that every behaviour is written down in a model, a grammar or a schema that a machine can check. Model-driven, so that everything a tool does is configuration — a profile, a grammar, a definition, a registry — and not something locked inside an implementation. In 2026 that idea reached every layer: the document model, the parsers, the citation and identifier layers, the terminology, the mathematics and chemistry, the fonts, the archives and the runtimes, and the news wire that connects the sites.
+
+== Open source is the starting point
+
+Everything Ribose ships is open source. The portfolio now holds 56 open-source suites across 11 domains and more than 234 public repositories. In 2026 fifteen projects were introduced, each starting open: Confium, for threshold post-quantum cryptography; Rhoella, for the locale layer; moxml, for one document model over XML, JSON, TOML and YAML; Selagraph, a model-authoring language; Expressir, for the EXPRESS modelling language; Precono, for toolchain normalization; Arrolio, for paged media; Limnium and its LimniFS engine, for backup and recovery; Semalume, for semantic syntax highlighting; Eikogram, Eikopixel and Eikomatrix, for vector image models; Engyon Protected Text; PARG, the grammar language; and Konneal, for knowledge annealment of standards.
+
+The established projects continued in the open. RNP — the OpenPGP library inside Mozilla Thunderbird — published its 0.19.0 prereleases in December with post-quantum OpenPGP (RFC 9980), hardware security modules and smart cards, on both the Botan and OpenSSL backends. Metanorma CLI 1.9.6–1.11.5 brought collections, Presentation XML and East Asian typography, and 1.17–1.19 rebuilt the toolchain and distributed it through Tebako; Commenter 0.3–0.6 completed the ballot workflow. Tebako reached 0.18.0 with Ruby 4.1 support on day one, dual post-quantum signatures and a hardened runtime line. Omnizip consolidated its Rust engine and bindings into one package per runtime, and added streaming readers, 7-Zip PPMd7, large-window Brotli and WebAssembly support. Kotoshu went from 0.7 to 1.0 and to 55 languages; Interscript shipped its native engine on four runtimes, 457 transliteration systems and a neural layer of 43 models; Logifos, AsciiChem, Plurimath and Chemomer carried mathematics and chemistry notation into every runtime; Fontist Formula v5 added variable fonts and a pure-Ruby UFO compiler; and LutaML, moxml, Parsanol, Leptris, Kaleidl, PubID, Relaton, Glossarist and the rest of the toolchain released through the year.
+
+== Every tool has a formal model
+
+Formal modelling became the backbone of the toolchain. LutaML 0.12 made models and documents round-trip losslessly, with a first-class Complement that keeps the bytes a model does not describe. The release was published with six case studies: OSCAL 1.2.1 and the NIST Metaschema, NISO STS and ISO STS round-trips, the Metanorma, Relaton and PubID migration to lutaml 0.12, ISO 10303 and STEP EXPRESS with Expressir and Parsanol, lossless XML integration, and validation receipts and refusal boundaries for AI agent contracts.
+
+moxml 0.6.96 takes the same idea across formats: one model for XML, JSON, TOML and YAML in Rust, TypeScript, Python and Ruby, with HTML, XSD validation, byte spans, thread-safe XPath compilation, XPath 2.0 and 3.1, streaming C14N, NISO STS schema compilation and an untrusted-document profile. Parsanol's PARG is a language-independent grammar language with bindings on every runtime, and the year closed with 552 deep ANTLR grammars ported to PARG — 505 of them carrying accept tests — and a Parslet-compatible Ruby implementation. Expressir put the EXPRESS modelling language on one engine in every language. Selagraph introduced a model-authoring language with two modes and a fifth edition of its specifications. Kaleidl, PubID, Relaton and Glossarist gave the label, the identifier, the citation and the terminology formal models of their own.
+
+== The standards are standardized in the open
+
+The standards bodies saw the concrete side of the same work: Metanorma's collections, Presentation XML and East Asian typography; Commenter's complete ballot workflow; and Metanorma AI skills that teach an assistant the rules of a standard. The models followed published standards: Glossarist reached Phase 1 coverage of ISO 704; LutaML covers OSCAL 1.2.1, the NIST Metaschema, NISO STS and ISO STS; Expressir and Parsanol carry ISO 10303 and STEP EXPRESS; Chemomer implements the IUPAC International Chemical Identifier; and Relaton added ASTM, ASME and AAMI to its bibliographic data.
+
+The network speaks standards as well. Its news feeds carry NewsML-G2 2.35; the advisories are CSAF 2.0 documents; the machine-readable surface is described by an RFC 9727 API catalog and JSON Schemas; the site publishes JSON Feed 1.1, Schema.org JSON-LD and Highwire citation metadata; and every article now has a Relaton record in XML, JSON and YAML. The Ribose wire format, introduced in September, standardized how the network's sites publish to each other.
+
+== Everything is configuration
+
+Model-driven design has one practical test: can the behaviour be changed without changing the code? In 2026 the answer became yes across the toolchain. Kaleidl's profiles express every label rule as data — one profile, every label; Logifos describes its whole configuration surface in one design document beside the formula; Precono's policy engine and its five runtimes apply the same rules everywhere; Tebako's runtime lines and OCI bundles are selected per package; LutaML's models are declared, not coded; moxml's formats are definitions over one model; and Parsanol's grammars are the program.
+
+The hub applies the same rule to itself. The registry is published as data, the feeds are open standards, and the site's citation records, API catalog and schemas are generated from the same models as the pages. A standards toolchain that cannot be configured is a lock; everything Ribose published in 2026 was built to be a key.
+
+== Looking ahead to 2027
+
+The 2027 programmes published by the projects continue the same direction.
+
+* Omnizip's 2027 verification, compatibility and security programme: cross-runtime determinism vectors, archive-parser fuzzing, extraction-policy hardening, a software bill of materials and build provenance.
+* Tebako's 2027 programme: a Cyber Resilience Act technical-documentation pack, a CNSA 2.0 profile and cryptographic bill of materials, agent identity and shutdown controls, supply-chain interchange formats, distribution channels and a public reproducibility proof — timed to the dates of the year: CNSA 2.0 from 1 January, the EU AI Act high-risk obligations in August, and the Cyber Resilience Act in full on 11 December 2027.
+* LutaML's 2027 roadmap, Kaleidl's one profile for every label, Expressir's semantic layer, Parsanol's technical report, Confium's constant-time post-quantum work and formal verification, and LimniFS's 2027 roadmap.
+* And the conformance suites and determinism vectors that make the claims checkable: moxml's next conformance endgame, Kaleidl's vector sets, and Omnizip's 16 cross-runtime vectors.
+
+The rule for the year is the one the projects have already stated: measured evidence and complete sentences about limits come before claims, and everything stays open, formal and model-driven.
+
+== Thank you
+
+Ribose is a community project, and the 2026 toolchain reflects the work of many hands. To everyone who opened an issue, reproduced a failure, tested a release, reviewed a pull request, or used these tools in a standards body or a classroom: thank you. Every project has its own news feed, the network's news is collected at https://www.ribose.com/news/[ribose.com/news], and the monthly digest gathers a month of the network in one page.
+
+Happy New Year from all of us at Ribose.
