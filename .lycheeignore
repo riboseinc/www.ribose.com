@@ -106,3 +106,7 @@ myfonts\.com
 # moxml 0.6.83 was folded into the 0.6.86 roundup; the spoke NewsML
 # canonical 404s while a short-lived wire cache still emits the page (2026-12-29)
 moxml\.org/blog/2026-12-27-moxml-0-6-83
+
+# moxml 0.6.92 canonical 404s on moxml.org while the wire cache still
+# emits the hub page (2026-12-31)
+moxml\.org/blog/2026-12-30-moxml-0-6-92

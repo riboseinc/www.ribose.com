@@ -2,10 +2,12 @@
 import BaseLayout from '../../layouts/Base.astro'
 import ArticleShell from '../../components/ArticleShell.astro'
 import ArticleProvenance from '../../components/ArticleProvenance.astro'
+import ArticleCite from '../../components/ArticleCite.astro'
 import { allArticles, articleKind } from '../../lib/newsIndex'
 import type { Article } from '../../lib/article'
 import type { ProvenanceRecord } from '../../lib/provenance'
 import { newsArticleJsonLd, breadcrumbJsonLd } from '../../lib/seo'
+import { citationMeta, citationLinks } from '../../lib/citations'
 import { originalSource } from '../../lib/origin'
 import { originHref, originLabel } from '../../lib/originHubs'
 import { storyEditions, hreflangAlternates } from '../../lib/editions'
@@ -70,6 +72,8 @@ const jsonLd = [
   lang={article.lang}
   alternates={alternates}
   markdownHref={`${article.href}.md`}
+  citationMeta={citationMeta(article)}
+  citationLinks={citationLinks(article)}
 >
   <ArticleShell
     crumbs={[{ href: '/news', label: 'News' }, { href: originHref(article.origin), label: originLabel(article.origin) }]}
@@ -92,6 +96,7 @@ const jsonLd = [
     editions={editions}
     related={related}
   >
+    <ArticleCite href={article.href} slot="cite" />
     <ArticleProvenance provenance={(article as { provenance?: ProvenanceRecord }).provenance} />
   </ArticleShell>
 </BaseLayout>
