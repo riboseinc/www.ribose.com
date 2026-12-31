@@ -8,6 +8,8 @@ import BrandMark from '../../components/BrandMark.astro'
 import { newsStreamArticles } from '../../lib/newsIndex'
 import { digestMonths, type DigestMonth } from '../../lib/digest'
 import { originFeedHref, originHref } from '../../lib/originHubs'
+import { domainHref } from '../../lib/domainHubs'
+import { domainById } from '../../lib/registry'
 import { productMarkFor } from '../../lib/identity'
 
 export async function getStaticPaths() {
@@ -89,7 +91,11 @@ const stats = [
         {digest.domains.map((domain) => (
           <article class="card p-5">
             <div class="flex items-baseline justify-between gap-2">
-              <h3 class="font-semibold leading-snug">{domain.name}</h3>
+              <h3 class="font-semibold leading-snug">
+                {domainById(domain.id) ? (
+                  <a href={domainHref(domain.id)} class="text-ink no-underline hover:text-brand-700 hover:underline dark:text-slate-100 dark:hover:text-brand-300">{domain.name}</a>
+                ) : domain.name}
+              </h3>
               <span class="shrink-0 text-xs tabular-nums text-slate-500 dark:text-slate-400">
                 {domain.count} {plural(domain.count, 'story', 'stories')}
               </span>
