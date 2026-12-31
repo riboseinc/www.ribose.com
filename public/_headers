@@ -40,3 +40,8 @@
 # JSON Schema (draft 2020-12) documents for the registry and JSON feeds (#298).
 /schemas/*
   Content-Type: application/schema+json
+
+# BibTeX citation exports (issue #301): serve as BibTeX rather than a
+# generic binary download.
+/*.bib
+  Content-Type: application/x-bibtex; charset=utf-8
