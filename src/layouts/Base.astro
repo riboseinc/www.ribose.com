@@ -20,7 +20,7 @@ interface Props {
   markdownHref?: string
   /** Highwire Press citation_* meta tags for article pages */
   citationMeta?: { name: string; content: string }[]
-  /** machine-readable citation renditions linked from the head (BibTeX, CSL-JSON) */
+  /** machine-readable citation renditions linked from the head (Relaton, BibTeX, CSL-JSON) */
   citationLinks?: { type: string; href: string }[]
 }
 const { title, description, path = '/', type = 'website', publishedTime, jsonLd = [], canonicalHref, lang = 'en' as Locale, feedAlternate, alternates, markdownHref, citationMeta = [], citationLinks = [] } = Astro.props

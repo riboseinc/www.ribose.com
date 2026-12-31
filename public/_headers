@@ -45,3 +45,15 @@
 # generic binary download.
 /*.bib
   Content-Type: application/x-bibtex; charset=utf-8
+
+# Relaton citation exports (issue #312): serve the XML, JSON and YAML
+# records with their proper media types (Pages does not infer
+# application/yaml for .yaml).
+/*.relaton.xml
+  Content-Type: application/xml; charset=utf-8
+
+/*.relaton.json
+  Content-Type: application/json; charset=utf-8
+
+/*.relaton.yaml
+  Content-Type: application/yaml; charset=utf-8
