@@ -127,26 +127,30 @@ async function fetchText(path) {
   return { res, text: await res.text() }
 }
 
-// 1. Response headers from the _headers file
+// 1. Response headers from the _headers file + per-page meta CSP
 {
   const res = await fetch(BASE + '/')
   const csp = res.headers.get('content-security-policy') ?? ''
   check(res.status === 200, 'GET / is 200')
+  // Issue #296: the header keeps frame-ancestors (ignored in meta CSP) and
+  // the non-hashed directives. script-src/style-src live in Astro's per-page
+  // meta CSP below, because multiple CSPs intersect and a header
+  // default-src/script-src without the page's hashes would block the hashed
+  // inline scripts.
   for (const directive of [
-    "default-src 'self'",
     "img-src 'self' data: https:",
     "font-src 'self'",
     "connect-src 'self'",
-    "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'",
-    "style-src 'self' 'unsafe-inline'",
     "frame-ancestors 'none'",
     "base-uri 'self'",
     "form-action 'self'",
     "object-src 'none'",
     'upgrade-insecure-requests',
   ]) {
-    check(csp.includes(directive), `CSP has ${directive}`)
+    check(csp.includes(directive), `header CSP has ${directive}`)
   }
+  check(!/\b(?:default|script)-src\b/.test(csp), 'header CSP leaves script-src/default-src to the meta CSP', csp)
+  check(!csp.includes("'unsafe-inline'"), 'header CSP has no unsafe-inline', csp)
   check(res.headers.get('x-frame-options') === 'DENY', 'X-Frame-Options: DENY')
   check(res.headers.get('x-content-type-options') === 'nosniff', 'X-Content-Type-Options: nosniff')
   check(
@@ -164,6 +168,35 @@ async function fetchText(path) {
   check(res.headers.get('cross-origin-opener-policy') === 'same-origin', 'COOP: same-origin')
 
   const home = await res.text()
+  const metaCsp = home.match(/<meta http-equiv="content-security-policy" content="([^"]*)"/)?.[1] ?? ''
+  check(Boolean(metaCsp), 'home carries a content-security-policy meta tag')
+  for (const directive of [
+    "default-src 'self'",
+    "img-src 'self' data: https:",
+    "font-src 'self'",
+    "connect-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    'upgrade-insecure-requests',
+  ]) {
+    check(metaCsp.includes(directive), `meta CSP has ${directive}`)
+  }
+  const directiveValue = (name) => metaCsp.match(new RegExp(`(?:^|;)\\s*${name}\\s+([^;]*)`))?.[1] ?? ''
+  const scriptSrc = directiveValue('script-src')
+  check(scriptSrc.includes("'self'"), 'meta script-src allows same-origin scripts', scriptSrc)
+  check(scriptSrc.includes("'wasm-unsafe-eval'"), 'meta script-src allows wasm-unsafe-eval for Pagefind', scriptSrc)
+  check(/'sha256-[A-Za-z0-9+/=]+'/.test(scriptSrc), 'meta script-src carries SHA-256 hashes', scriptSrc)
+  check(!scriptSrc.includes("'unsafe-inline'"), 'meta script-src has no unsafe-inline', scriptSrc)
+  check(!scriptSrc.includes("'unsafe-eval'"), 'meta script-src has no unsafe-eval', scriptSrc)
+  const styleSrc = directiveValue('style-src')
+  check(styleSrc.includes("'self'"), 'meta style-src allows same-origin stylesheets', styleSrc)
+  check(
+    styleSrc.includes("'unsafe-inline'"),
+    'meta style-src keeps the documented inline-style exception (style attributes + ClientRouter transition styles)',
+    styleSrc,
+  )
+
   const asset = home.match(/\/_astro\/[^"']+\.(?:js|css)/)?.[0]
   check(Boolean(asset), 'home references a hashed /_astro asset', asset ?? '')
   if (asset) {

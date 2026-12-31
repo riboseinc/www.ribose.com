@@ -32,22 +32,8 @@ const orgJsonLd = (await import('../lib/seo')).organizationJsonLd()
 <html lang={lang}>
   <head>
     <ClientRouter />
-    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script is:inline src="/js/theme-init.js"></script>
     <meta charset="utf-8" />
-    <script is:inline>(function () {
-      var apply = function (el) {
-        var t = localStorage.getItem('theme');
-        var d = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-        el.classList.toggle('dark', d);
-      };
-      apply(document.documentElement);
-      // Style the INCOMING document before it replaces the current one.
-      // Re-applying after the swap (astro:after-swap) paints one
-      // unthemed (light) frame first — the dark-mode FOUC.
-      document.addEventListener('astro:before-swap', function (e) {
-        apply(e.newDocument.documentElement);
-      });
-    })();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} — Ribose</title>
     <meta name="description" content={description} />

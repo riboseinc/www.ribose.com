@@ -154,12 +154,49 @@ export default defineConfig({
     ...projectRedirects,
     ...frontmatterDatedPosts,
   },
+  // Hash-based CSP (issue #296). Astro emits a per-page
+  // <meta http-equiv="content-security-policy"> carrying SHA-256 hashes for
+  // the scripts and styles it renders. Note that Astro does not hash
+  // `is:inline` scripts, so the site ships no inline scripts: the theme
+  // bootstrap is an external same-origin classic script
+  // (public/js/theme-init.js) and every other script is a processed module
+  // that Astro hashes. public/_headers deliberately carries no
+  // default-src/script-src/style-src because multiple policies intersect and
+  // the header policy would block the hashed inline scripts. frame-ancestors
+  // is ignored in meta CSP, so the header carries it (alongside the
+  // non-hashed directives below).
+  security: {
+    csp: {
+      algorithm: 'SHA-256',
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data: https:",
+        "font-src 'self'",
+        "connect-src 'self'",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+        'upgrade-insecure-requests',
+      ],
+      // 'wasm-unsafe-eval' is required by Pagefind's WebAssembly search runtime.
+      scriptDirective: {
+        resources: ["'self'", "'wasm-unsafe-eval'"],
+      },
+      // Documented inline-style exception: inline style="..." attributes
+      // (syntax-highlighting colour variables, AsciiDoc table alignment) and
+      // the ClientRouter transition <style> elements Astro emits without a
+      // hash cannot be covered by hashes, so style-src keeps 'unsafe-inline'.
+      styleDirective: {
+        resources: ["'self'", "'unsafe-inline'"],
+      },
+    },
+  },
   vite: {
     plugins: [tailwindcss(), pagefindDevProxy()],
     // Keep every Astro-compiled <script> as an external /_astro/*.js module.
     // Inlined module scripts make ClientRouter insert a data: module probe,
-    // which the CSP in public/_headers (script-src 'self') blocks and logs as
-    // a violation on every client-side navigation.
+    // which the script-src policy (script-src 'self' + hashes) blocks and
+    // logs as a violation on every client-side navigation.
     build: { assetsInlineLimit: 0 },
   },
 })

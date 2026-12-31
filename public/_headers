@@ -1,16 +1,27 @@
 # Cloudflare Pages response headers for https://www.ribose.com (issue #268).
 #
-# CSP notes:
-# - 'unsafe-inline' in script-src/style-src covers the theme bootstrap, the
-#   Astro ClientRouter payloads and the inline styles the site ships.
-# - 'wasm-unsafe-eval' is required by Pagefind's WebAssembly search runtime.
+# CSP notes (issue #296 — hash-based script-src):
+# - The script-src/style-src policy lives in Astro's per-page
+#   <meta http-equiv="content-security-policy"> (security.csp in
+#   astro.config.mjs): 'self' plus SHA-256 hashes for the inline scripts
+#   Astro renders, with 'wasm-unsafe-eval' for Pagefind's WebAssembly
+#   search runtime. The site ships no is:inline scripts.
+# - This header deliberately carries no default-src/script-src/style-src.
+#   Multiple CSPs intersect: a header default-src 'self' (or script-src
+#   without the page's hashes) would block every hashed inline script.
+# - frame-ancestors is ignored in meta CSP, so the header carries it, and
+#   keeps the remaining non-hashed directives for every response.
+# - style-src keeps 'unsafe-inline' in the meta policy as the documented
+#   exception: inline style="..." attributes (syntax-highlighting colour
+#   variables and AsciiDoc table alignment) and the ClientRouter transition
+#   <style> elements Astro emits without a hash cannot be hashed.
 # - img-src allows https: because news articles embed images hosted by the
 #   sibling network sites (metanorma.org, lutaml.org, …).
 # - HSTS deliberately omits includeSubDomains/preload: subdomains are not
 #   managed by this repository.
 
 /*
-  Content-Security-Policy: default-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
