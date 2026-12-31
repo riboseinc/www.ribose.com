@@ -95,3 +95,15 @@ describe('deploy.yml hub contract (#215, #216)', () => {
     expect(deployStep?.env?.CLOUDFLARE_ACCOUNT_ID).toBe('${{ secrets.CLOUDFLARE_ACCOUNT_ID }}')
   })
 })
+
+const buildYmlPath = resolve(process.cwd(), '.github/workflows/build.yml')
+const buildWorkflow = parseYaml(readFileSync(buildYmlPath, 'utf8')) as DeployWorkflow
+
+describe('build.yml PR contract', () => {
+  it('refreshes the wire for the build so conformance sees the wire as it is now', () => {
+    const steps = buildWorkflow.jobs?.build?.steps ?? []
+    const buildStep = steps.find((step) => step.run === 'npm run build')
+    expect(buildStep).toBeDefined()
+    expect(buildStep?.env?.WIRE_REFRESH).toBe('1')
+  })
+})
