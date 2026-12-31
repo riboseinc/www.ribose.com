@@ -50,7 +50,7 @@
 # records with their proper media types (Pages does not infer
 # application/yaml for .yaml).
 /*.relaton.xml
-  Content-Type: application/xml; charset=utf-8
+  Content-Type: application/relaton+xml; charset=utf-8
 
 /*.relaton.json
   Content-Type: application/json; charset=utf-8
