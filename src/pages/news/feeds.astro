@@ -24,6 +24,12 @@ const hubFeeds = [
     description: 'The full news stream, newest 50 entries, with summary, author, origin category and the article body. For feed readers and syndication. Also served at /news-data/feed.xml.',
   },
   {
+    href: '/news/feed.json',
+    name: 'JSON Feed',
+    format: 'JSON Feed 1.1',
+    description: 'The newest 50 stories as JSON Feed 1.1 — the JSON format feed readers such as Feedly and NetNewsWire subscribe to.',
+  },
+  {
     href: '/news-data/feed.json',
     name: 'ninjs feed',
     format: 'IPTC ninjs (JSON)',
@@ -43,7 +49,7 @@ const hubFeeds = [
   },
 ]
 ---
-<BaseLayout title="News feeds" description="Every feed format the Ribose newsroom publishes: Atom, ninjs JSON, NewsML-G2, per-origin Atom feeds and OPML." path="/news/feeds" jsonLd={jsonLd}>
+<BaseLayout title="News feeds" description="Every feed format the Ribose newsroom publishes: Atom, JSON Feed, ninjs JSON, NewsML-G2, per-origin Atom feeds and OPML." path="/news/feeds" jsonLd={jsonLd}>
   <PageHero
     eyebrow="Newsroom · Feeds"
     title="News feeds"

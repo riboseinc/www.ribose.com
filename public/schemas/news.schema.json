@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.ribose.com/schemas/news.schema.json",
+  "title": "Ribose news index",
+  "description": "Shape of https://www.ribose.com/news-data/news.json: the lightweight JSON index of every story in the Ribose news stream (id, path, date, title, origin).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["generatedAt", "articles"],
+  "properties": {
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "articles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "path", "date", "title", "origin"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^urn:ribose:news:"
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^/news/"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "origin": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

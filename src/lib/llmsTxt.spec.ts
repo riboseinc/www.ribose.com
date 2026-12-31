@@ -60,9 +60,12 @@ describe('llmsTxt', () => {
     for (const path of [
       '/company', '/people', '/customers', '/community', '/company/awards',
       '/security', '/security/advisories', '/cve-policy', '/openpgp_keys',
-      '/news', '/news/feed.xml', '/news-data/feed.json', '/news-data/newsml.xml',
+      '/news', '/news/feed.xml', '/news/feed.json', '/news-data/feed.json', '/news-data/newsml.xml',
       '/news/feeds', '/news/feeds.opml', '/network',
       '/registry.json', '/llms-full.txt',
+      '/.well-known/api-catalog', '/schemas/registry.schema.json',
+      '/schemas/news.schema.json', '/schemas/feed-ninjs.schema.json',
+      '/schemas/feed-jsonfeed.schema.json',
     ]) {
       expect(text).toContain(`https://www.ribose.com${path}`)
     }
@@ -135,7 +138,7 @@ describe('llmsFullTxt', () => {
   })
 
   it('lists every feed format, per-origin feed, registry, and license', () => {
-    for (const path of ['/news', '/news/feed.xml', '/news-data/feed.json', '/news-data/newsml.xml', '/registry.json', '/llms.txt']) {
+    for (const path of ['/news', '/news/feed.xml', '/news/feed.json', '/news-data/feed.json', '/news-data/newsml.xml', '/registry.json', '/llms.txt', '/.well-known/api-catalog', '/schemas/registry.schema.json', '/schemas/news.schema.json', '/schemas/feed-ninjs.schema.json', '/schemas/feed-jsonfeed.schema.json']) {
       expect(text).toContain(`https://www.ribose.com${path}`)
     }
     for (const feed of originFeeds()) expect(text).toContain(feed.feed)

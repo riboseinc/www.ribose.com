@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.ribose.com/schemas/registry.schema.json",
+  "title": "Ribose portfolio registry snapshot",
+  "description": "Shape of https://www.ribose.com/registry.json: the @riboseinc/portfolio registry (platforms, domains, suites) projected to a stable, clock-free document.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["site", "counts", "suites", "platforms", "domains"],
+  "properties": {
+    "site": {
+      "type": "string",
+      "format": "uri"
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["suites", "domains", "platforms", "softwares"],
+      "properties": {
+        "suites": { "type": "integer", "minimum": 0 },
+        "domains": { "type": "integer", "minimum": 0 },
+        "platforms": { "type": "integer", "minimum": 0 },
+        "softwares": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "suites": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/suite" }
+    },
+    "platforms": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/platform" }
+    },
+    "domains": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/domain" }
+    }
+  },
+  "$defs": {
+    "software": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
+    "suite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "tagline", "org", "github", "domain", "softwares"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "tagline": { "type": "string" },
+        "org": { "type": "string", "minLength": 1 },
+        "github": { "type": "string", "format": "uri" },
+        "domain": { "type": "string", "minLength": 1 },
+        "site": { "type": "string", "format": "uri" },
+        "softwares": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/software" }
+        },
+        "powers": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "uses": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "curated": { "type": "boolean" },
+        "deprecated": { "type": "boolean" }
+      }
+    },
+    "edition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "description"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" }
+      }
+    },
+    "platform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "tagline", "story", "suites"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "vendor": { "type": "string" },
+        "tagline": { "type": "string" },
+        "story": { "type": "string" },
+        "core": { "type": "string" },
+        "builds_on": { "type": "string" },
+        "editions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/edition" }
+        },
+        "suites": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "domain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "description"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "deprecated": { "type": "boolean" }
+      }
+    }
+  }
+}
