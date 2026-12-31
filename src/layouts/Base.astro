@@ -18,8 +18,12 @@ interface Props {
   alternates?: { hreflang: string; href: string }[]
   /** Markdown rendition of this page (rel="alternate" type="text/markdown") */
   markdownHref?: string
+  /** Highwire Press citation_* meta tags for article pages */
+  citationMeta?: { name: string; content: string }[]
+  /** machine-readable citation renditions linked from the head (BibTeX, CSL-JSON) */
+  citationLinks?: { type: string; href: string }[]
 }
-const { title, description, path = '/', type = 'website', publishedTime, jsonLd = [], canonicalHref, lang = 'en' as Locale, feedAlternate, alternates, markdownHref } = Astro.props
+const { title, description, path = '/', type = 'website', publishedTime, jsonLd = [], canonicalHref, lang = 'en' as Locale, feedAlternate, alternates, markdownHref, citationMeta = [], citationLinks = [] } = Astro.props
 const canonical = canonicalHref ?? new URL(path, Astro.site).href
 const ogImage = new URL(ogImageFor(path), Astro.site).href
 const orgJsonLd = (await import('../lib/seo')).organizationJsonLd()
@@ -61,6 +65,7 @@ const orgJsonLd = (await import('../lib/seo')).organizationJsonLd()
     <link rel="alternate" type="application/rss+xml" title="Ribose News" href="/news/feed.xml" />
     {feedAlternate && <link rel="alternate" type="application/atom+xml" title={feedAlternate.title} href={feedAlternate.href} />}
     {markdownHref && <link rel="alternate" type="text/markdown" href={markdownHref} />}
+    {citationLinks.map((link) => <link rel="alternate" type={link.type} href={link.href} />)}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -71,6 +76,7 @@ const orgJsonLd = (await import('../lib/seo')).organizationJsonLd()
     <meta property="og:image:height" content={String(OG_HEIGHT)} />
     <meta property="og:image:alt" content="Ribose — the digital infrastructure of the standards world" />
     {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {citationMeta.map((tag) => <meta name={tag.name} content={tag.content} />)}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
     <script type="application/ld+json" set:html={JSON.stringify(orgJsonLd)} />

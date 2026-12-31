@@ -174,6 +174,8 @@ const dateFmt = date ? new Date(date).toISOString().slice(0, 10) : null
     </div>
   )}
 
+  <slot name="cite" />
+
   {prevNext && (prevNext.prev || prevNext.next) && (
     <nav class="prevnext-nav mt-10 grid max-w-2xl gap-3 border-t border-line pt-8 sm:grid-cols-2 dark:border-slate-800" aria-label="More articles">
       {prevNext.prev
