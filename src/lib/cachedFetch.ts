@@ -21,13 +21,19 @@ export const cachedFetch = async (
   cacheKey: string,
   label: string,
 ): Promise<string | null> => {
+  const refresh = Boolean(process.env.WIRE_REFRESH)
   const cacheFile = join(CACHE_ROOT, cacheKey)
-  if (existsSync(cacheFile) && !process.env.WIRE_REFRESH && fresh(cacheFile)) {
+  if (existsSync(cacheFile) && !refresh && fresh(cacheFile)) {
     return readFileSync(cacheFile, 'utf8')
   }
 
+  // A miss marker records a failed fetch so the rest of a build does not
+  // retry the same URL. It expires with the same TTL as the content cache
+  // and is never consulted on a forced refresh: the marker is restored with
+  // the Actions wire cache, so honouring it across builds would turn one
+  // transient failure into a permanent omission of that feed.
   const missMarker = `${cacheFile}.miss`
-  if (existsSync(missMarker)) return null
+  if (!refresh && existsSync(missMarker) && fresh(missMarker)) return null
   // A fetch with no timeout can hang a build forever on a stalled
   // connection; the abort keeps the cache-fallback path reachable.
   const timeoutMs = Number(process.env.WIRE_FETCH_TIMEOUT_MS ?? 30_000)
