@@ -5,8 +5,22 @@ import { defineConfig } from 'astro/config'
 import vue from '@astrojs/vue'
 import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
+import { buildSitemapDates, lastmodForPath } from './src/lib/sitemapDates'
+import { loadSitemapDatesInput } from './src/lib/sitemapData'
 
 const root = path.dirname(fileURLToPath(import.meta.url))
+
+// Sitemap lastmod (#300): articles and advisories carry their date in the
+// slug; origin hubs, domain hubs, and monthly digests take the date of their
+// newest included story. The inputs are read lazily on the first serialize
+// call — @astrojs/sitemap runs serialize at astro:build:done, after every
+// route has rendered and populated the spoke cache in .wire-cache.
+let sitemapDates
+const sitemapLastmod = (item) => {
+  sitemapDates ??= buildSitemapDates(loadSitemapDatesInput(root))
+  const lastmod = lastmodForPath(new URL(item.url).pathname, sitemapDates)
+  return lastmod ? { ...item, lastmod } : item
+}
 
 // Pagefind writes its index into dist/ after `astro build`. The dev server
 // doesn't serve dist/, so /pagefind/* 404s and search dies in dev — proxy
@@ -111,7 +125,7 @@ export default defineConfig({
   prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
   output: 'static',
   trailingSlash: 'never',
-  integrations: [vue(), sitemap(), wireArticleAssets()],
+  integrations: [vue(), sitemap({ serialize: sitemapLastmod }), wireArticleAssets()],
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'fr', 'ja', 'zh-hant', 'zh-hans'],

@@ -54,6 +54,7 @@ const SECURITY_LINKS: LinkItem[] = [
 const NEWS_LINKS: LinkItem[] = [
   { label: 'News', path: '/news', description: 'News from across the Ribose technology network and the full archive since 2012.' },
   { label: 'Atom feed', path: '/news/feed.xml', description: 'Atom feed of the Ribose news stream.' },
+  { label: 'JSON Feed', path: '/news/feed.json', description: 'JSON Feed 1.1 feed of the Ribose news stream.' },
   { label: 'ninjs JSON feed', path: '/news-data/feed.json', description: 'IPTC ninjs (News in JSON) feed of the Ribose news stream.' },
   { label: 'NewsML-G2 feed', path: '/news-data/newsml.xml', description: 'IPTC NewsML-G2 feed of the Ribose news stream.' },
   { label: 'News feeds', path: '/news/feeds', description: 'Every feed format the Ribose newsroom publishes, with per-origin Atom feeds.' },
@@ -67,7 +68,12 @@ const OPTIONAL_LINKS: LinkItem[] = [
 ]
 
 const SITE_DATA_LINKS: LinkItem[] = [
+  { label: 'API catalog', path: '/.well-known/api-catalog', description: 'RFC 9727 API catalog (application/linkset+json) of the hub\'s machine-readable resources, with their descriptions and schemas.' },
   { label: 'Registry JSON', path: '/registry.json', description: 'Machine-readable snapshot of the portfolio registry: suites, platforms, and domains.' },
+  { label: 'Registry JSON Schema', path: '/schemas/registry.schema.json', description: 'JSON Schema (draft 2020-12) of /registry.json.' },
+  { label: 'News index JSON Schema', path: '/schemas/news.schema.json', description: 'JSON Schema (draft 2020-12) of /news-data/news.json.' },
+  { label: 'ninjs feed JSON Schema', path: '/schemas/feed-ninjs.schema.json', description: 'JSON Schema (draft 2020-12) of /news-data/feed.json.' },
+  { label: 'JSON Feed schema', path: '/schemas/feed-jsonfeed.schema.json', description: 'JSON Schema (draft 2020-12) of /news/feed.json.' },
   { label: 'llms.txt', path: '/llms.txt', description: 'The link index of this site for LLM agents.' },
 ]
 
@@ -119,6 +125,7 @@ export const llmsTxt = (): string => {
     '',
     ...originFeeds().map(originFeedLine),
     '',
+    ...linkSection('Site data', SITE_DATA_LINKS),
     ...linkSection('Optional', OPTIONAL_LINKS),
   ]
   return lines.join('\n').trimEnd() + '\n'

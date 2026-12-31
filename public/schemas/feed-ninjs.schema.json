@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.ribose.com/schemas/feed-ninjs.schema.json",
+  "title": "Ribose news feed — IPTC ninjs",
+  "description": "Shape of https://www.ribose.com/news-data/feed.json: the IPTC ninjs (News in JSON) projection of the Ribose news stream — the JSON sibling of the NewsML-G2 feed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["uri", "items"],
+  "properties": {
+    "uri": {
+      "type": "string",
+      "format": "uri"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "uri",
+          "type",
+          "headline",
+          "description",
+          "language",
+          "by",
+          "version",
+          "versioncreated",
+          "subjectcodes"
+        ],
+        "properties": {
+          "uri": {
+            "type": "string",
+            "format": "uri"
+          },
+          "type": {
+            "const": "text"
+          },
+          "headline": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string",
+            "minLength": 2
+          },
+          "by": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "versioncreated": {
+            "type": "string",
+            "format": "date"
+          },
+          "subjectcodes": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

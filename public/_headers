@@ -20,3 +20,12 @@
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# RFC 9727 API catalog (issue #298): the extensionless file is an RFC 9264
+# linkset in JSON, with the RFC 9727 profile parameter.
+/.well-known/api-catalog
+  Content-Type: application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"
+
+# JSON Schema (draft 2020-12) documents for the registry and JSON feeds (#298).
+/schemas/*
+  Content-Type: application/schema+json
