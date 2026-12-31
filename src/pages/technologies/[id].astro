@@ -68,7 +68,7 @@ const jsonLd = [
           {stories.map((item) => (
             <a href={item.href} class="card group flex flex-col p-5">
               <div class="flex items-baseline justify-between gap-2">
-                <time class="text-xs text-slate-500 dark:text-slate-500">{item.date}</time>
+                <time class="text-xs text-slate-500 dark:text-slate-400">{item.date}</time>
                 {originMark && (
                   <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-2 py-0.5 text-xs font-medium text-slate-600 dark:border-slate-700 dark:bg-ink-2 dark:text-slate-300">
                     <BrandMark mark={originMark} name={origin.label} imgClass="h-3.5 w-3.5" fallback="none" decorative />
