@@ -5,6 +5,7 @@ import BaseLayout from '../../layouts/Base.astro'
 import PageHero from '../../components/PageHero.astro'
 import { indexArticles } from '../../lib/newsIndex'
 import { originGroups, originHref, originFeedHref } from '../../lib/originHubs'
+import { domainFeedHref, domainGroups, domainHref } from '../../lib/domainHubs'
 import { networkSites, type NetworkSite } from '../../lib/networkSites'
 import { breadcrumbJsonLd } from '../../lib/seo'
 
@@ -13,7 +14,9 @@ const jsonLd = [breadcrumbJsonLd([
   { name: 'Feeds', path: '/news/feeds' },
 ])]
 
-const groups = originGroups(await indexArticles()).sort((a, b) => a.label.localeCompare(b.label))
+const articles = await indexArticles()
+const groups = originGroups(articles).sort((a, b) => a.label.localeCompare(b.label))
+const domainHubs = domainGroups(articles).sort((a, b) => a.name.localeCompare(b.name))
 const spokeFeeds = networkSites().filter((site): site is NetworkSite & { newsml: string } => Boolean(site.newsml))
 
 const hubFeeds = [
@@ -101,6 +104,24 @@ const hubFeeds = [
       ))}
     </ul>
   </section>
+
+  {domainHubs.length > 0 && (
+    <section class="mx-auto max-w-6xl px-4 pb-6 sm:px-6" aria-labelledby="domain-feeds">
+      <h2 id="domain-feeds" class="h-display text-2xl font-bold">Per-domain Atom feeds</h2>
+      <p class="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">One Atom feed per portfolio domain present in the news index, with that domain's stories across origins and a topic hub page.</p>
+      <ul class="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        {domainHubs.map((hub) => (
+          <li class="flex items-baseline justify-between gap-3 rounded-xl border border-line bg-white px-4 py-2.5 text-sm dark:border-slate-800 dark:bg-ink-2">
+            <span class="min-w-0">
+              <a href={domainHref(hub.id)} class="font-semibold text-ink no-underline hover:underline dark:text-slate-100">{hub.name}</a>
+              <span class="ml-1.5 text-xs text-slate-500 dark:text-slate-500">{hub.articles.length}</span>
+            </span>
+            <a href={domainFeedHref(hub.id)} class="shrink-0 font-mono text-xs font-semibold text-brand-700 no-underline hover:underline dark:text-brand-400">feed.xml</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 
   {spokeFeeds.length > 0 && (
     <section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6" aria-labelledby="site-feeds">

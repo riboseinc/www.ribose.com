@@ -1,0 +1,119 @@
+---
+// Network status (#302): a build-time snapshot of the network's news
+// coverage — totals, and one row per site in the wire registry with its
+// feed, story count and latest story date. Deterministic from the registry
+// and the news index: no wall-clock timestamps.
+import BaseLayout from '../../layouts/Base.astro'
+import PageHero from '../../components/PageHero.astro'
+import BrandMark from '../../components/BrandMark.astro'
+import { suites } from '../../lib/registry'
+import { networkSites } from '../../lib/networkSites'
+import { indexArticles } from '../../lib/newsIndex'
+import { originFeedHref, originGroups, originHref } from '../../lib/originHubs'
+import { networkStatus } from '../../lib/networkStatus'
+import { breadcrumbJsonLd } from '../../lib/seo'
+
+const status = networkStatus(networkSites(), suites, originGroups(await indexArticles()))
+const plural = (n: number, one: string, many: string) => (n === 1 ? one : many)
+const totals = [
+  { label: 'Registry sites', value: status.totals.sites },
+  { label: 'NewsML feeds', value: status.totals.newsmlFeeds },
+  { label: 'Origins on the hub', value: status.totals.origins },
+  { label: 'Stories on the hub', value: status.totals.stories },
+  { label: 'Latest story', value: status.totals.latest ?? '—' },
+]
+const link = 'font-semibold text-brand-700 no-underline hover:underline dark:text-brand-400'
+const jsonLd = [breadcrumbJsonLd([
+  { name: 'Network', path: '/network' },
+  { name: 'Network status', path: '/network/status' },
+])]
+---
+<BaseLayout
+  title="Network status"
+  description={`Build-time snapshot of news coverage across the Ribose network: ${status.totals.sites} sites, ${status.totals.newsmlFeeds} NewsML feeds, ${status.totals.origins} origins and ${status.totals.stories} stories on the hub.`}
+  path="/network/status"
+  jsonLd={jsonLd}
+>
+  <PageHero
+    eyebrow="Network · Status"
+    title="Network status"
+    lede={`A build-time snapshot of news coverage across the Ribose network — ${status.totals.sites} sites in the wire registry, ${status.totals.newsmlFeeds} publishing a NewsML-G2 feed, and ${status.totals.stories} ${plural(status.totals.stories, 'story', 'stories')} from ${status.totals.origins} ${plural(status.totals.origins, 'origin', 'origins')} on the hub.`}
+    crumbs={[{ href: '/network', label: 'Network' }]}
+  >
+    <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+      <a href="/network" class={link}>Network directory</a>
+      <a href="/news" class={link}>All news</a>
+      <a href="/news/feeds" class={link}>Feeds &amp; subscriptions</a>
+      <span class="text-slate-500 dark:text-slate-500">Generated at build time from the wire sites registry and the news index</span>
+    </div>
+
+    <dl class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      {totals.map((total) => (
+        <div class="card p-4">
+          <dt class="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">{total.label}</dt>
+          <dd class="mt-1 text-3xl font-bold tabular-nums">{total.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </PageHero>
+
+  <section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6" aria-labelledby="network-status-sites">
+    <h2 id="network-status-sites" class="h-display text-2xl font-bold">Sites</h2>
+    <p class="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">Every site in the wire registry, with its feed, hub story count and latest story date.</p>
+    <div class="mt-5 overflow-x-auto">
+      <table class="w-full min-w-[46rem] border-collapse text-left text-sm">
+        <caption class="sr-only">News coverage by network site</caption>
+        <thead>
+          <tr class="border-b border-line text-xs uppercase tracking-wide text-slate-500 dark:border-slate-800 dark:text-slate-400">
+            <th scope="col" class="py-2 pr-4 font-medium">Site</th>
+            <th scope="col" class="py-2 pr-4 font-medium">Feeds</th>
+            <th scope="col" class="py-2 pr-4 text-right font-medium">Stories</th>
+            <th scope="col" class="py-2 font-medium">Latest story</th>
+          </tr>
+        </thead>
+        <tbody>
+          {status.sites.map((row) => (
+            <tr class="border-b border-line align-top dark:border-slate-800">
+              <th scope="row" class="py-3 pr-4 font-normal">
+                <div class="flex items-start gap-3">
+                  <BrandMark mark={row.mark} name={row.name} imgClass="h-7 w-7 shrink-0" decorative />
+                  <div class="min-w-0">
+                    <a href={row.url} rel="noopener" class="font-semibold text-ink no-underline hover:underline dark:text-slate-100">{row.name} <span aria-hidden="true">↗</span></a>
+                    <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-400">{row.description}</p>
+                  </div>
+                </div>
+              </th>
+              <td class="py-3 pr-4">
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+                  {row.newsml && (
+                    <a href={row.newsml} rel="noopener" class={link}>NewsML feed <span aria-hidden="true">↗</span></a>
+                  )}
+                  {row.origin && (
+                    <a href={originFeedHref(row.origin.origin)} class={link}>Atom feed</a>
+                  )}
+                  {!row.newsml && !row.origin && (
+                    <span class="text-slate-500 dark:text-slate-500">No feed</span>
+                  )}
+                </div>
+              </td>
+              <td class="py-3 pr-4 text-right tabular-nums">
+                {row.origin ? (
+                  <a href={originHref(row.origin.origin)} class={link} title={`${row.name} origin hub`}>{row.stories}</a>
+                ) : (
+                  <span class="text-slate-500 dark:text-slate-500">0</span>
+                )}
+              </td>
+              <td class="py-3 tabular-nums">
+                {row.latest ? (
+                  <time datetime={row.latest}>{row.latest}</time>
+                ) : (
+                  <span class="text-slate-500 dark:text-slate-500">no stories yet</span>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>
