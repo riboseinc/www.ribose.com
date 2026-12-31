@@ -1,0 +1,36 @@
+name: a11y
+
+# Accessibility audit (issue #297): runs axe-core over the built hub's key
+# templates in light and dark themes (scripts/a11y-audit.mjs) on every PR and
+# weekly, failing on serious/critical WCAG 2.2 A/AA violations.
+on:
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  a11y:
+    name: Accessibility audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Restore wire cache
+        uses: actions/cache@v4
+        with:
+          path: .wire-cache
+          key: wire-${{ github.run_id }}
+          restore-keys: wire-
+
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run audit:a11y
