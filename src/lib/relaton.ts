@@ -19,7 +19,10 @@ import { hreflangOf } from './editions'
 
 export const RELATON_SCHEMA_VERSION = 'v1.5.6'
 
-export const RELATON_XML_CONTENT_TYPE = 'application/xml; charset=utf-8'
+// Media types follow relaton.org's API (api.relaton.org/v3/documents):
+// XML as application/relaton+xml, JSON as application/json, YAML as
+// application/yaml.
+export const RELATON_XML_CONTENT_TYPE = 'application/relaton+xml; charset=utf-8'
 export const RELATON_JSON_CONTENT_TYPE = 'application/json; charset=utf-8'
 export const RELATON_YAML_CONTENT_TYPE = 'application/yaml; charset=utf-8'
 
@@ -29,7 +32,7 @@ export const relatonYamlHref = (article: Pick<Article, 'href'>): string => `${ar
 
 /** Machine-readable Relaton renditions linked from the article head. */
 export const relatonLinks = (article: Pick<Article, 'href'>): CitationLink[] => [
-  { type: 'application/xml', href: relatonXmlHref(article) },
+  { type: 'application/relaton+xml', href: relatonXmlHref(article) },
   { type: 'application/json', href: relatonJsonHref(article) },
   { type: 'application/yaml', href: relatonYamlHref(article) },
 ]

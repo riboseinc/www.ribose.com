@@ -216,14 +216,14 @@ describe('relaton export links', () => {
 
   it('links the Relaton alternates for the article head', () => {
     expect(relatonLinks(article())).toEqual([
-      { type: 'application/xml', href: '/news/2021-12-04-metanorma-pdf-protection.relaton.xml' },
+      { type: 'application/relaton+xml', href: '/news/2021-12-04-metanorma-pdf-protection.relaton.xml' },
       { type: 'application/json', href: '/news/2021-12-04-metanorma-pdf-protection.relaton.json' },
       { type: 'application/yaml', href: '/news/2021-12-04-metanorma-pdf-protection.relaton.yaml' },
     ])
   })
 
   it('declares the Relaton media types', () => {
-    expect(RELATON_XML_CONTENT_TYPE).toBe('application/xml; charset=utf-8')
+    expect(RELATON_XML_CONTENT_TYPE).toBe('application/relaton+xml; charset=utf-8')
     expect(RELATON_JSON_CONTENT_TYPE).toBe('application/json; charset=utf-8')
     expect(RELATON_YAML_CONTENT_TYPE).toBe('application/yaml; charset=utf-8')
   })
