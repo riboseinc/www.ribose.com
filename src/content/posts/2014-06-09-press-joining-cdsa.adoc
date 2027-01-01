@@ -2,6 +2,7 @@
 title: "Ribose joins CDSA to promote intellectual property security"
 date: 2014-06-09 12:00:00
 categories: [press]
+author: Ribose
 ---
 [.underline]#Press contact#
 

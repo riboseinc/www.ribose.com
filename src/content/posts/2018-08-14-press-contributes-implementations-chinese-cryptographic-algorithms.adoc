@@ -2,6 +2,7 @@
 title: "Ribose contributes implementations of Chinese cryptographic algorithms to OpenSSL"
 date: 2018-08-14 12:00:00
 categories: [press]
+author: Ribose
 ---
 *[.underline]#Ribose contributes implementations of Chinese cryptographic algorithms to OpenSSL#*
 

@@ -2,6 +2,7 @@
 title: "Ribose receives Hong Kong’s first SOC 2 / 3 reports from Ernst & Young"
 date: 2014-12-15 12:00:00
 categories: [press]
+author: Ribose
 ---
 [.underline]#Press contact#
 

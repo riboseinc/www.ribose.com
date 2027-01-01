@@ -2,6 +2,7 @@
 title: "Ribose Achieves Continued Verified Compliance to BS 202000:2022 Through Annual Assessment Program with BSI Pacific Limited"
 date: 2022-12-14 12:00:00
 categories: [press]
+author: Ribose
 ---
 *Ribose Achieves Continued Verified Compliance to BS 202000:2022 Through Annual Assessment Program with BSI Pacific Limited*
 

@@ -2,6 +2,7 @@
 title: "Ribose Achieves World’s First STAR Certification with CSA Cloud Controls Matrix v4"
 date: 2022-02-07 12:00:00
 categories: [press]
+author: Ribose
 ---
 *Ribose Achieves World’s First STAR Certification with CSA Cloud Controls Matrix v4*
 

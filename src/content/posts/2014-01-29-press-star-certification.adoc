@@ -2,6 +2,7 @@
 title: "Ribose first to achieve CSA STAR Certification compliant with latest cloud security standard"
 date: 2014-01-29 12:00:00
 categories: [press]
+author: Ribose
 ---
 [.underline]#Press contact#
 

@@ -2,6 +2,7 @@
 title: "Ribose joins Open Invention Network"
 date: 2015-03-05 12:00:00
 categories: [press]
+author: Ribose
 ---
 [.underline]#Press contact#
 

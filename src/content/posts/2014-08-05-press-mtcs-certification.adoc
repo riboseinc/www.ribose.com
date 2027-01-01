@@ -2,6 +2,7 @@
 title: "Ribose first Cloud Service Provider to achieve Multi-Tier Cloud Security certification"
 date: 2014-08-05 12:00:00
 categories: [press]
+author: Ribose
 ---
 [.underline]#Press contact#
 

@@ -2,6 +2,7 @@
 title: "Ribose approved for use by all UK Government departments through G-Cloud"
 date: 2014-07-30 12:00:00
 categories: [press]
+author: Ribose
 ---
 [.underline]#Press contact#
 

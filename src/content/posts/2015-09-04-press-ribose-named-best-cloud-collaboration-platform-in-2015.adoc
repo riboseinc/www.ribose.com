@@ -2,6 +2,7 @@
 title: "Ribose named Best Cloud Collaboration Platform in 2015 Technology Innovator Awards"
 date: 2015-09-04 12:00:00
 categories: [press]
+author: Ribose
 ---
 *[.underline]#Ribose Contact:#*
 
