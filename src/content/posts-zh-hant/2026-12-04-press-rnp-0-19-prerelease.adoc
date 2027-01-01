@@ -1,0 +1,62 @@
+---
+title: "RNP 0.19預覽版讓Thunderbird（雷鳥）得以試行後量子加密"
+date: 2026-12-04 12:00:00
+categories: [press]
+lang: zh-hant
+author: Ribose
+excerpt: "RNP 0.19預覽版讓Thunderbird（雷鳥）得以試行後量子加密。"
+---
+Ribose 透過 RNP 0.19 預覽版，將後量子密碼技術帶進電子郵件世界。Thunderbird 將藉此為數百萬用戶開展後量子保護先導計劃。Thunderbird 是目前唯一支援 OpenPGP 端對端加密的主流電子郵件客戶端。
+
+== 為何重要
+
+美國網絡安全暨基礎設施安全局（CISA）與合作機構指出，近期人工智能研究的發現可能影響部分現有密碼技術，並呼籲加快升級至後量子算法，以抵禦量子及傳統攻擊。
+
+今日發出的加密電子郵件，可能已被截取並儲存，待日後出現足夠強大的量子電腦時再行解密，即「先收集，後解密」。敏感資訊可能在存檔中長期保持加密狀態。訊息一經發出，便無法事後補加保護，因此必須在發出時已經加密。
+
+== 預覽版
+
+RNP 0.19 實現 OpenPGP 的後量子標準 RFC 9980《Post-Quantum Cryptography in OpenPGP》（2026年6月），並支援 OpenPGP v6 訊息。這是首個預設啟用 RFC 9980 後量子密碼及 v6 支援的 RNP 版本，可在 Botan 及 OpenSSL 兩個支援的密碼學後端上運作。
+
+最新 RNP 軟件支援：
+
+* 為電子郵件提供後量子保護，並在支援的密碼學程式庫上預設開啟。
+* 混合模式結合後量子算法與傳統算法，即使其中一種算法被破解，訊息仍受保護。
+
+Ribose 感謝 MTG AG 及 Mozilla，兩者均為 RNP 後量子工作的主要貢獻者。
+
+Ribose 創辦人Ronald Tse表示：「隱私與機密性必須經得起量子時代的考驗，私人通訊必須繼續保持私密。RNP現為電子郵件用戶帶來後量子保護－開源、免費，並建基於開放標準。」
+
+== 用戶應採取的行動
+
+RNP 用戶應安裝 RNP 0.19，並使用後量子算法產生新密鑰，以保護新電子郵件。現有密鑰及訊息仍可如常使用。
+
+== 取得方式
+
+RNP 是一款開源的 OpenPGP 程式庫，其0.19預覽版可於 https://www.rnpgp.org 取得，支援 Linux、macOS 及 Windows 等主流平台。所有 RNP 版本均同時附有傳統簽名及後量子簽名。
+
+RNP 支援 RFC 9980 的以下後量子密碼算法：ML-DSA-65 配 Ed25519、ML-DSA-87 配 Ed448、SLH-DSA-SHAKE-128s、SLH-DSA-SHAKE-128f、SLH-DSA-SHAKE-256s、ML-KEM-768 配 X25519，以及 ML-KEM-1024 配 X448。
+
+== 關於擎威 Ribose
+
+擎威 Ribose 致力為資訊安全需求較高的行業，提供非對稱安全（asymmetric security®）及標準化技術。擎威 Ribose 是 Deloitte Technology FAST 20 企業及 CVE 編號授權機構，並已通過多項國際資訊安全及品質標準認證。欲了解詳情，請瀏覽 ribose.com。
+
+免責聲明：本公告之原文版本為官方授權版本。譯文僅供方便參考，一切以原文為準，原文版本為唯一具法律效力的版本。
+
+請前往 businesswire.com 瀏覽源版本：https://www.businesswire.com/news/home/20261204032593/zh-HK/
+
+CONTACT:
+
+擎威 Ribose 聯絡人： +
+Ronald Tse +
+press@ribose.com +
+網站：https://www.ribose.com +
+Twitter：@RiboseUS
+
+---
+
+Originally published at:
+
+* https://www.businesswire.com/news/home/20261204188680/en/Riboses-RNP-Brings-Post-Quantum-Cryptography-to-Email[Business Wire: Ribose's RNP brings post-quantum cryptography to email]
+* https://www.businesswire.com/news/home/20261204032593/zh-HK/[Business Wire Chinese Traditional: Ribose RNP 將後量子密碼技術帶進電子郵件世界]
+* https://www.businesswire.com/news/home/20261204700751/zh-CN/[Business Wire Chinese Simplified: Ribose RNP 将后量子密码技术引入电子邮件领域]
