@@ -3,6 +3,7 @@ title: "Ribose contributes implementations of Chinese cryptographic algorithms t
 date: 2018-08-14 12:00:00
 categories: [press]
 author: Ribose
+excerpt: "Ribose contributes the SM2, SM3 and SM4 Chinese cryptographic algorithms to OpenSSL 1.1.1."
 ---
 *[.underline]#Ribose contributes implementations of Chinese cryptographic algorithms to OpenSSL#*
 

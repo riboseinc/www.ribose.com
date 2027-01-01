@@ -3,6 +3,7 @@ title: "Ribose achieves world’s most extensive integrated management system co
 date: 2015-07-03 12:00:00
 categories: [press]
 author: Ribose
+excerpt: "Ribose extends its PAS 99 certification to an integrated management system spanning seven management systems — the world's most extensive."
 ---
 [.underline]#Ribose contact#
 

@@ -3,6 +3,7 @@ title: "Ribose joins MESA in helping collaboration in media and entertainment in
 date: 2014-06-07 12:00:00
 categories: [press]
 author: Ribose
+excerpt: "Ribose joins the Media and Entertainment Services Alliance (MESA) to bring effective collaboration to the media and entertainment industry."
 ---
 [.underline]#Press contact#
 

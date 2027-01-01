@@ -3,6 +3,7 @@ title: "Ribose first to achieve CSA STAR Certification compliant with latest clo
 date: 2014-01-29 12:00:00
 categories: [press]
 author: Ribose
+excerpt: "Ribose is first to achieve CSA STAR Certification under CCM 3.0, one of two organizations worldwide with a Gold maturity rating."
 ---
 [.underline]#Press contact#
 

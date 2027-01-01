@@ -3,6 +3,7 @@ title: "Ribose joins CSA to promote international standards for cloud security"
 date: 2014-06-23 12:00:00
 categories: [press]
 author: Ribose
+excerpt: "Ribose joins the Cloud Security Alliance (CSA) to promote international standards for cloud security."
 ---
 [.underline]#Press contact#
 

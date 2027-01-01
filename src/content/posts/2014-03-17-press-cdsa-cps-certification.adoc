@@ -3,6 +3,7 @@ title: "Ribose achieves CDSA CPS Certification with lowest possible risk rating"
 date: 2014-03-17 12:00:00
 categories: [press]
 author: Ribose
+excerpt: "Ribose achieves CDSA Content Protection and Security certification with every audited area rated Green — the only collaboration platform certified to CPS."
 ---
 *Ribose achieves CDSA CPS Certification with lowest possible risk rating*
 

@@ -3,6 +3,7 @@ title: "Ribose awarded PAS 99 certification for integrated management systems"
 date: 2014-06-17 12:00:00
 categories: [press]
 author: Ribose
+excerpt: "Ribose achieves PAS 99:2012 certification — the first collaboration platform worldwide and the first Hong Kong organization to do so."
 ---
 [.underline]#Press contact#
 

@@ -3,6 +3,7 @@ title: "Ribose authorized as CVE Numbering Authority (CNA) by the CVE Program"
 date: 2023-04-25 12:00:00
 categories: [press]
 author: Ribose
+excerpt: "Ribose is authorized as a CVE Numbering Authority (CNA) by the CVE Program, issuing authoritative CVE information for its products and services."
 ---
 *Ribose authorized as CVE Numbering Authority (CNA) by the CVE Program*
 

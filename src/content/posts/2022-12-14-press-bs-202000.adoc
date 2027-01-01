@@ -3,6 +3,7 @@ title: "Ribose Achieves Continued Verified Compliance to BS 202000:2022 Through 
 date: 2022-12-14 12:00:00
 categories: [press]
 author: Ribose
+excerpt: "Ribose continues verified compliance to BS 202000:2022, the standardization management system standard, through an annual BSI Pacific assessment."
 ---
 *Ribose Achieves Continued Verified Compliance to BS 202000:2022 Through Annual Assessment Program with BSI Pacific Limited*
 

@@ -3,6 +3,7 @@ title: "Ribose Achieves World's First NIST Cybersecurity Framework Certification
 date: 2018-07-23 12:00:00
 categories: [press]
 author: Ribose
+excerpt: "Ribose becomes the world's first organization to certify to the NIST Cybersecurity Framework at Tier 4 (Adaptive), by BSI."
 ---
 *[.underline]#Ribose Achieves World's First NIST Cybersecurity Framework Certification by BSI +
 _Verified compliance to NIST Cybersecurity Framework at Tier 4 (Adaptive)_# +*

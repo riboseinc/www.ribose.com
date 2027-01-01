@@ -3,6 +3,7 @@ title: "Ribose approved for use by all UK Government departments through G-Cloud
 date: 2014-07-30 12:00:00
 categories: [press]
 author: Ribose
+excerpt: "Ribose is approved for use by all UK Government departments through the G-Cloud 5 framework, free of charge to 29,000 public sector bodies."
 ---
 [.underline]#Press contact#
 

@@ -3,6 +3,7 @@ title: "Ribose wins Security Innovation of the Year by Cloud Security Alliance A
 date: 2016-01-11 12:00:00
 categories: [press]
 author: Ribose
+excerpt: "Ribose is named Security Innovation of the Year by the Cloud Security Alliance (CSA) APAC in its inaugural awards."
 ---
 == [.underline]#Ribose Contact#
 
