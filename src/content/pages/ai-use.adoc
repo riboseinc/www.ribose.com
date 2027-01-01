@@ -1,0 +1,25 @@
+---
+title: AI use disclosure
+description: How Ribose uses AI tools in its news publication and the rules that apply.
+revision_date: 2027-01-02
+permalink: /ai-use/
+---
+
+== Our rule
+
+* No AI-generated release prose is published under a human byline. Every
+  article carries the name of its author or team, who is responsible for the
+  text.
+* Press releases that Ribose has distributed through Business Wire appear on
+  this site exactly as distributed; their text is not generated or rewritten
+  for this site.
+
+== Articles about AI
+
+Ribose builds open-source tools, including tools that use AI. Articles about
+that work are written and edited by the people named on them.
+
+== Reporting a concern
+
+If you see content on this site that you believe is misattributed, write to
+mailto:press@ribose.com[press@ribose.com].

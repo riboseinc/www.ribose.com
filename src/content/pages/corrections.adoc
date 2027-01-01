@@ -1,0 +1,35 @@
+---
+title: Corrections and updates
+description: How Ribose corrects published articles, and how to report an error.
+revision_date: 2027-01-02
+permalink: /corrections/
+---
+
+== Our commitment
+
+We correct mistakes. When a published article contains a material error, we
+correct the article and record the correction in the article, with the date
+the correction was made. We do not silently change published articles: a
+story does not change its meaning after publication without a record.
+
+== How corrections appear
+
+* Material corrections are noted on the article, with the date of the
+  correction and what changed.
+* Minor fixes (typographical or formatting corrections that do not change
+  meaning) are made without a note.
+* When an article is updated after publication with new information, the
+  update is noted on the article with its date.
+
+== Press releases
+
+Press releases that Ribose has distributed through Business Wire are
+reproduced on this site as published. Their text is not changed after
+distribution; where an error is found in a distributed release, any
+correction is issued through the same channel.
+
+== Reporting an error
+
+If you believe an article on this site contains an error, please write to
+mailto:press@ribose.com[press@ribose.com] with the article URL and what is
+wrong. We review reports and correct the article when warranted.

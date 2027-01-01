@@ -1,0 +1,33 @@
+---
+title: Editorial standards
+description: Who publishes the Ribose newsroom, how we correct errors, and how we use AI.
+revision_date: 2027-01-02
+permalink: /editorial/
+---
+
+== Masthead
+
+Ribose publishes the news on this site: announcements about the company, its
+open-source projects, and the standards work of the network of project sites.
+
+The publisher is https://www.ribose.com/[Ribose]. Editorial responsibility
+rests with the Ribose communications team. Questions about editorial content
+may be sent to mailto:press@ribose.com[press@ribose.com].
+
+== Bylines and sources
+
+Every article carries the name of its author or team. Articles republished
+from a project site link to the original and name the origin site as the
+canonical source.
+
+Press releases that Ribose has distributed through Business Wire are
+reproduced on this site as published; their text is not edited after
+distribution.
+
+== Corrections
+
+Our corrections policy is at link:/corrections[Corrections and updates].
+
+== AI use
+
+Our use of AI tools is described in the link:/ai-use[AI use disclosure].
