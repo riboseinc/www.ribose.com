@@ -48,7 +48,7 @@ const orgJsonLd = (await import('../lib/seo')).organizationJsonLd()
     {alternates && alternates.length > 0
       ? alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)
       : <link rel="alternate" hreflang="x-default" href={canonical} />}
-    <link rel="alternate" type="application/rss+xml" title="Ribose News" href="/news/feed.xml" />
+    <link rel="alternate" type="application/atom+xml" title="Ribose News" href="/news/feed.xml" />
     <link rel="alternate" type="application/feed+json" title="Ribose News (JSON Feed)" href="/news/feed.json" />
     {feedAlternate && <link rel="alternate" type="application/atom+xml" title={feedAlternate.title} href={feedAlternate.href} />}
     {markdownHref && <link rel="alternate" type="text/markdown" href={markdownHref} />}

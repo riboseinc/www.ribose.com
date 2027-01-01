@@ -1,4 +1,5 @@
 import { domainById, githubOrgs } from './registry'
+import { xmlDate } from './xml'
 
 // The one canonical site origin (Base.astro derives its URLs from
 // Astro.site; this constant serves the data pipelines).
@@ -98,10 +99,18 @@ export const newsArticleJsonLd = (article: {
   headline: article.headline,
   url: article.canonical,
   mainEntityOfPage: article.canonical,
-  ...(article.published ? { datePublished: article.published } : {}),
+  // RFC 3339 with a time zone: the index stores bare dates, and the feeds
+  // and structured data need a full timestamp (Google News / Search).
+  ...(article.published ? { datePublished: xmlDate(article.published) } : {}),
   inLanguage: article.language,
   ...(article.authors?.length
-    ? { author: article.authors.map((author) => ({ '@type': 'Person', name: author.name })) }
+    ? {
+        author: article.authors.map((author) => ({
+          '@type': 'Person',
+          name: author.name,
+          url: canonicalUrl('/people'),
+        })),
+      }
     : {}),
   ...(article.isBasedOn ? { isBasedOn: article.isBasedOn } : {}),
   ...(article.articleSection ? { articleSection: article.articleSection } : {}),
