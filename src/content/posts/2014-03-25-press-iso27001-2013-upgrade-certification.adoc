@@ -2,6 +2,7 @@
 title: "Ribose: world’s first collaboration platform to achieve ISO/IEC 27001:2013 certification"
 date: 2014-03-25 12:00:00
 categories: [press]
+author: Ribose
 ---
 [.underline]#Press contact#
 

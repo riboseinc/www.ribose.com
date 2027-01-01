@@ -2,6 +2,7 @@
 title: "Ribose becomes first cloud service provider outside Mainland China to complete CSA C-STAR Assessment on cloud security"
 date: 2015-06-24 12:00:00
 categories: [press]
+author: Ribose
 ---
 [.underline]#Ribose contact#
 

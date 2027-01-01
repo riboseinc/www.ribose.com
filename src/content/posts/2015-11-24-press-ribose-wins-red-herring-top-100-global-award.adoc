@@ -2,6 +2,7 @@
 title: "Ribose wins Red Herring Top 100 Global award"
 date: 2015-11-24 12:00:00
 categories: [press]
+author: Ribose
 ---
 == [.underline]#Ribose Contact:# 
 

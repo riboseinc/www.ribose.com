@@ -2,6 +2,7 @@
 title: "Ribose Achieves Certification to SS 584:2020 Multi-Tired Cloud Security Standard"
 date: 2022-11-29 12:00:00
 categories: [press]
+author: Ribose
 ---
 *Ribose Achieves Certification to SS 584:2020 Multi-Tired Cloud Security Standard*
 

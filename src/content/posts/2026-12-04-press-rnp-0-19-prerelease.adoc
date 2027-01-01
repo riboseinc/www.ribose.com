@@ -2,6 +2,7 @@
 title: "Ribose's RNP brings post-quantum cryptography to email"
 date: 2026-12-04 12:00:00
 categories: [press]
+author: Ribose
 excerpt: The RNP 0.19 prerelease enables Thunderbird's post-quantum pilot.
 ---
 London, United Kingdom

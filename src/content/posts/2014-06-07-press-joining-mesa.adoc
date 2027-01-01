@@ -2,6 +2,7 @@
 title: "Ribose joins MESA in helping collaboration in media and entertainment industry"
 date: 2014-06-07 12:00:00
 categories: [press]
+author: Ribose
 ---
 [.underline]#Press contact#
 

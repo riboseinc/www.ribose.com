@@ -2,6 +2,7 @@
 title: "Ribose becomes world’s first collaboration platform to achieve ISO 22301 certification"
 date: 2014-06-02 12:00:00
 categories: [press]
+author: Ribose
 ---
 [.underline]#Press contact#
 
