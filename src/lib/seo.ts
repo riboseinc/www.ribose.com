@@ -104,13 +104,7 @@ export const newsArticleJsonLd = (article: {
   ...(article.published ? { datePublished: xmlDate(article.published) } : {}),
   inLanguage: article.language,
   ...(article.authors?.length
-    ? {
-        author: article.authors.map((author) => ({
-          '@type': 'Person',
-          name: author.name,
-          url: canonicalUrl('/people'),
-        })),
-      }
+    ? { author: article.authors.map((author) => ({ '@type': 'Person', name: author.name })) }
     : {}),
   ...(article.isBasedOn ? { isBasedOn: article.isBasedOn } : {}),
   ...(article.articleSection ? { articleSection: article.articleSection } : {}),

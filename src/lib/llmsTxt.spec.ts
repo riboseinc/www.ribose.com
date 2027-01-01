@@ -58,7 +58,7 @@ describe('llmsTxt', () => {
 
   it('links the company, security, news, and feed pages', () => {
     for (const path of [
-      '/company', '/people', '/customers', '/community', '/company/awards',
+      '/company', '/customers', '/community', '/company/awards',
       '/security', '/security/advisories', '/cve-policy', '/openpgp_keys',
       '/news', '/news/feed.xml', '/news/feed.json', '/news-data/feed.json', '/news-data/newsml.xml',
       '/news/feeds', '/news/feeds.opml', '/network',
@@ -72,7 +72,7 @@ describe('llmsTxt', () => {
   })
 
   it('links existing page sources for the company/security/news pages', () => {
-    for (const path of ['/company', '/people', '/customers', '/community', '/company/awards', '/security', '/security/advisories', '/cve-policy', '/openpgp_keys', '/news']) {
+    for (const path of ['/company', '/customers', '/community', '/company/awards', '/security', '/security/advisories', '/cve-policy', '/openpgp_keys', '/news']) {
       const sources = routeSource(path)
       expect(sources.some((src) => existsSync(new URL(src, import.meta.url))), `${path} → ${sources.join(' | ')}`).toBe(true)
     }

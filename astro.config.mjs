@@ -140,6 +140,7 @@ export default defineConfig({
     '/advisories/ra-2023-04-11': '/security/advisories/ra-2023-04-11',
     '/advisories/ra-2025-11-20': '/security/advisories/ra-2025-11-20',
     '/careers': '/company',
+    '/people': '/company',
     '/commitments': '/company',
     '/features': '/technologies',
     '/developers': '/technologies',

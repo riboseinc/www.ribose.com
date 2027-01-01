@@ -35,13 +35,6 @@ export const OG_PAGES: readonly OgStaticPage[] = [
     subtitle: 'An open technology company — founded 2012, headquartered in London, with an office in Hong Kong.',
   },
   {
-    path: '/people',
-    image: '/og/pages/people.png',
-    kicker: 'Ribose',
-    title: 'People',
-    subtitle: 'The Ribose team and advisory board.',
-  },
-  {
     path: '/customers',
     image: '/og/pages/customers.png',
     kicker: 'Ribose',

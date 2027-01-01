@@ -127,8 +127,8 @@ describe('newsArticleJsonLd', () => {
       articleSection: 'Metanorma',
     })
     expect(ld.author).toEqual([
-      { '@type': 'Person', name: 'Ronald Tse', url: 'https://www.ribose.com/people' },
-      { '@type': 'Person', name: 'Jeffrey Lau', url: 'https://www.ribose.com/people' },
+      { '@type': 'Person', name: 'Ronald Tse' },
+      { '@type': 'Person', name: 'Jeffrey Lau' },
     ])
     expect(ld.isBasedOn).toBe('https://www.metanorma.org/blog/2026-01-01-x/')
     expect(ld.articleSection).toBe('Metanorma')
