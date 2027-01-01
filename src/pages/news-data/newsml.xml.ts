@@ -1,4 +1,4 @@
-// NewsML-G2 (IPTC 2.35) projection of the news stream.
+// NewsML-G2 (IPTC 2.36) projection of the news stream.
 import { newsStream } from '../../lib/newsStream'
 import { buildNewsmlMessage } from '../../lib/newsml'
 import { SITE } from '../../lib/seo'

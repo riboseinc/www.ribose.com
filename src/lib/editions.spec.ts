@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Article } from './article'
-import { hreflangAlternates, hreflangOf, languageName, storyEditions } from './editions'
+import { hreflangAlternates, hreflangOf, languageName, storyEditions, newsIndexAlternates } from './editions'
 
 const article = (over: Partial<Article>): Article => ({
   urn: 'urn:ribose:news:2026-03-01-cna',
@@ -92,5 +92,16 @@ describe('hreflangAlternates', () => {
     expect(alternates?.find((a) => a.hreflang === 'x-default')?.href).toBe(
       'https://www.ribose.com/news/zh-hans/2026-03-01-cna',
     )
+  })
+})
+
+describe('newsIndexAlternates', () => {
+  it('clusters the three news indexes with English as x-default', () => {
+    expect(newsIndexAlternates()).toEqual([
+      { hreflang: 'en', href: 'https://www.ribose.com/news' },
+      { hreflang: 'zh-Hant', href: 'https://www.ribose.com/news/zh-hant' },
+      { hreflang: 'zh-Hans', href: 'https://www.ribose.com/news/zh-hans' },
+      { hreflang: 'x-default', href: 'https://www.ribose.com/news' },
+    ])
   })
 })

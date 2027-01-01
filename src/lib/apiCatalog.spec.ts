@@ -118,4 +118,13 @@ describe('public/_headers', () => {
     )
     expect(headers).toContain('/schemas/*\n  Content-Type: application/schema+json')
   })
+
+  it('serves the Atom feeds and the JSON Feed with their registered media types', () => {
+    const headers = readFileSync(new URL('../../public/_headers', import.meta.url), 'utf8')
+    expect(headers).toContain('/news/feed.xml\n  Content-Type: application/atom+xml; charset=utf-8')
+    expect(headers).toContain('/news-data/feed.xml\n  Content-Type: application/atom+xml; charset=utf-8')
+    expect(headers).toContain('/news/origin/:origin/feed.xml\n  Content-Type: application/atom+xml; charset=utf-8')
+    expect(headers).toContain('/news/domain/:domain/feed.xml\n  Content-Type: application/atom+xml; charset=utf-8')
+    expect(headers).toContain('/news/feed.json\n  Content-Type: application/feed+json; charset=utf-8')
+  })
 })

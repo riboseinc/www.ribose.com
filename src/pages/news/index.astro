@@ -7,6 +7,7 @@ import BrandMark from '../../components/BrandMark.astro'
 import PageHero from '../../components/PageHero.astro'
 import { readingTime } from '../../lib/readingTime'
 import { breadcrumbJsonLd } from '../../lib/seo'
+import { newsIndexAlternates } from '../../lib/editions'
 
 const jsonLd = [breadcrumbJsonLd([{ name: 'News', path: '/news' }])]
 const all = await indexArticles()
@@ -23,7 +24,7 @@ const chips = [
   { filter: 'kind:', label: 'All', icon: 'grid', count: all.length },
 ]
 ---
-<BaseLayout title="News" description="News from across the Ribose technology network and the full archive since 2012." path="/news" jsonLd={jsonLd}>
+<BaseLayout title="News" description="News from across the Ribose technology network and the full archive since 2012." path="/news" jsonLd={jsonLd} alternates={newsIndexAlternates()}>
   <PageHero eyebrow="Newsroom" title="News" lede="Corporate announcements, product launches, and standards work — the full press archive since 2012, with product articles republished in full (canonical at their origin site).">
     <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
       <span class="text-slate-500 dark:text-slate-400">Feeds:</span>

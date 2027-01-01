@@ -2,13 +2,14 @@
 import BaseLayout from '../../layouts/Base.astro'
 import { posts } from '../../lib/posts'
 import { breadcrumbJsonLd } from '../../lib/seo'
+import { newsIndexAlternates } from '../../lib/editions'
 const zh = posts.filter((p) => p.lang === 'zh-hant').sort((a, b) => b.date.localeCompare(a.date))
 const jsonLd = [breadcrumbJsonLd([
   { name: 'News', path: '/news' },
   { name: '繁體中文', path: '/news/zh-hant' },
 ])]
 ---
-<BaseLayout title="News (繁體中文)" description="Ribose 新聞 — 繁體中文版本。" path="/news/zh-hant" lang="zh-hant" jsonLd={jsonLd}>
+<BaseLayout title="News (繁體中文)" description="Ribose 新聞 — 繁體中文版本。" path="/news/zh-hant" lang="zh-hant" jsonLd={jsonLd} alternates={newsIndexAlternates()}>
   <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6" lang="zh-hant">
     <p class="eyebrow">Newsroom</p>
     <h1 class="h-display mt-2 text-4xl font-bold sm:text-5xl">新聞（繁體中文）</h1>

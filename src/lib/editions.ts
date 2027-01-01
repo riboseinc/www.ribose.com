@@ -61,3 +61,13 @@ export const hreflangAlternates = (
     { hreflang: 'x-default', href: canonicalUrl(defaultEdition.href) },
   ]
 }
+
+/** hreflang alternates for the three news indexes: the English index at
+ *  /news, the Traditional Chinese index at /news/zh-hant and the Simplified
+ *  Chinese index at /news/zh-hans, with x-default pointing at English. */
+export const newsIndexAlternates = (): HreflangAlternate[] => [
+  { hreflang: 'en', href: canonicalUrl('/news') },
+  { hreflang: 'zh-Hant', href: canonicalUrl('/news/zh-hant') },
+  { hreflang: 'zh-Hans', href: canonicalUrl('/news/zh-hans') },
+  { hreflang: 'x-default', href: canonicalUrl('/news') },
+]

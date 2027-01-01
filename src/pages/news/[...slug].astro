@@ -13,6 +13,7 @@ import { originalSource } from '../../lib/origin'
 import { originHref, originLabel } from '../../lib/originHubs'
 import { storyEditions, hreflangAlternates } from '../../lib/editions'
 import { relatedStories } from '../../lib/related'
+import { xmlDate } from '../../lib/xml'
 
 export async function getStaticPaths() {
   const all = await allArticles()
@@ -67,7 +68,7 @@ const jsonLd = [
   description={article.subheadline ?? article.title}
   path={canonicalPath}
   type="article"
-  publishedTime={article.date}
+  publishedTime={xmlDate(article.date)}
   jsonLd={jsonLd}
   canonicalHref={source ? article.canonical : undefined}
   lang={article.lang}

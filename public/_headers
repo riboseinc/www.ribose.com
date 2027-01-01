@@ -57,3 +57,21 @@
 
 /*.relaton.yaml
   Content-Type: application/yaml; charset=utf-8
+
+# News feeds: serve the Atom feeds and the JSON Feed with their registered
+# media types rather than the extension default (application/xml /
+# application/json).
+/news/feed.xml
+  Content-Type: application/atom+xml; charset=utf-8
+
+/news-data/feed.xml
+  Content-Type: application/atom+xml; charset=utf-8
+
+/news/origin/:origin/feed.xml
+  Content-Type: application/atom+xml; charset=utf-8
+
+/news/domain/:domain/feed.xml
+  Content-Type: application/atom+xml; charset=utf-8
+
+/news/feed.json
+  Content-Type: application/feed+json; charset=utf-8

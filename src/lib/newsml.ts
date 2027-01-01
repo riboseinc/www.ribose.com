@@ -1,4 +1,4 @@
-// NewsML-G2 (IPTC 2.35 Power) projection of the news stream. Each item
+// NewsML-G2 (IPTC 2.36 Power) projection of the news stream. Each item
 // carries the article's canonical link (its origin site for republished
 // stories), an alternate link to the hub article page, contentMeta with
 // headline/description/by/language, and the body as inline XHTML plus a
@@ -51,7 +51,7 @@ export const buildNewsmlItem = (item: NewsmlItemInput, base: string = SITE): str
         <remoteContent href="${escapeXml(item.alternate)}" contenttype="text/html" rendition="rnd:main"/>
       </contentSet>`
     : ''
-  return `    <newsItem xml:lang="${escapeXml(item.lang)}" standard="NewsML-G2" standardversion="2.35" conformance="power" guid="${escapeXml(item.guid)}" version="${item.version ?? 1}">
+  return `    <newsItem xml:lang="${escapeXml(item.lang)}" standard="NewsML-G2" standardversion="2.36" conformance="power" guid="${escapeXml(item.guid)}" version="${item.version ?? 1}">
       <itemMeta>
         <itemClass qcode="ninat:text"/>
         <provider qcode="${escapeXml(provider.qcode)}">

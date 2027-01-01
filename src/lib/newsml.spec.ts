@@ -18,7 +18,7 @@ describe('buildNewsmlItem', () => {
   it('emits itemMeta with canonical and alternate links and contentMeta fields', () => {
     const xml = buildNewsmlItem(item())
     expect(xml).toContain('guid="urn:ribose:news:2026-01-01:press-x"')
-    expect(xml).toContain('standard="NewsML-G2" standardversion="2.35" conformance="power"')
+    expect(xml).toContain('standard="NewsML-G2" standardversion="2.36" conformance="power"')
     expect(xml).toContain('<link rel="irel:canonical" href="https://www.ribose.com/news/2026-01-01-press-x"/>')
     expect(xml).toContain('<link rel="irel:alternate" href="https://www.ribose.com/news/2026-01-01-press-x"/>')
     expect(xml).toContain('<language tag="en"/>')

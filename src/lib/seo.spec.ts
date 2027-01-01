@@ -104,7 +104,7 @@ describe('newsArticleJsonLd', () => {
       language: 'en',
     })
     expect(ld.mainEntityOfPage).toBe('https://www.metanorma.org/blog/2026-01-01-x/')
-    expect(ld.datePublished).toBe('2026-01-01')
+    expect(ld.datePublished).toBe('2026-01-01T00:00:00Z')
     expect(ld.inLanguage).toBe('en')
     expect(ld.license).toBe(CONTENT_LICENSE_URL)
     expect('author' in ld).toBe(false)
@@ -127,11 +127,18 @@ describe('newsArticleJsonLd', () => {
       articleSection: 'Metanorma',
     })
     expect(ld.author).toEqual([
-      { '@type': 'Person', name: 'Ronald Tse' },
-      { '@type': 'Person', name: 'Jeffrey Lau' },
+      { '@type': 'Person', name: 'Ronald Tse', url: 'https://www.ribose.com/people' },
+      { '@type': 'Person', name: 'Jeffrey Lau', url: 'https://www.ribose.com/people' },
     ])
     expect(ld.isBasedOn).toBe('https://www.metanorma.org/blog/2026-01-01-x/')
     expect(ld.articleSection).toBe('Metanorma')
+  })
+
+  it('normalises a datetime with an offset to a UTC RFC 3339 stamp', () => {
+    const ld = newsArticleJsonLd({
+      headline: 'H', canonical: 'https://x/', published: '2026-09-02T14:00:00+08:00', language: 'en',
+    })
+    expect(ld.datePublished).toBe('2026-09-02T06:00:00Z')
   })
 })
 
