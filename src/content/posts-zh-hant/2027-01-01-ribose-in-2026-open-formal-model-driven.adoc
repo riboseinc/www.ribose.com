@@ -51,6 +51,7 @@ moxml 0.6.96 把同一個理念帶到各種格式：以 Rust、TypeScript、Pyth
 
 *標準與術語*
 
+* link:/news/2027-01-01-metanorma-metanorma-2026-in-review-and-2027-programme[Metanorma in 2027: the toolchain of 2026 and the programme for the year]
 * link:/news/2027-01-01-relaton-relaton-2026-in-review-and-2027-programme[Relaton in 2027: the 2026 record and the programme for the year]
 * link:/news/2027-01-01-glossarist-glossarist-2026-in-review-and-2027-programme[Glossarist in 2027: the model, the suite and the programme for the year]
 * link:/news/2027-01-01-ceradoc-ceradoc-2026-in-review-and-2027-lookahead[Ceradoc in 2027: the seal of 2026 and the programme for the year]
