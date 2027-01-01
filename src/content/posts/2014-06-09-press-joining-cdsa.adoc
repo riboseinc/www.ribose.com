@@ -3,6 +3,7 @@ title: "Ribose joins CDSA to promote intellectual property security"
 date: 2014-06-09 12:00:00
 categories: [press]
 author: Ribose
+excerpt: "Ribose joins the Content Delivery and Security Association (CDSA) to promote intellectual property security across its lifecycle."
 ---
 [.underline]#Press contact#
 

@@ -3,6 +3,7 @@ title: "Ribose joins Open Invention Network"
 date: 2015-03-05 12:00:00
 categories: [press]
 author: Ribose
+excerpt: "Ribose joins the Open Invention Network to support patent non-aggression for Linux."
 ---
 [.underline]#Press contact#
 

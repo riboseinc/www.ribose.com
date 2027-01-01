@@ -3,6 +3,7 @@ title: "Ribose becomes world’s first casual collaboration platform to achieve 
 date: 2014-11-10 12:00:00
 categories: [press]
 author: Ribose
+excerpt: "Ribose becomes the world's first casual collaboration platform to achieve ISO/IEC 20000-1:2011 certification for IT service management."
 ---
 [.underline]#Press contact#
 

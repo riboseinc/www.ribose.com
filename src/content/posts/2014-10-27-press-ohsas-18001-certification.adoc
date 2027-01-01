@@ -3,6 +3,7 @@ title: "Ribose committed to health and safety with OHSAS 18001:2007 certificatio
 date: 2014-10-27 12:00:00
 categories: [press]
 author: Ribose
+excerpt: "Ribose achieves OHSAS 18001:2007 certification for its occupational health and safety management system."
 ---
 [.underline]#Press contact#
 

@@ -3,6 +3,7 @@ title: "Ribose Achieves Certification to SS 584:2020 Multi-Tired Cloud Security 
 date: 2022-11-29 12:00:00
 categories: [press]
 author: Ribose
+excerpt: "Ribose achieves certification and renewal to SS 584:2020, the Singapore multi-tiered cloud security standard, at the highest Tier 3."
 ---
 *Ribose Achieves Certification to SS 584:2020 Multi-Tired Cloud Security Standard*
 

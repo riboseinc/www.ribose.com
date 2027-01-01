@@ -3,6 +3,7 @@ title: "Ribose first Cloud Service Provider to achieve Multi-Tier Cloud Security
 date: 2014-08-05 12:00:00
 categories: [press]
 author: Ribose
+excerpt: "Ribose becomes the world's first cloud service provider certified under Singapore's Multi-Tier Cloud Security standard, SS 584."
 ---
 [.underline]#Press contact#
 

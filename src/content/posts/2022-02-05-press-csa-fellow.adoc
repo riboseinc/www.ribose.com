@@ -3,6 +3,7 @@ title: "Ribose’s Ronald Tse named Cloud Security Alliance Research Fellow"
 date: 2022-02-05 12:00:00
 categories: [press]
 author: Ribose
+excerpt: "Ronald Tse, founder of Ribose, is recognized as a Research Fellow by the Cloud Security Alliance (CSA)."
 ---
 *Ribose’s Ronald Tse named Cloud Security Alliance Research Fellow*
 

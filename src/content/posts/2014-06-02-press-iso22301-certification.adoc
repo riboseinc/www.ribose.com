@@ -3,6 +3,7 @@ title: "Ribose becomes world’s first collaboration platform to achieve ISO 223
 date: 2014-06-02 12:00:00
 categories: [press]
 author: Ribose
+excerpt: "Ribose becomes the world's first collaboration platform and first Hong Kong organization to achieve ISO 22301:2012 business continuity certification."
 ---
 [.underline]#Press contact#
 

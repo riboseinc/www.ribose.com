@@ -3,6 +3,7 @@ title: "Ribose: World’s first cloud service provider certified to Multi-Tier C
 date: 2014-12-08 12:00:00
 categories: [press]
 author: Ribose
+excerpt: "Ribose, the first cloud service provider certified to Singapore's MTCS standard, achieves its highest security tier: Level 3."
 ---
 [.underline]#Press contact#
 

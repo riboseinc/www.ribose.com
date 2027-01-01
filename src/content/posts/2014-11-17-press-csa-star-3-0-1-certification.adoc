@@ -3,6 +3,7 @@ title: "Ribose first to achieve CSA STAR Certification with new CCM 3.0.1 cloud 
 date: 2014-11-17 12:00:00
 categories: [press]
 author: Ribose
+excerpt: "Ribose is the first cloud service provider to achieve CSA STAR Certification under CCM 3.0.1, and the first with two consecutive STAR Gold Certifications."
 ---
 [.underline]#Press contact#
 

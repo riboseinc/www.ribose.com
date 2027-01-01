@@ -3,6 +3,7 @@ title: "Ribose achieves world’s first CSA STAR Attestation from Ernst & Young"
 date: 2015-01-14 12:00:00
 categories: [press]
 author: Ribose
+excerpt: "Ribose achieves the world's first CSA STAR Attestation from Ernst & Young, and is the only provider with both STAR Certification and STAR Attestation."
 ---
 *Ribose achieves world’s first CSA STAR Attestation from Ernst & Young*
 

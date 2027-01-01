@@ -3,6 +3,7 @@ title: "Ribose 獲得 ISO/IEC 27001 認證"
 date: 2013-10-21 12:00:00
 categories: [press]
 author: Ribose
+excerpt: "Ribose 成為首個獲得 ISO/IEC 27001 認證的非企業、以消費者為中心的協作平臺。"
 ---
 *Ribose 獲得 ISO/IEC 27001 認證*
 
