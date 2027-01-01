@@ -38,7 +38,6 @@ interface LinkItem {
 
 const COMPANY_LINKS: LinkItem[] = [
   { label: 'Company', path: '/company', description: 'About Ribose: the company, partners, supporters, memberships, and contact.' },
-  { label: 'People', path: '/people', description: 'The Ribose team and advisory board.' },
   { label: 'Customers', path: '/customers', description: 'The standards bodies, government agencies, and enterprises that rely on Ribose technology.' },
   { label: 'Community work', path: '/community', description: 'The non-profit organizations, open registries, and community services Ribose supports with engineering and stewardship.' },
   { label: 'Awards', path: '/company/awards', description: 'Recognition received by Ribose.' },

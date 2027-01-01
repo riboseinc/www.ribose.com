@@ -40,7 +40,6 @@ const PAGES = [
   { path: '/customers/', label: 'customers' },
   { path: '/community/', label: 'community' },
   { path: '/company/', label: 'company' },
-  { path: '/people/', label: 'people' },
   { path: '/security/', label: 'security' },
   { path: '/security/advisories/ra-2026-12-26', label: 'advisory' },
   { path: '/for/developers', label: 'audience' },
