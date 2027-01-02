@@ -1,0 +1,103 @@
+---
+title: "Ribose collaboration platform releases, March–June 2013"
+date: 2013-06-10 00:00:00
+categories: ribose
+author: Ribose
+excerpt: "Release notes for the Ribose collaboration platform updates of March, April, May and June 2013, gathered from the four announcements posted at the time."
+archived: true
+---
+Release notes for the Ribose collaboration platform updates of March, April,
+May and June 2013, gathered from the four announcements that were posted at
+the time.
+
+== 18 March 2013
+
+Ribose has just been updated on 3/18/2013, mainly a bugfix release.
+
+The status message has been relocated to the top right corner, giving
+you more space for widgets. You can now edit the status message by
+clicking on your name and then clicking 'Update status'.
+
+This release also fixes bugs relating to:
+
+* XSS
+
+* space invitations
+
+* rich text editing
+
+* real time updates
+
+* locale
+
+== 8 April 2013
+
+Ribose has just been updated on 4/8/2013.
+Some UI styling changes across the board. All reported security issues
+have been resolved and fixed.
+This release also contains numerous bugfixes to:
+
+* Widgets
+
+* Calendar
+
+* Files
+
+* Todos
+
+* Settings
+
+* Discussions
+
+* Tags
+
+== May 2013
+
+Hello fellow Ribosers!
+
+Our May release has been deployed a week ago, containing new features as
+well as fixes for bugs reported by our users (thank you!)
+
+Upon login you will notice the new intro screen, showing your avatar
+with a clearer progress indicator.
+
+The Chat interface has been revamped to give you more screen space
+allowing easier focus on the content area. For those who often work with
+multiple tabs, the title bar now blinks to let you know when a new
+message arrives. Chat statuses are now "available", "busy" and
+"invisible" to better reflect what they do.
+
+Sending feedback to our team has never been easier now with the newly
+designed feedback forms. Bugfixes in this release cover a wide spectrum
+including invitations, Calendar, Wiki, Widgets, Files, email, People,
+ToDos, Notification. Lastly, numerous performance enhancements have been
+included this time.
+
+We are committed to make Ribose better and better. Stay tuned for our
+next release in couple weeks. In the meantime, enjoy Riboseing!
+
+Team Ribose
+
+== June 2013
+
+Hello!
+
+Our June release was just put up a week ago with feature updates as well
+as fixes.
+
+At www.ribose.com you'll see our shiny new public site which foretells
+some design changes to come in the application. Public facing parts of
+the application have been updated as well, including the login page.
+
+You can now see who you have invited to via People > Requests > Sent.
+For those who often use multiple tabs, no more missing new notifications
+and chat messages -- these events now show up in the title bar so you
+know something happening just by looking at the title.
+
+Numerous bug fixes in Guidance, Chat, Tags and some security hardening.
+
+We are still tweaking and adding stuff to www.ribose.com, feel free to
+send us an email feedback@ribose.com if you have any suggestions or
+criticism.
+
+Ribose team

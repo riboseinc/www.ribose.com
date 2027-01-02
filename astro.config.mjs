@@ -7,6 +7,7 @@ import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
 import { buildSitemapDates, lastmodForPath } from './src/lib/sitemapDates'
 import { loadSitemapDatesInput } from './src/lib/sitemapData'
+import { buildMergedPostRedirects } from './src/lib/mergedPosts'
 
 const root = path.dirname(fileURLToPath(import.meta.url))
 
@@ -104,6 +105,21 @@ for (const [dir, prefix, targetPrefix] of [
   }
 }
 
+// Duplicate posts merged into a single surviving story (see
+// data/merged-post-redirects.json): the retired post's URL, its date-form
+// URL, its old /blog/ URL and any earlier legacy redirect that pointed at
+// it all resolve to the survivor.
+const mergedPosts = buildMergedPostRedirects(
+  JSON.parse(fs.readFileSync(path.join(root, 'data/merged-post-redirects.json'), 'utf8')),
+)
+const mergedPostRedirects = mergedPosts.redirects
+for (const map of [postRedirects, frontmatterDatedPosts]) {
+  for (const [from, to] of Object.entries(map)) {
+    const survivor = mergedPosts.targets.get(to)
+    if (survivor) map[from] = survivor
+  }
+}
+
 // Wire article media lives inside the published bundle next to each item;
 // the hub serves that artifact tree under /news-data so wire pages resolve
 // the /news-data/articles/... media hrefs (see LocalWireReader).
@@ -154,6 +170,7 @@ export default defineConfig({
     ...postRedirects,
     ...projectRedirects,
     ...frontmatterDatedPosts,
+    ...mergedPostRedirects,
   },
   // Hash-based CSP (issue #296). Astro emits a per-page
   // <meta http-equiv="content-security-policy"> carrying SHA-256 hashes for
