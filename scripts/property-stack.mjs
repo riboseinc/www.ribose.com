@@ -50,6 +50,24 @@ export const SITES = [
   { name: 'essenfont', repo: 'essenfont/essenfont.github.io' },
   { name: 'capsium', repo: 'capsiums/capsium.github.io', note: 'org is capsiums' },
   { name: 'site-template', repo: 'riboseinc/site-template', note: 'the conforming scaffold — kept aligned so new properties start aligned' },
+  { name: 'ribose', repo: 'riboseinc/www.ribose.com', note: 'the hub site' },
+  { name: 'metanorma', repo: 'metanorma/metanorma.org' },
+  { name: 'pubid', repo: 'pubid/pubid.github.io' },
+  { name: 'leptris', repo: 'leptris/leptris.github.io' },
+  { name: 'konneal', repo: 'konneal/konneal.github.io' },
+  { name: 'fontist', repo: 'fontist/fontist.github.io' },
+  { name: 'chemomer', repo: 'chemomer/chemomer.github.io' },
+  { name: 'plurimath', repo: 'plurimath/plurimath.github.io' },
+  { name: 'atmospheris', repo: 'atmospheris/atmospheris.github.io' },
+  { name: 'paneron', repo: 'paneron/paneron.github.io' },
+  { name: 'omnizip', repo: 'omnizip/omnizip.github.io' },
+  { name: 'metfont', repo: 'MetFont/metfont.github.io', pkgPath: 'site/package.json' },
+  { name: 'ukiryu', repo: 'ukiryu/ukiryu.github.io' },
+  { name: 'limnium', repo: 'limnium/limnium.github.io' },
+  { name: 'semalume', repo: 'semalume/semalume.github.io' },
+  { name: 'arrolio', repo: 'arrolio/arrolio.github.io' },
+  { name: 'primmel', repo: 'primmel/primmel.github.io' },
+  { name: 'conormis', repo: 'conormis/conormis.github.io' },
 ]
 
 // Drift between a parsed package.json and TARGETS: one entry per core package
@@ -82,9 +100,10 @@ export function selectSites(only) {
   return SITES.filter((s) => wanted.includes(s.name))
 }
 
-// Reads a repo's root package.json from GitHub (no clone needed).
-export function readRemotePkg(repo) {
-  const content = execFileSync('gh', ['api', `repos/${repo}/contents/package.json`, '--jq', '.content'], {
+// Reads a repo's package.json from GitHub (no clone needed). Sites whose
+// site lives in a subdirectory (metfont: site/) set pkgPath.
+export function readRemotePkg(repo, pkgPath = 'package.json') {
+  const content = execFileSync('gh', ['api', `repos/${repo}/contents/${pkgPath}`, '--jq', '.content'], {
     encoding: 'utf8',
   })
   return JSON.parse(Buffer.from(content, 'base64').toString('utf8'))
