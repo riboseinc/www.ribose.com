@@ -28,7 +28,7 @@ let drifted = 0
 for (const site of sites) {
   let line
   try {
-    const drift = coreDrift(readRemotePkg(site.repo))
+    const drift = coreDrift(readRemotePkg(site.repo, site.pkgPath))
     if (drift.length === 0) {
       line = `ok     ${site.name} (${site.repo})`
     } else {

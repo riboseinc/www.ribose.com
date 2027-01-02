@@ -10,7 +10,7 @@
 // usage: node scripts/news-quality-check.mjs [options]
 import { writeFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
-import { parseNewsMessage } from 'newsmlg2-ts'
+import { parseNewsMessage } from 'newsmlg2'
 import { loadWireSites, selectSites } from './newsml-feeds.mjs'
 import {
   DEFAULT_FLOOR,

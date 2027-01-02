@@ -10,7 +10,7 @@
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { TARGETS, selectSites, readRemotePkg } from './property-stack.mjs'
 
@@ -54,7 +54,7 @@ function applyChanges(pkgPath, pkg, changes) {
 }
 
 function sweepSite(site) {
-  const pkg = readRemotePkg(site.repo)
+  const pkg = readRemotePkg(site.repo, site.pkgPath)
   const changes = plannedChanges(pkg)
   if (changes.length === 0) return 'aligned'
   const summary = changes.map((c) => `${c.name} ${c.current} -> ${c.target}`).join(', ')
@@ -64,10 +64,14 @@ function sweepSite(site) {
   try {
     run('gh', ['repo', 'clone', site.repo, dir])
     run('git', ['checkout', '-b', BRANCH], dir)
-    const pkgPath = join(dir, 'package.json')
+    const relPkg = site.pkgPath ?? 'package.json'
+    const pkgDir = dirname(relPkg)
+    const pkgPath = join(dir, relPkg)
     applyChanges(pkgPath, pkg, changes)
-    run('npm', ['install', '--package-lock-only', '--ignore-scripts'], dir)
-    const staged = ['package.json', 'package-lock.json'].filter((f) => existsSync(join(dir, f)))
+    run('npm', ['install', '--package-lock-only', '--ignore-scripts'], join(dir, pkgDir))
+    const staged = ['package.json', 'package-lock.json']
+      .map((f) => join(pkgDir, f))
+      .filter((f) => existsSync(join(dir, f)))
     run('git', ['add', ...staged], dir)
     const body = changes.map((c) => `- ${c.name} ${c.current} -> ${c.target}`).join('\n')
     run('git', ['commit', '-m', 'chore: align core stack versions', '-m', body, '-m', `Refs: ${ISSUE}`], dir)

@@ -4,7 +4,7 @@
 // article packages at one-at-a-time latency made rebuilds take hours
 // (#227); the pool keeps load on each CDN modest while the wall time
 // tracks the slowest handful of requests rather than the request count.
-import { parseNewsMessage, parseNewsItem } from 'newsmlg2-ts'
+import { parseNewsMessage, parseNewsItem } from 'newsmlg2'
 import { cachedFetch } from '../cachedFetch'
 import { mapWithConcurrency } from '../mapWithConcurrency'
 import { newsSites, type NetworkSite } from '../networkSites'
